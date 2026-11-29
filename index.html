@@ -6,6 +6,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title></title>
   <style>
+    @font-face {
+      font-family: "Presentation";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-1Thin.woff2") format("woff2");
+      font-weight: 100;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Presentation";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-2ExtraLight.woff2") format("woff2");
+      font-weight: 200;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Presentation";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-3Light.woff2") format("woff2");
+      font-weight: 300;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Presentation";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-4Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Presentation";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-5Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Presentation";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-6SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Presentation";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-7Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Presentation";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-8ExtraBold.woff2") format("woff2");
+      font-weight: 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Presentation";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-9Black.woff2") format("woff2");
+      font-weight: 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "PresentationVariable";
+      src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030111@font-variable-1369/variable-1369/FreesentationVF.woff2") format("woff2");
+      font-weight: 100 800;
+      font-display: swap;
+    }
+
     :root {
       color-scheme: light;
       --yellow: #e6d61e;
@@ -321,7 +382,23 @@
       line-height: 1.15;
       font-weight: 400;
       text-align: left;
-      pointer-events: none;
+      pointer-events: auto;
+    }
+
+    .s1 .r8 .quote-glyph {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    .s1 .r8 .quote-glyph.is-jumping {
+      animation: quote-letter-hop 420ms cubic-bezier(.2, .75, .25, 1);
+    }
+
+    @keyframes quote-letter-hop {
+      0% { transform: translateY(0) scaleY(1); }
+      34% { transform: translateY(-.72em) scaleY(1.06); }
+      65% { transform: translateY(.08em) scaleY(.92); }
+      100% { transform: translateY(0) scaleY(1); }
     }
 
     @media (max-width: 720px) {
@@ -646,7 +723,102 @@
       top: 5.6%;
       width: 65.28%;
       height: 94.4%;
-      --fill: var(--white);
+      --fill: var(--black);
+      overflow: hidden;
+    }
+
+    .card-stage-17 {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .card-17 {
+      position: absolute;
+      display: block;
+      width: clamp(72px, 17vw, 240px);
+      height: auto;
+      max-height: 78%;
+      object-fit: contain;
+      cursor: grab;
+      touch-action: none;
+      -webkit-user-drag: none;
+      box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+      transition: filter 160ms ease;
+    }
+
+    .card-17:active { cursor: grabbing; }
+    .card-17[data-cursor-gesture="rotate"],
+    .card-17.is-rotating {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 32 32'%3E%3Cpath d='M25 12a10 10 0 0 0-17-4L5 11m0 0V5m0 6h6M7 20a10 10 0 0 0 17 4l3-3m0 0v6m0-6h-6' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 10 10, crosshair;
+    }
+    .card-17.is-dragging { filter: brightness(1.08); }
+
+    .card-overlap-meters {
+      position: absolute;
+      z-index: 20;
+      bottom: 4%;
+      left: 25%;
+      display: grid;
+      width: 50%;
+      grid-template-columns: clamp(24px, 4vw, 48px) minmax(0, 1fr) clamp(24px, 4vw, 48px);
+      align-items: center;
+      gap: clamp(4px, 1vw, 14px);
+      pointer-events: none;
+    }
+
+    .overlap-meter-avatar {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(3px, .35vw, 5px);
+      color: var(--white);
+      font: 600 clamp(9px, .6vw, 12px)/1 Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
+    }
+
+    .overlap-meter-avatar img {
+      display: block;
+      width: 100%;
+      height: clamp(24px, 4.5vw, 56px);
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    .overlap-meter-track {
+      display: flex;
+      height: clamp(5px, .6vw, 8px);
+      overflow: hidden;
+      background: rgb(255 255 255 / 18%);
+    }
+
+    .overlap-meter-fill {
+      display: block;
+      width: var(--meter-value, 0%);
+      height: 100%;
+      transition: width 160ms ease-out;
+    }
+
+    .overlap-meter-fill.person { background: #e6e24a; }
+    .overlap-meter-fill.building { margin-left: auto; background: #321aff; }
+
+    @media (max-width: 720px) {
+      .card-17 { width: clamp(72px, 20vw, 140px); }
+      .card-overlap-meters {
+        bottom: 3%;
+        left: 10%;
+        width: 80%;
+        grid-template-columns: 32px minmax(0, 1fr) 32px;
+        gap: 5px;
+      }
+      .overlap-meter-avatar img { height: 36px; }
+      .overlap-meter-avatar { font-size: 9px; }
+      .overlap-meter-track { height: 5px; }
     }
 
     .s2 .r11,
@@ -766,6 +938,79 @@
       --fill: var(--pale);
     }
 
+    .change-demo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.7vw, 24px);
+      padding: 0 clamp(10px, 1.6vw, 23px);
+      overflow: hidden;
+    }
+
+    .change-word {
+      flex: 0 0 auto;
+      color: var(--yellow);
+      font: 500 clamp(20px, 2.3vw, 34px)/1 Futura, "Century Gothic", sans-serif;
+      letter-spacing: -.06em;
+    }
+
+    .change-swatches {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: clamp(5px, .65vw, 9px);
+    }
+
+    .change-swatch {
+      width: clamp(17px, 1.55vw, 23px);
+      height: clamp(17px, 1.55vw, 23px);
+      padding: 0;
+      border: 1px solid rgb(0 0 0 / 20%);
+      border-radius: 50%;
+      background: var(--swatch-color);
+      cursor: pointer;
+    }
+
+    .change-swatch[aria-pressed="true"] {
+      outline: 1px solid var(--black);
+      outline-offset: 2px;
+    }
+
+    .change-swatch:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+
+    .s3 .r18 { overflow: hidden; }
+
+    .s3 .r18 .marquee-track {
+      position: absolute;
+      inset: 0 auto 0 0;
+      display: flex;
+      width: max-content;
+      height: 100%;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: future-flow 34s linear infinite;
+      font: 700 clamp(16px, 1.8vw, 27px)/1 "Presentation", "Malgun Gothic", sans-serif;
+    }
+
+    .s3 .r18 .marquee-group { height: 100%; }
+
+    .s3 .r18 .marquee-phrase { margin-right: 1.7em; }
+
+    @keyframes future-flow {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 720px) {
+      .change-demo { gap: 7px; padding-inline: 8px; }
+      .change-word { font-size: clamp(16px, 3vw, 22px); }
+      .change-swatches { gap: 4px; }
+      .change-swatch { width: clamp(13px, 2.2vw, 17px); height: clamp(13px, 2.2vw, 17px); }
+      .s3 .r18 .marquee-track { font-size: clamp(12px, 2.1vw, 16px); }
+    }
+
     .s3 .r19 {
       left: 0;
       top: 5.6%;
@@ -779,7 +1024,7 @@
       left: 0;
       top: 18.5%;
       width: 34.72%;
-      height: 81.5%;
+      height: 76%;
       --fill: var(--yellow);
     }
 
@@ -787,7 +1032,7 @@
       left: 34.72%;
       top: 5.6%;
       width: 13.89%;
-      height: 94.4%;
+      height: 88.9%;
       --fill: var(--sage);
     }
 
@@ -795,16 +1040,457 @@
       left: 48.61%;
       top: 5.6%;
       width: 30.56%;
-      height: 94.4%;
+      height: 88.9%;
       --fill: var(--white);
+      --use-select-color: #CCFF00;
+      overflow: hidden;
+    }
+
+    .s3 .r22::after {
+      top: clamp(8px, .8vw, 12px);
+      bottom: auto;
+    }
+
+    .use-change-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.4vw, 18px);
+      padding: clamp(14px, 1.2vw, 22px);
+      overflow: hidden;
+      color: var(--black);
+      font-family: "Presentation", "Malgun Gothic", sans-serif;
+    }
+
+    .use-change-kicker {
+      margin: 0;
+      font: 500 clamp(9px, .8vw, 12px)/1.4 "Presentation", "Malgun Gothic", sans-serif;
+      letter-spacing: .02em;
+    }
+
+    .use-change-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-right: clamp(12px, 1.5vw, 22px);
+    }
+
+    .use-change-more {
+      flex: 0 0 auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: 400 clamp(14px, 1.55vw, 22px)/1 "Presentation", "Malgun Gothic", sans-serif;
+      cursor: pointer;
+    }
+
+    .use-change-more:focus-visible,
+    .use-change-dialog-close:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .use-change-dialog {
+      position: absolute;
+      z-index: 20;
+      top: 4%;
+      right: 4%;
+      left: auto;
+      width: 62%;
+      height: 55%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      resize: none;
+      border: 1px solid #111;
+      border-radius: 0;
+      background: var(--white);
+      color: var(--black);
+      font-family: "Presentation", "Malgun Gothic", sans-serif;
+    }
+
+    .use-change-dialog-header {
+      display: flex;
+      min-height: clamp(42px, 5vw, 58px);
+      align-items: stretch;
+      justify-content: space-between;
+      border-bottom: 1px solid #111;
+      background: #efefef;
+    }
+
+    .use-change-dialog-title {
+      align-self: center;
+      margin: 0;
+      padding: 0 14px;
+      font: 400 clamp(17px, 1.8vw, 24px)/1.2 "Presentation", "Malgun Gothic", sans-serif;
+    }
+
+    .use-change-dialog-close {
+      display: grid;
+      width: clamp(42px, 5vw, 58px);
+      flex: 0 0 auto;
+      place-items: center;
+      border: 0;
+      border-left: 1px solid #111;
+      background: transparent;
+      color: inherit;
+      font: 400 clamp(24px, 2.8vw, 36px)/1 "Presentation", Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .use-change-dialog-body {
+      height: calc(100% - clamp(42px, 5vw, 58px));
+      max-height: none;
+      overflow: auto;
+      padding: clamp(20px, 3vw, 38px);
+      font: 400 clamp(15px, 1.9vw, 22px)/1.75 "Presentation", "Malgun Gothic", sans-serif;
+    }
+
+    .use-change-dialog-body p { margin: 0; }
+
+    .use-change-dialog-list {
+      display: grid;
+      gap: clamp(14px, 2vw, 24px);
+      margin: clamp(28px, 4vw, 46px) 0 0;
+      padding-left: 1.15em;
+    }
+
+    .use-change-dialog-list strong { font-weight: 700; }
+
+    @media (max-width: 720px) {
+      .use-change-dialog { top: 4%; right: 4%; left: auto; width: 62%; height: 55%; }
+      .use-change-dialog-body { height: calc(100% - 42px); padding: 18px; font-size: clamp(14px, 3.6vw, 18px); }
+      .use-change-dialog-list { gap: 14px; margin-top: 24px; }
+    }
+
+    .use-change-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0;
+      margin: 0;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .use-change-heading { container-type: inline-size; }
+
+    .use-change-title {
+      margin: 0;
+      font: 400 clamp(16px, 11cqw, 80px)/1 "Presentation", "Malgun Gothic", sans-serif;
+      letter-spacing: normal;
+    }
+
+    .use-change-columns {
+      display: grid;
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+      gap: clamp(8px, 1.35vw, 20px);
+      margin-top: clamp(18px, 2vw, 30px);
+    }
+
+    .use-change-column {
+      display: flex;
+      min-width: 0;
+      min-height: 0;
+      flex-direction: column;
+    }
+
+    #use-details { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: clamp(8px, 1.2vw, 18px); }
+
+    .use-detail-slot { min-height: 0; flex: 1 1 50%; overflow-y: auto; scrollbar-width: thin; }
+
+    .use-change-column-title {
+      margin: 0 0 clamp(8px, 1.1vw, 16px);
+      padding-bottom: 0;
+      font-size: clamp(14px, 1.65vw, 24px);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: normal;
+    }
+
+    .use-group-list {
+      display: flex;
+      min-height: 0;
+      flex: 1;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .use-group-button {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: clamp(1px, .2vw, 3px) clamp(3px, .45vw, 7px);
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: 400 clamp(19.5px, 2.25vw, 33px)/1.65 "Presentation", "Malgun Gothic", sans-serif;
+      letter-spacing: normal;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .use-group-button:hover,
+    .use-group-button.is-selected { background: var(--use-select-color); }
+
+    .use-group-button:focus-visible,
+    .use-change-ball:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .use-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(2px, .35vw, 5px);
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      list-style: none;
+      scrollbar-width: thin;
+    }
+
+    .use-detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      font: 400 clamp(11px, 1.1vw, 16px)/1.25 "Presentation", "Malgun Gothic", sans-serif;
+      letter-spacing: normal;
+    }
+
+    .use-detail-letter {
+      flex: 0 0 auto;
+      font-weight: 400;
+    }
+
+    .use-detail-placeholder {
+      margin: 0;
+      color: #777;
+      font-size: clamp(8px, .8vw, 12px);
+      line-height: 1.8;
+    }
+
+    .use-change-bottom {
+      display: flex;
+      flex: 0 0 auto;
+      min-height: clamp(64px, 9vh, 86px);
+      align-items: center;
+      padding-top: clamp(4px, .6vw, 8px);
+    }
+
+    .use-change-result { width: 100%; min-width: 0; text-align: center; }
+
+    .use-change-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.2vw, 18px);
+      transform: translateY(calc(-1 * clamp(8px, 4vw, 100px)));
+    }
+
+    .use-change-step {
+      display: inline-grid;
+      width: clamp(38px, 4.2vw, 60px);
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--white);
+      font: 500 clamp(23px, 3vw, 42px)/1 Arial, sans-serif;
+      transition: transform 220ms ease;
+    }
+
+    .use-change-step.is-report { background: var(--blue); }
+    .use-change-step.is-permit { background: #e02f2f; }
+
+    .use-change-step.has-value { animation: use-change-pop 260ms ease-out; }
+
+    .use-change-arrow {
+      font: 400 clamp(24px, 3.5vw, 50px)/1 Arial, sans-serif;
+    }
+
+    .use-change-ball-stage {
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    .use-change-ball {
+      position: absolute;
+      left: 50%;
+      top: auto;
+      bottom: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: clamp(40px, 4.56vw, 64px);
+      aspect-ratio: 1;
+      padding: 0;
+      transform: translateX(-50%);
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: grab;
+      pointer-events: auto;
+      touch-action: none;
+      transition: box-shadow 150ms ease;
+    }
+
+    .use-change-ball-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .use-change-ball-echo {
+      position: absolute;
+      z-index: 0;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: url("23/R.png") center / contain no-repeat;
+      opacity: 0;
+      filter: blur(1px);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: left 80ms linear, top 80ms linear, opacity 280ms ease-out;
+    }
+
+    .use-change-ball-echo.is-rising { background-image: url("23/P.png"); }
+    .use-change-ball-echo.is-falling { background-image: url("23/R.png"); }
+
+    .use-change-ball.is-rising,
+    .use-change-ball.is-falling { background: transparent; }
+    .use-change-ball.is-held { cursor: grabbing; box-shadow: 0 8px 18px rgb(0 0 0 / 22%); }
+
+    .use-change-ball::after {
+      position: absolute;
+      inset: -7px;
+      content: "";
+    }
+
+    @keyframes use-change-pop {
+      0% { transform: scale(.78); }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); }
     }
 
     .s3 .r23 {
       right: 0;
       top: 5.6%;
       width: 20.83%;
-      height: 72.4%;
-      --fill: var(--orange);
+      height: 66.9%;
+      --fill: var(--white);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .palimpsest-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #111;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .palimpsest-base,
+    .palimpsest-patch-image {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .palimpsest-base {
+      filter: blur(3px) grayscale(.45);
+      transform: scale(1.025);
+    }
+
+    .palimpsest-caption {
+      position: absolute;
+      z-index: 2;
+      right: 7%;
+      bottom: clamp(8px, 2vw, 24px);
+      left: 7%;
+      color: #f5ed00;
+      font-family: Futura, "Century Gothic", sans-serif;
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgb(0 0 0 / 32%);
+    }
+
+    .palimpsest-caption h2 {
+      margin: 0 0 clamp(4px, .8vw, 10px);
+      font: 700 clamp(24px, 3.2vw, 48px)/.98 Futura, "Century Gothic", sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .palimpsest-caption p {
+      margin: 0;
+      font: 600 clamp(10px, 1.15vw, 17px)/1.18 Futura, "Century Gothic", sans-serif;
+      overflow-wrap: break-word;
+    }
+
+    .palimpsest-patch {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .palimpsest-patch-image { clip-path: inset(0 100% 100% 0); }
+
+    .palimpsest-patch-frame {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1px solid rgb(255 255 255 / 92%);
+      box-shadow: 0 0 0 1px rgb(0 0 0 / 35%);
+    }
+
+    .palimpsest-handle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border: 1px solid #222;
+      background: #fff;
+      transform: translate(-50%, -50%);
+    }
+
+    .palimpsest-handle:nth-child(1) { left: 0; top: 0; }
+    .palimpsest-handle:nth-child(2) { left: 50%; top: 0; }
+    .palimpsest-handle:nth-child(3) { left: 100%; top: 0; }
+    .palimpsest-handle:nth-child(4) { left: 100%; top: 50%; }
+    .palimpsest-handle:nth-child(5) { left: 100%; top: 100%; }
+    .palimpsest-handle:nth-child(6) { left: 50%; top: 100%; }
+    .palimpsest-handle:nth-child(7) { left: 0; top: 100%; }
+    .palimpsest-handle:nth-child(8) { left: 0; top: 50%; }
+
+    @media (max-width: 720px) {
+      .palimpsest-caption { bottom: 7px; }
+      .palimpsest-caption h2 { margin-bottom: 4px; font-size: clamp(20px, 6vw, 30px); }
+      .palimpsest-caption p { font-size: clamp(8px, 2.35vw, 12px); line-height: 1.16; }
     }
 
     .s3 .r24 {
@@ -1029,7 +1715,7 @@
         --x: 0;
         --y: 1.35;
         --w: 2;
-        --h: 3;
+        --h: 1.5;
       }
 
       .s3 .r21 {
@@ -1040,24 +1726,42 @@
       }
 
       .s3 .r22 {
-        --x: 2;
+        --x: 0;
         --y: 2.85;
+        --w: 4;
+        --h: 3.3;
+      }
+
+      .use-change-panel { gap: 5px; padding: 10px; }
+      .use-change-header { gap: 5px; padding-right: 10px; }
+      .use-change-kicker { font-size: clamp(7px, 1.8vw, 10px); }
+      .use-change-more { font-size: clamp(14px, 3.6vw, 20px); }
+      .use-change-title-row { gap: 0; line-height: 1; }
+      .use-change-columns { gap: 7px; margin-top: 2px; }
+      .use-change-column-title { margin-bottom: 7px; padding-bottom: 0; font-size: clamp(13px, 3.2vw, 18px); font-weight: 400; line-height: 1.15; }
+      .use-group-list { gap: 0; }
+      .use-group-button { padding: 1px 2px; font-size: clamp(18px, 5.1vw, 27px); font-weight: 400; line-height: 1.65; letter-spacing: normal; }
+      .use-detail-list { gap: 0; }
+      .use-detail-list li,.use-detail-placeholder { gap: 3px; font-size: clamp(11px, 3vw, 15px); font-weight: 400; line-height: 1.2; }
+      .use-change-bottom { min-height: clamp(48px, 7vh, 62px); padding-top: 2px; }
+      .use-change-flow { gap: 10px; }
+      .use-change-step { width: clamp(30px, 8vw, 40px); font-size: clamp(18px, 5vw, 25px); }
+      .use-change-arrow { font-size: clamp(23px, 6vw, 32px); }
+      .use-detail-slots { gap: 8px !important; }
+      .use-change-ball { width: clamp(28px, 8.4vw, 40px); }
+
+      .s3 .r23 {
+        --x: 0;
+        --y: 6.15;
         --w: 2;
         --h: 1.5;
       }
 
-      .s3 .r23 {
-        --x: 0;
-        --y: 4.35;
-        --w: 2;
-        --h: 3.3;
-      }
-
       .s3 .r24 {
         --x: 2;
-        --y: 5.85;
+        --y: 6.15;
         --w: 2;
-        --h: 1.8;
+        --h: 1.5;
       }
 
       .s3 .r25 {
@@ -1148,16 +1852,126 @@
       <div class="region r14" data-number="14"></div>
       <div class="region r15" data-number="15"></div>
       <div class="region r15-cutout" data-number="16"><img class="area-image" src="16/16.jpg" alt=""><div class="image-quote">Architecture is a space that houses human beings, as well as another body that extends the human form.</div></div>
-      <div class="region r16" data-number="17"></div>
+      <div class="region r16" data-number="17">
+        <div class="card-stage-17" aria-label="겹쳐 놓인 이미지 카드">
+          <img class="card-17" data-meter-group="person" src="17/17-1.png" alt="" draggable="false" style="left: 4%; top: 10%; z-index: 1; transform: rotate(-11deg);">
+          <img class="card-17" data-meter-group="person" src="17/17-2.png" alt="" draggable="false" style="left: 20%; top: 29%; z-index: 2; transform: rotate(8deg);">
+          <img class="card-17" data-meter-group="person" src="17/17-3.png" alt="" draggable="false" style="left: 38%; top: 8%; z-index: 3; transform: rotate(-5deg);">
+          <img class="card-17" data-meter-group="person" src="17/17-4.png" alt="" draggable="false" style="left: 57%; top: 35%; z-index: 4; transform: rotate(12deg);">
+          <img class="card-17" data-meter-group="building" src="17/17-5.png" alt="" draggable="false" style="left: 13%; top: 55%; z-index: 5; transform: rotate(6deg);">
+          <img class="card-17" data-meter-group="building" src="17/17-6.png" alt="" draggable="false" style="left: 34%; top: 57%; z-index: 6; transform: rotate(-9deg);">
+          <img class="card-17" data-meter-group="building" src="17/17-7.png" alt="" draggable="false" style="left: 54%; top: 9%; z-index: 7; transform: rotate(4deg);">
+          <img class="card-17" data-meter-group="building" src="17/17-8.png" alt="" draggable="false" style="left: 71%; top: 56%; z-index: 8; transform: rotate(-7deg);">
+        </div>
+        <div class="card-overlap-meters" aria-label="겹침 진행도">
+          <div class="overlap-meter-avatar">
+            <img src="17/17-9.png" alt="">
+            <span id="person-overlap-value">0%</span>
+          </div>
+          <div class="overlap-meter-track" aria-hidden="true">
+            <span class="overlap-meter-fill person" id="person-overlap-fill"></span>
+            <span class="overlap-meter-fill building" id="building-overlap-fill"></span>
+          </div>
+          <div class="overlap-meter-avatar">
+            <img src="17/17-10.png" alt="">
+            <span id="building-overlap-value">0%</span>
+          </div>
+        </div>
+      </div>
     </section>
     <section class="screen s3" aria-label="세 번째 화면">
-      <div class="region r17" data-number="18"></div>
-      <div class="region r18" data-number="19"></div>
+      <div class="region r17" data-number="18" aria-label="Change 글자색 선택">
+        <div class="change-demo">
+          <span class="change-word" id="change-word">Change of Use</span>
+          <div class="change-swatches" role="group" aria-label="Change 글자 색상">
+            <button class="change-swatch" type="button" aria-label="노랑" aria-pressed="true" style="--swatch-color: var(--yellow); --text-color: var(--yellow);"></button>
+            <button class="change-swatch" type="button" aria-label="복숭아색" aria-pressed="false" style="--swatch-color: var(--peach); --text-color: var(--peach);"></button>
+            <button class="change-swatch" type="button" aria-label="벽돌색" aria-pressed="false" style="--swatch-color: var(--brick); --text-color: var(--brick);"></button>
+            <button class="change-swatch" type="button" aria-label="주황" aria-pressed="false" style="--swatch-color: var(--orange); --text-color: var(--orange);"></button>
+            <button class="change-swatch" type="button" aria-label="세이지" aria-pressed="false" style="--swatch-color: var(--sage); --text-color: var(--sage);"></button>
+            <button class="change-swatch" type="button" aria-label="파랑" aria-pressed="false" style="--swatch-color: var(--blue); --text-color: var(--blue);"></button>
+          </div>
+        </div>
+      </div>
+      <div class="region r18" data-number="19" aria-label="A scrolling sentence connects building uses across the past, present, and future.">
+        <div class="marquee-track" id="future-flow-track"></div>
+      </div>
       <div class="region r19" data-number="20"><img class="section-title-20" src="20/20.png" alt="2 The identity of architecture is not fixed."></div>
       <div class="region r20" data-number="21"></div>
       <div class="region r21" data-number="22"></div>
-      <div class="region r22" data-number="23"></div>
-      <div class="region r23" data-number="24"></div>
+      <div class="region r22" data-number="23" aria-label="용도변경 시설군 선택 인터랙션">
+        <div class="use-change-panel">
+          <header class="use-change-header">
+            <p class="use-change-kicker">Change of Use in Korea</p>
+            <button class="use-change-more" id="use-change-more" type="button" aria-haspopup="dialog" aria-controls="use-change-dialog">more</button>
+          </header>
+          <div class="use-change-heading">
+            <div class="use-change-title-row">
+              <h2 class="use-change-title">⓿용도변경(用途變更)</h2>
+            </div>
+          </div>
+          <div class="use-change-columns">
+            <section class="use-change-column" aria-labelledby="use-groups-title">
+              <h3 class="use-change-column-title" id="use-groups-title">시설군</h3>
+              <div class="use-group-list" id="use-group-list" role="group" aria-label="시설군 선택"></div>
+            </section>
+            <section class="use-change-column" aria-labelledby="use-details-title">
+              <h3 class="use-change-column-title" id="use-details-title">용도군</h3>
+            <div id="use-details" class="use-detail-slots" aria-live="polite">
+              <div class="use-detail-slot" id="use-detail-first"></div>
+              <div class="use-detail-slot" id="use-detail-second"></div>
+            </div>
+            </section>
+          </div>
+          <div class="use-change-bottom">
+            <div class="use-change-result">
+              <div class="use-change-flow" aria-label="변경 전후 시설군">
+                <span class="use-change-step" id="use-change-from">—</span>
+                <span class="use-change-arrow" aria-hidden="true">→</span>
+                <span class="use-change-step" id="use-change-to">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="use-change-ball-stage" id="use-change-ball-stage" aria-label="중력에 따라 튀는 공">
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <button class="use-change-ball is-falling" id="use-change-ball" type="button" aria-label="신고. 공을 끌어당겨 던지기."><img class="use-change-ball-image" id="use-change-ball-image" src="23/R.png" alt=""></button>
+          </div>
+          <dialog class="use-change-dialog" id="use-change-dialog" aria-labelledby="use-change-dialog-title">
+            <header class="use-change-dialog-header">
+              <h2 class="use-change-dialog-title" id="use-change-dialog-title">용도변경</h2>
+              <button class="use-change-dialog-close" id="use-change-dialog-close" type="button" aria-label="닫기">×</button>
+            </header>
+            <div class="use-change-dialog-body">
+              <p>건축물 용도변경은 사용승인을 받은 건축물의 기존 용도를 법적 기준에 맞춰 다른 용도로 바꾸는 절차입니다. 변경하려는 용도의 시설군 기준에 따라 허가, 신고 또는 건축물대장 기재내용 변경 신청을 진행해야 합니다.</p>
+              <ul class="use-change-dialog-list">
+                <li><strong>허가 대상: 하위 시설군 → 상위 시설군</strong>으로 변경할 때 (예: 근린생활시설 → 교육·복지시설)</li>
+                <li><strong>신고 대상: 상위 시설군 → 하위 시설군</strong>으로 변경할 때 (예: 백화점·판매시설 → 소규모 근린생활시설)</li>
+                <li><strong>건축물대장 기재내용 변경 신청:</strong> 동일 시설군 내에서 용도를 바꿀 때 (단, 대통령령으로 정하는 일부 예외는 제외)</li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </div>
+      <div class="region r23" data-number="24">
+        <div class="palimpsest-stage" id="palimpsest-stage-24" role="img" aria-label="24번 이미지 위에 사각형을 그려 시간의 흔적 드러내기">
+          <img class="palimpsest-base" src="24/24.jpg" alt="흐릿한 초기 인물 이미지">
+          <div class="palimpsest-caption">
+            <h2>Palimpsest</h2>
+            <p>A palimpsest originally refers to a medieval manuscript or piece of parchment from which earlier writing has been scraped or washed off so that the surface can be reused for new text.</p>
+          </div>
+        </div>
+      </div>
       <div class="region r24" data-number="25"><img class="area-image" src="25/25.jpg" alt=""><div class="image-quote">A space that was just a warehouse until yesterday can become a bedroom today.</div></div>
       <div class="region r25" data-number="26"></div>
     </section>
@@ -1172,6 +1986,462 @@
   <script src="9/two-point-clouds-data.js"></script>
   <script>
     (() => {
+      const changeWord = document.getElementById('change-word');
+      const changeSwatches = Array.from(document.querySelectorAll('.change-swatch'));
+      if (changeWord && changeSwatches.length) {
+        changeSwatches.forEach((swatch) => {
+          swatch.addEventListener('click', () => {
+            changeWord.style.color = getComputedStyle(swatch).getPropertyValue('--text-color').trim();
+            changeSwatches.forEach((item) => item.setAttribute('aria-pressed', String(item === swatch)));
+          });
+        });
+      }
+
+      const quote8 = document.querySelector('.s1 .r8 .area-quote');
+      if (quote8) {
+        const quoteText = quote8.textContent;
+        quote8.replaceChildren();
+        quoteText.split(/(\s+)/).forEach((part) => {
+          if (/^\s+$/.test(part)) {
+            quote8.append(document.createTextNode(part));
+            return;
+          }
+          Array.from(part).forEach((character) => {
+            const glyph = document.createElement('span');
+            glyph.className = 'quote-glyph';
+            glyph.textContent = character;
+            glyph.addEventListener('pointerenter', () => {
+              glyph.classList.remove('is-jumping');
+              void glyph.offsetWidth;
+              glyph.classList.add('is-jumping');
+            });
+            glyph.addEventListener('animationend', () => glyph.classList.remove('is-jumping'));
+            quote8.append(glyph);
+          });
+        });
+      }
+
+      const futureTrack = document.getElementById('future-flow-track');
+      const futureRegion = document.querySelector('.s3 .r18');
+      if (futureTrack && futureRegion) {
+        const buildingUses = ['warehouse', 'café', 'house', 'factory', 'school', 'library', 'theater', 'market', 'hospital', 'bookstore', 'office', 'studio'];
+        const sentenceColors = ['var(--brick)', 'var(--orange)', 'var(--green)', 'var(--purple)', 'var(--blue)', 'var(--black)'];
+        const choose = (items) => items[Math.floor(Math.random() * items.length)];
+        const withArticle = (use) => `${/^[aeiou]/i.test(use) ? 'an' : 'a'} ${use}`;
+        const makeSentence = () => {
+          const from = choose(['the past', 'the present']);
+          const to = from === 'the past' ? choose(['the present', 'the future']) : 'the future';
+          const fromUse = choose(buildingUses);
+          const toUse = choose(buildingUses.filter((use) => use !== fromUse));
+          return `${withArticle(fromUse)} in ${from} becomes ${withArticle(toUse)} in ${to}.`;
+        };
+        const makeGroup = () => {
+          const group = document.createElement('span');
+          group.className = 'marquee-group';
+          const sentences = Array.from({ length: 6 }, makeSentence);
+          sentences.forEach((sentence, index) => {
+            const phrase = document.createElement('span');
+            phrase.className = 'marquee-phrase';
+            phrase.textContent = sentence;
+            phrase.style.color = sentenceColors[index % sentenceColors.length];
+            group.append(phrase);
+          });
+          futureTrack.append(group);
+          while (group.getBoundingClientRect().width < futureRegion.clientWidth + 160) {
+            Array.from(group.children).forEach((phrase) => group.append(phrase.cloneNode(true)));
+          }
+          return group;
+        };
+        const rebuildFutureMarquee = () => {
+          futureTrack.replaceChildren();
+          const firstGroup = makeGroup();
+          futureTrack.append(firstGroup.cloneNode(true));
+        };
+        rebuildFutureMarquee();
+        let futureResizeTimer;
+        window.addEventListener('resize', () => {
+          window.clearTimeout(futureResizeTimer);
+          futureResizeTimer = window.setTimeout(rebuildFutureMarquee, 120);
+        }, { passive: true });
+      }
+
+      const useGroupList = document.getElementById('use-group-list');
+      const useDetails = document.getElementById('use-details');
+      const useChangeFrom = document.getElementById('use-change-from');
+      const useChangeTo = document.getElementById('use-change-to');
+      const firstUseDetail = document.getElementById('use-detail-first');
+      const secondUseDetail = document.getElementById('use-detail-second');
+      if (useGroupList && useDetails && useChangeFrom && useChangeTo && firstUseDetail && secondUseDetail) {
+        const useGroups = [
+          { name: '자동차 관련 시설군', uses: ['자동차 관련 시설'] },
+          { name: '산업 등 시설군', uses: ['운수시설', '창고시설', '공장', '위험물저장 및 처리시설', '분뇨 및 쓰레기처리 시설', '묘지 관리 시설', '장례식장'] },
+          { name: '전기통신 시설군', uses: ['방송통신시설', '발전시설'] },
+          { name: '문화집회 시설군', uses: ['문화 및 집회시설', '종교시설', '위락시설', '관광휴게시설'] },
+          { name: '영업 시설군', uses: ['판매시설', '운동시설', '숙박시설', '제2종 근린생활시설 중 다중생활시설'] },
+          { name: '교육 및 복지 시설군', uses: ['의료시설', '교육연구시설', '노유자시설', '수련시설', '야영장 시설'] },
+          { name: '근린생활 시설군', uses: ['제1종 근린생활시설', '제2종 근린생활시설(다중생활시설 제외)'] },
+          { name: '주거업무 시설군', uses: ['단독주택', '공동주택', '업무시설', '교정시설', '국방·군사시설'] },
+          { name: '그 밖의 시설군', uses: ['동물 및 식물 관련 시설'] }
+        ];
+        const useSymbols = ['❶', '❷', '❸', '❹', '❺', '❻', '❼', '❽', '❾'];
+        const useLetters = ['㉮', '㉯', '㉰', '㉱', '㉲', '㉳', '㉴'];
+        const visibleUseDetails = new Set();
+        let fromUseGroup = null;
+        let toUseGroup = null;
+        const groupButtons = useGroups.map((group, index) => {
+          const button = document.createElement('button');
+          button.className = 'use-group-button';
+          button.type = 'button';
+          button.setAttribute('aria-expanded', 'false');
+          button.setAttribute('aria-pressed', 'false');
+          button.textContent = `${useSymbols[index]}${group.name}`;
+          button.addEventListener('click', () => {
+            const closingDetails = visibleUseDetails.has(index);
+            if (closingDetails) {
+              visibleUseDetails.delete(index);
+            } else {
+              if (fromUseGroup === null || toUseGroup !== null) {
+                fromUseGroup = index + 1;
+                toUseGroup = null;
+                visibleUseDetails.clear();
+                visibleUseDetails.add(index);
+              } else if (fromUseGroup !== index + 1) {
+                toUseGroup = index + 1;
+                visibleUseDetails.add(index);
+              } else {
+                visibleUseDetails.add(index);
+              }
+            }
+            updateUseChangeDisplay();
+          });
+          useGroupList.append(button);
+          return button;
+        });
+
+        const updateUseChangeDisplay = () => {
+          groupButtons.forEach((button, index) => {
+            const isOpen = visibleUseDetails.has(index);
+            const isChosen = fromUseGroup === index + 1 || toUseGroup === index + 1;
+            button.classList.toggle('is-selected', isChosen);
+            button.setAttribute('aria-expanded', String(isOpen));
+            button.setAttribute('aria-pressed', String(isChosen));
+          });
+          const renderUseDetails = (slot, groupNumber, slotIndex) => {
+            slot.replaceChildren();
+            if (groupNumber === null || !visibleUseDetails.has(groupNumber - 1)) return;
+            slot.setAttribute('aria-label', `${slotIndex === 0 ? '첫 번째' : '두 번째'} 선택 시설군 ${groupNumber} 용도군`);
+            const list = document.createElement('ol');
+            list.className = 'use-detail-list';
+            useGroups[groupNumber - 1].uses.forEach((use, index) => {
+              const item = document.createElement('li');
+              const letter = document.createElement('span');
+              const label = document.createElement('span');
+              letter.className = 'use-detail-letter';
+              letter.textContent = useLetters[index];
+              label.textContent = use;
+              item.append(letter, label);
+              list.append(item);
+            });
+            slot.append(list);
+          };
+          renderUseDetails(firstUseDetail, fromUseGroup, 0);
+          renderUseDetails(secondUseDetail, toUseGroup, 1);
+
+          useChangeFrom.textContent = fromUseGroup === null ? '—' : String(fromUseGroup);
+          useChangeTo.textContent = toUseGroup === null ? '—' : String(toUseGroup);
+          const resultClass = fromUseGroup === null || toUseGroup === null ? '' : fromUseGroup < toUseGroup ? 'is-report' : fromUseGroup > toUseGroup ? 'is-permit' : '';
+          [useChangeFrom, useChangeTo].forEach((step, index) => {
+            const hasValue = index === 0 ? fromUseGroup !== null : toUseGroup !== null;
+            step.classList.toggle('has-value', hasValue);
+            step.classList.toggle('is-report', hasValue && resultClass === 'is-report');
+            step.classList.toggle('is-permit', hasValue && resultClass === 'is-permit');
+            const resultText = resultClass === 'is-report' ? '신고' : resultClass === 'is-permit' ? '허가' : '';
+            step.setAttribute('aria-label', `${index === 0 ? '변경 전' : '변경 후'} 시설군 ${hasValue ? step.textContent : '미선택'}${resultText ? `, ${resultText}` : ''}`);
+          });
+        };
+        updateUseChangeDisplay();
+      }
+
+      const ballStage = document.getElementById('use-change-ball-stage');
+      const useChangeBall = document.getElementById('use-change-ball');
+        const useChangeBallImage = document.getElementById('use-change-ball-image');
+      if (ballStage && useChangeBall) {
+        const ballEchoes = Array.from(ballStage.querySelectorAll('.use-change-ball-echo'));
+        let ballX = 0;
+        let ballY = 0;
+        let ballVelocityX = 0;
+        let ballVelocityY = 0;
+        let ballDragging = false;
+        let ballAnimation = 0;
+        let ballGrabOffsetX = 0;
+        let ballGrabOffsetY = 0;
+        let previousPointerX = 0;
+        let previousPointerY = 0;
+        let ballEchoHistory = [];
+        let lastBallEchoSample = 0;
+        let lastBallDirectionX = 0;
+        let lastBallDirectionY = 1;
+        const placeBall = () => {
+          const maxX = Math.max(0, ballStage.clientWidth - useChangeBall.offsetWidth);
+          const maxY = Math.max(0, ballStage.clientHeight - useChangeBall.offsetHeight);
+          ballX = Math.max(0, Math.min(maxX, ballX));
+          ballY = Math.max(0, Math.min(maxY, ballY));
+          useChangeBall.style.left = `${ballX}px`;
+          useChangeBall.style.top = `${ballY}px`;
+          useChangeBall.style.bottom = 'auto';
+          useChangeBall.style.transform = 'none';
+          const now = performance.now();
+          const speed = Math.hypot(ballVelocityX, ballVelocityY);
+          if (speed > 0.35) {
+            lastBallDirectionX = ballVelocityX / speed;
+            lastBallDirectionY = ballVelocityY / speed;
+          }
+          if (speed > 0.35 && now - lastBallEchoSample >= 10) {
+            ballEchoHistory.unshift({ x: ballX + useChangeBall.offsetWidth / 2, y: ballY + useChangeBall.offsetHeight / 2, time: now });
+            ballEchoHistory = ballEchoHistory.slice(0, 24);
+            lastBallEchoSample = now;
+          }
+          ballEchoHistory = ballEchoHistory.filter((sample) => now - sample.time < 360);
+          if (ballDragging) {
+            const size = useChangeBall.offsetWidth;
+            const spacing = size * 0.34;
+            ballEchoes.forEach((echo, index) => {
+              echo.style.transition = 'none';
+              echo.style.width = `${size}px`;
+              echo.style.left = `${ballX + size / 2 - lastBallDirectionX * spacing * (index + 1)}px`;
+              echo.style.top = `${ballY + size / 2 - lastBallDirectionY * spacing * (index + 1)}px`;
+              echo.style.opacity = String((0.18 * (1 - index / ballEchoes.length)) * Math.min(1, speed / 2));
+            });
+            return;
+          }
+          ballEchoes.forEach((echo, index) => {
+            echo.style.transition = '';
+            const targetAge = (index + 1) * 20;
+            const olderIndex = ballEchoHistory.findIndex((sample) => now - sample.time >= targetAge);
+            if (olderIndex < 0 || speed <= 0.35) {
+              echo.style.opacity = '0';
+              return;
+            }
+            const older = ballEchoHistory[olderIndex];
+            const newer = olderIndex > 0
+              ? ballEchoHistory[olderIndex - 1]
+              : { x: ballX + useChangeBall.offsetWidth / 2, y: ballY + useChangeBall.offsetHeight / 2, time: now };
+            const desiredTime = now - targetAge;
+            const progress = Math.max(0, Math.min(1, (newer.time - desiredTime) / Math.max(1, newer.time - older.time)));
+            const echoX = newer.x + (older.x - newer.x) * progress;
+            const echoY = newer.y + (older.y - newer.y) * progress;
+            const size = useChangeBall.offsetWidth;
+            echo.style.width = `${size}px`;
+            echo.style.left = `${echoX}px`;
+            echo.style.top = `${echoY}px`;
+            echo.style.opacity = String((0.18 * (1 - index / ballEchoes.length)) * Math.min(1, speed / 2));
+          });
+        };
+        const setBallDirection = () => {
+          const isRising = ballVelocityY < -0.2;
+          if (useChangeBallImage) useChangeBallImage.src = isRising ? '23/P.png' : '23/R.png';
+          useChangeBall.classList.toggle('is-rising', isRising);
+          useChangeBall.classList.toggle('is-falling', !isRising);
+          ballEchoes.forEach((echo) => {
+            echo.classList.toggle('is-rising', isRising);
+            echo.classList.toggle('is-falling', !isRising);
+          });
+          useChangeBall.setAttribute('aria-label', `${isRising ? '허가' : '신고'}. 공을 끌어당겨 던지기.`);
+        };
+        const animateBall = () => {
+          if (ballAnimation) return;
+          const frame = () => {
+            if (ballDragging) { ballAnimation = 0; return; }
+            const maxX = Math.max(0, ballStage.clientWidth - useChangeBall.offsetWidth);
+            const maxY = Math.max(0, ballStage.clientHeight - useChangeBall.offsetHeight);
+            ballVelocityY = Math.min(12, ballVelocityY + 0.48);
+            ballX += ballVelocityX;
+            ballY += ballVelocityY;
+            ballVelocityX *= 0.992;
+            if (ballX < 0 || ballX > maxX) {
+              ballX = Math.max(0, Math.min(maxX, ballX));
+              ballVelocityX *= -0.72;
+            }
+            if (ballY >= maxY) {
+              ballY = maxY;
+              ballVelocityY = Math.abs(ballVelocityY) > 1.1 ? -Math.abs(ballVelocityY) * 0.72 : 0;
+            } else if (ballY < 0) {
+              ballY = 0;
+              ballVelocityY = Math.abs(ballVelocityY) * 0.65;
+            }
+            placeBall();
+            setBallDirection();
+            if (ballY === maxY && ballVelocityY === 0 && Math.abs(ballVelocityX) < 0.15) {
+              ballAnimation = 0;
+              return;
+            }
+            ballAnimation = window.requestAnimationFrame(frame);
+          };
+          ballAnimation = window.requestAnimationFrame(frame);
+        };
+        ballStage.getBoundingClientRect();
+        ballX = ballStage.clientWidth - useChangeBall.offsetWidth - 12;
+        ballY = ballStage.clientHeight - useChangeBall.offsetHeight - 12;
+        placeBall();
+        useChangeBall.addEventListener('pointerdown', (event) => {
+          ballDragging = true;
+          if (ballAnimation) window.cancelAnimationFrame(ballAnimation);
+          ballAnimation = 0;
+          const stageRect = ballStage.getBoundingClientRect();
+          const ballRect = useChangeBall.getBoundingClientRect();
+          ballGrabOffsetX = event.clientX - ballRect.left;
+          ballGrabOffsetY = event.clientY - ballRect.top;
+          previousPointerX = event.clientX;
+          previousPointerY = event.clientY;
+          ballVelocityX = 0;
+          ballVelocityY = 0;
+          useChangeBall.classList.add('is-held');
+          useChangeBall.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        useChangeBall.addEventListener('pointermove', (event) => {
+          if (!ballDragging) return;
+          const stageRect = ballStage.getBoundingClientRect();
+          ballX = event.clientX - stageRect.left - ballGrabOffsetX;
+          ballY = event.clientY - stageRect.top - ballGrabOffsetY;
+          ballVelocityX = event.clientX - previousPointerX;
+          ballVelocityY = event.clientY - previousPointerY;
+          previousPointerX = event.clientX;
+          previousPointerY = event.clientY;
+          placeBall();
+          setBallDirection();
+        });
+        const releaseBall = () => {
+          if (!ballDragging) return;
+          ballDragging = false;
+          useChangeBall.classList.remove('is-held');
+          if (Math.abs(ballVelocityX) < 1 && Math.abs(ballVelocityY) < 1) ballVelocityY = -5;
+          animateBall();
+        };
+        useChangeBall.addEventListener('pointerup', releaseBall);
+        useChangeBall.addEventListener('pointercancel', releaseBall);
+        useChangeBall.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          ballVelocityY = -6;
+          animateBall();
+        });
+        window.addEventListener('resize', () => {
+          placeBall();
+        }, { passive: true });
+      }
+
+      const cardStage17 = document.querySelector('.card-stage-17');
+      if (cardStage17) {
+        const personCards17 = Array.from(cardStage17.querySelectorAll('.card-17[data-meter-group="person"]'));
+        const buildingCards17 = Array.from(cardStage17.querySelectorAll('.card-17[data-meter-group="building"]'));
+        const setOverlapMeter17 = (cards, fillId, valueId) => {
+          const fill = document.getElementById(fillId);
+          const value = document.getElementById(valueId);
+          if (!fill || !value || !cards.length) return;
+          const score = cards.reduce((total, card, index) => {
+            const rect = card.getBoundingClientRect();
+            const area = Math.max(1, rect.width * rect.height);
+            let covered = 0;
+            cards.forEach((other, otherIndex) => {
+              if (index === otherIndex) return;
+              const otherRect = other.getBoundingClientRect();
+              const overlapWidth = Math.max(0, Math.min(rect.right, otherRect.right) - Math.max(rect.left, otherRect.left));
+              const overlapHeight = Math.max(0, Math.min(rect.bottom, otherRect.bottom) - Math.max(rect.top, otherRect.top));
+              covered += overlapWidth * overlapHeight;
+            });
+            return total + Math.min(1, covered / area);
+          }, 0) / cards.length;
+          const percentage = Math.round(score * 100);
+          fill.style.setProperty('--meter-value', `${percentage}%`);
+          value.textContent = `${percentage}%`;
+        };
+        const updateOverlapMeters17 = () => {
+          setOverlapMeter17(personCards17, 'person-overlap-fill', 'person-overlap-value');
+          setOverlapMeter17(buildingCards17, 'building-overlap-fill', 'building-overlap-value');
+        };
+        let activeCard = null;
+        let card17Gesture = 'move';
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+        let rotationStartAngle = 0;
+        let rotationStartValue = 0;
+        let nextCardDepth = 9;
+        cardStage17.addEventListener('pointerdown', (event) => {
+          const card = event.target.closest('.card-17');
+          if (!card) return;
+          const stageRect = cardStage17.getBoundingClientRect();
+          const cardRect = card.getBoundingClientRect();
+          activeCard = card;
+          dragOffsetX = event.clientX - cardRect.left;
+          dragOffsetY = event.clientY - cardRect.top;
+          const edgeDistance = Math.min(
+            event.clientX - cardRect.left,
+            cardRect.right - event.clientX,
+            event.clientY - cardRect.top,
+            cardRect.bottom - event.clientY
+          );
+          card17Gesture = edgeDistance <= 24 ? 'rotate' : 'move';
+          const centerX = cardRect.left + cardRect.width / 2;
+          const centerY = cardRect.top + cardRect.height / 2;
+          rotationStartAngle = Math.atan2(event.clientY - centerY, event.clientX - centerX);
+          const transform = getComputedStyle(card).transform;
+          const matrix = transform === 'none' ? null : new DOMMatrixReadOnly(transform);
+          rotationStartValue = matrix ? Math.atan2(matrix.b, matrix.a) : 0;
+          card.style.zIndex = String(nextCardDepth++);
+          card.classList.add('is-dragging');
+          card.classList.toggle('is-rotating', card17Gesture === 'rotate');
+          card.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        cardStage17.addEventListener('pointermove', (event) => {
+          if (activeCard) return;
+          cardStage17.querySelectorAll('.card-17[data-cursor-gesture]').forEach((card) => card.removeAttribute('data-cursor-gesture'));
+          const card = event.target.closest('.card-17');
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          const edgeDistance = Math.min(
+            event.clientX - rect.left,
+            rect.right - event.clientX,
+            event.clientY - rect.top,
+            rect.bottom - event.clientY
+          );
+          if (edgeDistance <= 24) card.dataset.cursorGesture = 'rotate';
+        });
+        cardStage17.addEventListener('pointermove', (event) => {
+          if (!activeCard) return;
+          const stageRect = cardStage17.getBoundingClientRect();
+          const cardRect = activeCard.getBoundingClientRect();
+          if (card17Gesture === 'rotate') {
+            const centerX = cardRect.left + cardRect.width / 2;
+            const centerY = cardRect.top + cardRect.height / 2;
+            const pointerAngle = Math.atan2(event.clientY - centerY, event.clientX - centerX);
+            const rotation = rotationStartValue + pointerAngle - rotationStartAngle;
+            activeCard.style.transform = `rotate(${rotation}rad)`;
+            return;
+          }
+          const maxX = Math.max(0, stageRect.width - cardRect.width);
+          const maxY = Math.max(0, stageRect.height - cardRect.height);
+          const left = Math.min(maxX, Math.max(0, event.clientX - stageRect.left - dragOffsetX));
+          const top = Math.min(maxY, Math.max(0, event.clientY - stageRect.top - dragOffsetY));
+          activeCard.style.left = `${left / stageRect.width * 100}%`;
+          activeCard.style.top = `${top / stageRect.height * 100}%`;
+          updateOverlapMeters17();
+        });
+        cardStage17.addEventListener('pointermove', updateOverlapMeters17);
+        const releaseCard17 = () => {
+          if (!activeCard) return;
+          activeCard.classList.remove('is-dragging');
+          activeCard.classList.remove('is-rotating');
+          activeCard = null;
+          updateOverlapMeters17();
+        };
+        cardStage17.addEventListener('pointerup', releaseCard17);
+        cardStage17.addEventListener('pointercancel', releaseCard17);
+        cardStage17.querySelectorAll('.card-17').forEach((card) => card.addEventListener('load', updateOverlapMeters17));
+        window.addEventListener('resize', updateOverlapMeters17, { passive: true });
+        requestAnimationFrame(updateOverlapMeters17);
+      }
       const slides = Array.from(document.querySelectorAll('.title-cycle img'));
       if (slides.length) {
         let current = 0;
@@ -1614,6 +2884,115 @@
         pupil.style.setProperty('--pupil-x', `${-rect.width * 0.025 + dx * rect.width * 0.04}px`);
         pupil.style.setProperty('--pupil-y', `${dy * rect.height * 0.025}px`);
       }, { passive: true });
+    })();
+  </script>
+  <script>
+    (() => {
+      const stage = document.getElementById('palimpsest-stage-24');
+      if (!stage) return;
+
+      const patchSources = [
+        '24/24-1.jfif',
+        '24/24-2.jfif',
+        '24/24-3.jfif',
+        '24/24-4.jfif',
+        '24/24-5.jpg'
+      ];
+      patchSources.forEach((source) => {
+        const preload = new Image();
+        preload.src = source;
+      });
+
+      let nextPatchIndex = 0;
+      let activeDraw = null;
+      const createPatch = (source) => {
+        const layer = document.createElement('div');
+        layer.className = 'palimpsest-patch';
+        const image = document.createElement('img');
+        image.className = 'palimpsest-patch-image';
+        image.src = source;
+        image.alt = '';
+        image.draggable = false;
+        const frame = document.createElement('div');
+        frame.className = 'palimpsest-patch-frame';
+        for (let i = 0; i < 8; i++) {
+          const handle = document.createElement('span');
+          handle.className = 'palimpsest-handle';
+          frame.append(handle);
+        }
+        layer.append(image, frame);
+        stage.append(layer);
+        return { layer, image, frame };
+      };
+
+      const getPoint = (event) => {
+        const rect = stage.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(rect.width, event.clientX - rect.left)),
+          y: Math.max(0, Math.min(rect.height, event.clientY - rect.top)),
+          width: rect.width,
+          height: rect.height
+        };
+      };
+
+      const updatePatch = (draw, point) => {
+        const left = Math.min(draw.start.x, point.x);
+        const top = Math.min(draw.start.y, point.y);
+        const right = Math.max(draw.start.x, point.x);
+        const bottom = Math.max(draw.start.y, point.y);
+        const width = right - left;
+        const height = bottom - top;
+        const leftPct = left / point.width * 100;
+        const topPct = top / point.height * 100;
+        const widthPct = width / point.width * 100;
+        const heightPct = height / point.height * 100;
+        draw.frame.style.left = `${leftPct}%`;
+        draw.frame.style.top = `${topPct}%`;
+        draw.frame.style.width = `${widthPct}%`;
+        draw.frame.style.height = `${heightPct}%`;
+        draw.image.style.clipPath = `inset(${topPct}% ${100 - leftPct - widthPct}% ${100 - topPct - heightPct}% ${leftPct}%)`;
+        draw.width = width;
+        draw.height = height;
+      };
+
+      stage.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0 || activeDraw) return;
+        event.preventDefault();
+        const point = getPoint(event);
+        const patch = createPatch(patchSources[nextPatchIndex]);
+        activeDraw = { ...patch, pointerId: event.pointerId, start: point, width: 0, height: 0 };
+        stage.setPointerCapture(event.pointerId);
+      });
+
+      stage.addEventListener('pointermove', (event) => {
+        if (!activeDraw || activeDraw.pointerId !== event.pointerId) return;
+        updatePatch(activeDraw, getPoint(event));
+      });
+
+      const finishDraw = (event, cancelled = false) => {
+        if (!activeDraw || activeDraw.pointerId !== event.pointerId) return;
+        const draw = activeDraw;
+        if (!cancelled) updatePatch(draw, getPoint(event));
+        if (cancelled || draw.width < 8 || draw.height < 8) {
+          draw.layer.remove();
+        } else {
+          nextPatchIndex = (nextPatchIndex + 1) % patchSources.length;
+        }
+        activeDraw = null;
+      };
+
+      stage.addEventListener('pointerup', (event) => finishDraw(event));
+      stage.addEventListener('pointercancel', (event) => finishDraw(event, true));
+    })();
+  </script>
+  <script>
+    (() => {
+      const openButton = document.getElementById('use-change-more');
+      const dialog = document.getElementById('use-change-dialog');
+      const closeButton = document.getElementById('use-change-dialog-close');
+      if (!openButton || !dialog || !closeButton) return;
+      openButton.addEventListener('click', () => dialog.show());
+      closeButton.addEventListener('click', () => dialog.close());
     })();
   </script>
 </body>
