@@ -67,6 +67,20 @@
       font-display: swap;
     }
 
+    @font-face {
+      font-family: "Suit";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_suit@1.0/SUIT-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Suit";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_suit@1.0/SUIT-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+
     :root {
       color-scheme: light;
       --yellow: #e6d61e;
@@ -504,39 +518,56 @@
       z-index: 2;
       top: 3%;
       left: 3.5%;
-      width: 45%;
+      width: 54%;
       height: auto;
       object-fit: contain;
       pointer-events: none;
+      user-select: none;
     }
 
     .ten-description {
       position: absolute;
-      z-index: 2;
-      top: 3%;
-      left: 50%;
-      width: 46%;
-      height: 22%;
+      z-index: 4;
+      top: 4%;
+      left: 59%;
+      width: 38%;
+      max-height: 22%;
+      overflow: hidden;
       color: var(--white);
-      font-family: Consolas, 'Courier New', monospace;
-      font-size: clamp(6px, .68vw, 13px);
-      line-height: 1.15;
-      font-weight: 400;
+      font: 400 clamp(6px, .68vw, 13px)/1.15 Consolas, "Courier New", monospace;
       text-align: left;
       pointer-events: none;
     }
 
-    .ten-composition {
+    .ten-sticker-stage {
       position: absolute;
-      z-index: 1;
-      top: 25%;
-      left: 0;
-      width: 100%;
-      height: 75%;
-      object-fit: contain;
-      object-position: center bottom;
-      pointer-events: none;
+      z-index: 3;
+      inset: 0;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
     }
+
+    .ten-sticker {
+      position: absolute;
+      display: block;
+      height: auto;
+      max-width: none;
+      max-height: 88%;
+      object-fit: contain;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: filter 140ms ease;
+    }
+
+    .ten-sticker:active { cursor: grabbing; }
+    .ten-sticker[data-cursor-gesture="rotate"],
+    .ten-sticker.is-rotating {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 32 32'%3E%3Cpath d='M25 12a10 10 0 0 0-17-4L5 11m0 0V5m0 6h6M7 20a10 10 0 0 0 17 4l3-3m0 0v6m0-6h-6' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 10 10, crosshair;
+    }
+    .ten-sticker.is-dragging { filter: brightness(1.08); }
 
     .image-quote {
       position: absolute;
@@ -562,8 +593,9 @@
     }
 
     @media (max-width: 720px) {
-      .ten-description { font-size: clamp(6px, 1.1vw, 8px); }
-      .ten-composition { top: 29%; height: 71%; }
+      .ten-heading { top: 3%; left: 3%; width: 54%; }
+      .ten-description { top: 4%; left: 59%; width: 38%; max-height: 22%; font-size: clamp(6px, 1.1vw, 8px); }
+      .ten-sticker { max-height: 92%; }
       .image-quote { font-size: clamp(6px, 1.4vw, 10px) !important; }
     }
 
@@ -613,7 +645,7 @@
       left: 0;
       top: 5.6%;
       width: 17.36%;
-      height: 23.5%;
+      height: 16%;
       --fill: var(--purple);
       --label: var(--white);
       overflow: hidden;
@@ -662,12 +694,22 @@
       align-items: center;
       justify-content: center;
       color: var(--yellow);
-      font: 500 clamp(22px, 3vw, 58px)/.9 Arial, Helvetica, sans-serif;
+      font: 700 clamp(19.8px, 2.7vw, 52.2px)/.9 "Suit", Arial, sans-serif;
       letter-spacing: -.055em;
       text-align: center;
       -webkit-text-stroke: .055em var(--purple);
       paint-order: stroke fill;
       pointer-events: none;
+    }
+
+    .s2 .r13 .expanded-title {
+      top: calc(50% - clamp(10px, 1vw, 14px));
+      right: 0;
+      bottom: auto;
+      left: 0;
+      height: 100%;
+      transform: translateY(-50%);
+      line-height: .8;
     }
 
     .section-title-20 {
@@ -693,12 +735,244 @@
 
     .s2 .r14 {
       left: 0;
-      top: 29.1%;
+      top: 21.6%;
       width: 17.36%;
-      height: 70.9%;
-      --fill: var(--blue);
-      --label: var(--white);
+      height: 78.4%;
+      --fill: var(--white);
+      --label: var(--black);
+      overflow: hidden;
     }
+
+    .microscope-panel {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: minmax(0, 32%) minmax(0, 12%) minmax(0, 24%) minmax(0, 1fr);
+      gap: clamp(4px, .7vw, 10px);
+      overflow: hidden;
+      padding: clamp(12px, 1.6vw, 24px) clamp(8px, 1vw, 15px) clamp(8px, 1vw, 15px);
+      background: #fff;
+      color: #222;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .microscope-workbench {
+      position: relative;
+      top: 0;
+      display: grid;
+      min-height: 0;
+      grid-template-columns: minmax(54px, .32fr) minmax(0, 1fr);
+      gap: clamp(4px, .7vw, 10px);
+    }
+
+    .microscope-controls {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: clamp(3px, .45vw, 7px);
+      font-size: clamp(7px, .65vw, 10px);
+    }
+
+    .microscope-magnifications {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3px;
+    }
+
+    .microscope-control-button {
+      min-width: 0;
+      min-height: clamp(18px, 2vw, 28px);
+      padding: 2px 3px;
+      border: 1px solid #999;
+      border-radius: 999px;
+      background: #fff;
+      color: #333;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .microscope-control-button.is-active {
+      border: 2px solid var(--purple);
+      color: #111;
+      font-weight: 700;
+    }
+
+    .microscope-toggles {
+      display: grid;
+      gap: 3px;
+    }
+
+    .microscope-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .microscope-toggle input { width: 11px; height: 11px; margin: 0; accent-color: var(--purple); }
+
+    .microscope-slider {
+      display: grid;
+      gap: 1px;
+      line-height: 1.1;
+    }
+
+    .microscope-slider input { width: 100%; height: 12px; margin: 0; accent-color: #777; }
+
+    .microscope-view-wrap {
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      place-items: start center;
+    }
+
+    .microscope-view {
+      position: relative;
+      width: min(100%, 26vh);
+      max-height: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid var(--purple);
+      border-radius: 50%;
+      background: #f3f8fa;
+      isolation: isolate;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .microscope-view.is-dragging { cursor: grabbing; }
+
+    .microscope-view-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      object-fit: fill;
+      filter: brightness(1) blur(0px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .microscope-grid,
+    .microscope-graticule {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: none;
+      pointer-events: none;
+    }
+
+    .microscope-view.has-grid .microscope-grid {
+      display: block;
+      background-image: linear-gradient(rgb(30 50 60 / 38%) 1px, transparent 1px), linear-gradient(90deg, rgb(30 50 60 / 38%) 1px, transparent 1px);
+      background-size: 20% 20%;
+    }
+
+    .microscope-view.has-graticule .microscope-graticule { display: block; }
+    .microscope-graticule::before,
+    .microscope-graticule::after {
+      position: absolute;
+      content: "";
+      background: rgb(114 46 116 / 78%);
+    }
+    .microscope-graticule::before { top: 50%; left: 8%; width: 84%; height: 1px; }
+    .microscope-graticule::after { top: 8%; left: 50%; width: 1px; height: 84%; }
+
+    .microscope-crosshair {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .microscope-crosshair::before,
+    .microscope-crosshair::after { position: absolute; content: ""; background: var(--purple); }
+    .microscope-crosshair::before { top: 6px; left: 0; width: 14px; height: 1.5px; }
+    .microscope-crosshair::after { top: 0; left: 6px; width: 1.5px; height: 14px; }
+
+    .microscope-position {
+      display: grid;
+      position: relative;
+      top: -22px;
+      margin-bottom: -22px;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: 3px 6px;
+      min-width: 0;
+      font-size: clamp(7px, .65vw, 10px);
+    }
+
+    .microscope-overview {
+      position: relative;
+      grid-column: 1 / -1;
+      width: 78%;
+      aspect-ratio: 3 / 1;
+      justify-self: center;
+      overflow: visible;
+      border: 1px solid #dce4e8;
+      background: #eef5f7;
+      cursor: crosshair;
+      touch-action: none;
+      transform: translateY(-8px);
+    }
+
+    .microscope-overview img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+    .microscope-overview-window {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 1.5px solid var(--purple);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .microscope-coordinates { display: flex; min-width: 0; align-items: center; justify-content: center; white-space: nowrap; }
+    .microscope-coordinates output { display: block; font: 400 clamp(6px, .58vw, 8px)/1 Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums; }
+
+    .microscope-thumbnails {
+      display: grid;
+      height: 100%;
+      min-height: 0;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: clamp(3px, .5vw, 7px);
+      overflow: hidden;
+      overflow-y: hidden;
+    }
+
+    .microscope-thumbnail {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid #d9dfe1;
+      background: #f3f6f6;
+      cursor: pointer;
+    }
+    .microscope-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .microscope-thumbnail.is-active { outline: 2px solid var(--purple); outline-offset: -2px; }
+    .microscope-thumbnail span { position: absolute; top: 1px; left: 3px; padding: 0 2px; background: rgb(0 0 0 / 55%); color: #fff; font: 700 clamp(8px, .85vw, 12px)/1.2 Consolas, monospace; }
+
+    .microscope-caption { min-height: 0; overflow: auto; padding: 0; font-family: Consolas, "Courier New", monospace; scrollbar-width: thin; }
+    .microscope-caption-title { margin: 0 0 3px; font-size: clamp(6px, 1vw, 20px); line-height: 1.2; font-weight: 500; }
+    .microscope-caption-title-en,
+    .microscope-caption-copy-en { color: #273f47; font-family: Consolas, "Courier New", monospace; }
+    .microscope-caption-title-ko,
+    .microscope-caption-copy-ko { color: #858585; font-family: "Presentation", "Malgun Gothic", sans-serif; font-weight: 100; }
+    .microscope-caption-copy { margin: 0 0 5px; font-size: clamp(6px, .72vw, 10px); line-height: 1.22; }
 
     .s2 .r15 {
       left: 17.36%;
@@ -1028,12 +1302,330 @@
       --fill: var(--yellow);
     }
 
+    .s3 .r20 { overflow: hidden; }
+    .s3 .r20::after { display: none; }
+
+    .facelift-workbench {
+      position: absolute;
+      inset: 2.5% 3% 11%;
+      overflow: hidden;
+      isolation: isolate;
+      background: url("21/21.png") center / 100% 100% no-repeat;
+      touch-action: none;
+    }
+
+    .facelift-building {
+      position: absolute;
+      top: 3.5%;
+      right: 4%;
+      width: 59%;
+      height: 64%;
+      overflow: visible;
+      touch-action: none;
+    }
+
+    .facelift-structure,
+    .facelift-skin,
+    .facelift-cut-preview {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .facelift-structure { z-index: 1; pointer-events: none; }
+    .facelift-skin { z-index: 2; touch-action: none; }
+    .facelift-cut-preview { z-index: 99998; pointer-events: none; }
+
+    .facelift-piece-layer {
+      position: absolute;
+      z-index: 23;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .facelift-cut-piece-item {
+      position: absolute;
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    .facelift-cut-piece-item.is-selected { outline: 1px dashed rgb(255 255 255 / 85%); }
+    .facelift-cut-piece { display: block; width: 100%; height: 100%; pointer-events: none; }
+    .facelift-cut-piece-item.is-in-tray,
+    .facelift-sticker-item.is-in-tray { filter: drop-shadow(0 2px 4px rgb(0 0 0 / 35%)); }
+
+    .facelift-stickers {
+      position: absolute;
+      z-index: 23;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .facelift-sticker-item {
+      position: absolute;
+      width: 28%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      cursor: grab;
+      pointer-events: auto;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .facelift-sticker-item.is-selected { outline: 1px dashed rgb(255 255 255 / 85%); }
+    .facelift-sticker-item.is-in-tray { filter: drop-shadow(0 2px 4px rgb(0 0 0 / 35%)); }
+
+    .facelift-sticker-clip { position: absolute; inset: 0; pointer-events: none; }
+
+    .facelift-sticker {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 1px 2px rgb(0 0 0 / 25%));
+    }
+
+    .facelift-sticker-item:active { cursor: grabbing; }
+
+    .facelift-resize-handle {
+      position: absolute;
+      z-index: 2;
+      display: none;
+      width: clamp(7px, .65vw, 10px);
+      height: clamp(7px, .65vw, 10px);
+      padding: 0;
+      border: 1px solid #161616;
+      background: #fff;
+      transform: translate(-50%, -50%);
+      touch-action: none;
+    }
+
+    .facelift-sticker-item.is-selected .facelift-resize-handle,
+    .facelift-cut-piece-item.is-selected .facelift-resize-handle { display: block; }
+    .facelift-resize-handle[data-resize="nw"] { left: 0; top: 0; cursor: nwse-resize; }
+    .facelift-resize-handle[data-resize="n"] { left: 50%; top: 0; cursor: ns-resize; }
+    .facelift-resize-handle[data-resize="ne"] { left: 100%; top: 0; cursor: nesw-resize; }
+    .facelift-resize-handle[data-resize="e"] { left: 100%; top: 50%; cursor: ew-resize; }
+    .facelift-resize-handle[data-resize="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
+    .facelift-resize-handle[data-resize="s"] { left: 50%; top: 100%; cursor: ns-resize; }
+    .facelift-resize-handle[data-resize="sw"] { left: 0; top: 100%; cursor: nesw-resize; }
+    .facelift-resize-handle[data-resize="w"] { left: 0; top: 50%; cursor: ew-resize; }
+
+    .facelift-palette {
+      position: absolute;
+      z-index: 3;
+      top: 3%;
+      bottom: 3%;
+      left: 2%;
+      display: grid;
+      width: 31%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 2%;
+    }
+
+    .facelift-hanger {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .facelift-hanger img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 140ms ease, filter 140ms ease;
+    }
+
+    .facelift-hanger:hover img,
+    .facelift-hanger[aria-pressed="true"] img {
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 3px #fff);
+    }
+
+    .facelift-tray {
+      position: absolute;
+      z-index: 22;
+      right: 4%;
+      bottom: 2%;
+      width: 59%;
+      height: 28%;
+    }
+
+    .facelift-tray > img {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .facelift-knife {
+      position: absolute;
+      z-index: 25;
+      top: 12%;
+      width: 7%;
+      height: 78%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .facelift-knife[data-cut-tool="one"] { left: 62%; }
+    .facelift-knife[data-cut-tool="two"] { left: 72%; }
+
+    .facelift-knife img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .facelift-knife[aria-pressed="true"] img {
+      filter: drop-shadow(0 0 3px var(--yellow));
+    }
+
+    .facelift-cut-active .facelift-skin { cursor: none; }
+    .facelift-knife-cursor-active,
+    .facelift-knife-cursor-active * { cursor: none !important; }
+
+    .facelift-knife-cursor {
+      position: fixed;
+      z-index: 99999;
+      display: none;
+      width: clamp(11px, 1.2vw, 18px);
+      height: clamp(48px, 6vw, 78px);
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      transform: rotate(225deg);
+      transform-origin: 50% 0;
+    }
+
+    .facelift-footer {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: grid;
+      height: 10%;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 2%;
+      padding: 0 9% 0 3.5%;
+      background: var(--yellow);
+      color: #111;
+      font-family: "Suit", sans-serif;
+    }
+
+    .facelift-title,
+    .facelift-selection { margin: 0; font: 400 clamp(9px, 1.15vw, 18px)/1.1 "Suit", sans-serif; }
+    .facelift-selection { color: var(--blue); text-align: center; }
+
+    .facelift-actions { display: flex; align-items: center; gap: clamp(3px, .5vw, 7px); }
+
+    .facelift-action {
+      display: grid;
+      width: clamp(21px, 3.3vw, 42px);
+      aspect-ratio: 1;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: #123d3c;
+      font: 500 clamp(16px, 2.1vw, 30px)/1 "Suit", sans-serif;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .facelift-action-front { background: #d7ff00; font-weight: 700; }
+    .facelift-action:disabled { opacity: .42; cursor: not-allowed; }
+    @media (max-width: 720px) {
+      .facelift-workbench { inset: 2% 2.5% 11%; }
+      .facelift-building { top: 4%; right: 3%; width: 57%; height: 62%; }
+      .facelift-palette { top: 4%; bottom: 3%; left: 1.5%; width: 32%; gap: 1%; }
+      .facelift-tray { right: 2%; bottom: 2%; width: 60%; height: 28%; }
+      .facelift-footer { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) auto; gap: 1%; padding: 0 9% 0 2.5%; }
+      .facelift-title, .facelift-selection { font-size: clamp(6px, 1.6vw, 10px); }
+      .facelift-actions { gap: 3px; }
+      .facelift-action { width: clamp(15px, 3.8vw, 22px); font-size: clamp(11px, 2.5vw, 16px); }
+    }
+
     .s3 .r21 {
       left: 34.72%;
       top: 5.6%;
       width: 13.89%;
       height: 88.9%;
       --fill: var(--sage);
+      overflow: hidden;
+    }
+
+    .remodeling-copy {
+      position: absolute;
+      inset: 3.5% 5.5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--black);
+      font-family: "Suit", sans-serif;
+      overflow: hidden;
+    }
+
+    .remodeling-copy-title,
+    .remodeling-copy-heading,
+    .remodeling-copy-subtitle,
+    .remodeling-copy-body {
+      margin: 0;
+      font-family: "Suit", sans-serif;
+      font-weight: 400;
+    }
+
+    .remodeling-copy-title {
+      font-size: clamp(18px, 1.65vw, 44px);
+      line-height: 1.25;
+      letter-spacing: -.025em;
+    }
+
+    .remodeling-copy-section {
+      flex: 0 0 auto;
+    }
+
+    .remodeling-copy-heading {
+      font-size: clamp(18px, 1.65vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -.025em;
+    }
+
+    .remodeling-copy-subtitle {
+      margin-top: .08em;
+      font-size: clamp(12px, .98vw, 26px);
+      line-height: 1.35;
+    }
+
+    .remodeling-copy-body {
+      margin-top: .72em;
+      font-size: clamp(10px, .78vw, 21px);
+      line-height: 1.36;
     }
 
     .s3 .r22 {
@@ -1100,12 +1692,12 @@
       right: 4%;
       left: auto;
       width: 62%;
-      height: 55%;
+      height: auto;
       max-width: none;
-      max-height: none;
+      max-height: 92%;
       margin: 0;
       padding: 0;
-      overflow: hidden;
+      overflow: auto;
       resize: none;
       border: 1px solid #111;
       border-radius: 0;
@@ -1127,7 +1719,7 @@
       align-self: center;
       margin: 0;
       padding: 0 14px;
-      font: 400 clamp(17px, 1.8vw, 24px)/1.2 "Presentation", "Malgun Gothic", sans-serif;
+      font: 400 clamp(12.75px, 1.35vw, 18px)/1.2 "Presentation", "Malgun Gothic", sans-serif;
     }
 
     .use-change-dialog-close {
@@ -1139,16 +1731,16 @@
       border-left: 1px solid #111;
       background: transparent;
       color: inherit;
-      font: 400 clamp(24px, 2.8vw, 36px)/1 "Presentation", Arial, sans-serif;
+      font: 400 clamp(12px, 1.4vw, 18px)/1 "Presentation", Arial, sans-serif;
       cursor: pointer;
     }
 
     .use-change-dialog-body {
-      height: calc(100% - clamp(42px, 5vw, 58px));
+      height: auto;
       max-height: none;
-      overflow: auto;
+      overflow: visible;
       padding: clamp(20px, 3vw, 38px);
-      font: 400 clamp(15px, 1.9vw, 22px)/1.75 "Presentation", "Malgun Gothic", sans-serif;
+      font: 400 clamp(11.25px, 1.425vw, 16.5px)/1.75 "Presentation", "Malgun Gothic", sans-serif;
     }
 
     .use-change-dialog-body p { margin: 0; }
@@ -1163,8 +1755,9 @@
     .use-change-dialog-list strong { font-weight: 700; }
 
     @media (max-width: 720px) {
-      .use-change-dialog { top: 4%; right: 4%; left: auto; width: 62%; height: 55%; }
-      .use-change-dialog-body { height: calc(100% - 42px); padding: 18px; font-size: clamp(14px, 3.6vw, 18px); }
+      .use-change-dialog { top: 4%; right: 4%; left: auto; width: 62%; height: auto; max-height: 92%; }
+      .use-change-dialog-title { font-size: clamp(12px, 2.7vw, 18px); }
+      .use-change-dialog-body { height: auto; padding: 18px; font-size: clamp(10.5px, 2.7vw, 13.5px); overflow: visible; }
       .use-change-dialog-list { gap: 14px; margin-top: 24px; }
     }
 
@@ -1233,7 +1826,7 @@
       border: 0;
       background: transparent;
       color: inherit;
-      font: 400 clamp(19.5px, 2.25vw, 33px)/1.65 "Presentation", "Malgun Gothic", sans-serif;
+      font: 400 clamp(13.65px, 1.575vw, 23.1px)/1.65 "Presentation", "Malgun Gothic", sans-serif;
       letter-spacing: normal;
       text-align: left;
       cursor: pointer;
@@ -1348,6 +1941,27 @@
       touch-action: none;
       transition: box-shadow 150ms ease;
     }
+
+    .use-change-throw-hint {
+      position: absolute;
+      z-index: 2;
+      width: clamp(72px, 7.4vw, 104px);
+      height: clamp(30px, 3.1vw, 42px);
+      overflow: visible;
+      color: #888;
+      pointer-events: none;
+      transform: translateX(-50%);
+      transition: opacity 160ms ease;
+    }
+
+    .use-change-throw-hint text {
+      fill: currentColor;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10px;
+      letter-spacing: .15px;
+    }
+
+    .use-change-throw-hint.is-hidden { opacity: 0; }
 
     .use-change-ball-image {
       display: block;
@@ -1533,12 +2147,51 @@
       border: 0;
     }
 
+    .boundary-dissolve-title {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(7px, .9vw, 18px);
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      color: #fff;
+      font: 700 clamp(10px, 1.6vw, 25px)/1 Suit, sans-serif;
+      letter-spacing: 0;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+    }
+
+    .boundary-dissolve-word {
+      display: inline-flex;
+      white-space: nowrap;
+    }
+
+    .boundary-dissolve-letter {
+      display: inline-block;
+      pointer-events: auto;
+      transform-origin: 50% 100%;
+      transition: transform 360ms cubic-bezier(.48, 0, .8, .35), opacity 320ms ease, filter 320ms ease;
+      will-change: transform, opacity, filter;
+    }
+
+    .boundary-dissolve-letter.is-melting {
+      transform: translateY(.62em) scaleY(.12) skewX(-8deg);
+      opacity: .12;
+      filter: blur(2.5px);
+    }
+
     .s5 {
       background: var(--purple);
     }
 
     .s5 .r27 {
-      inset: 0 0 2.2%;
+      inset: 0 0 5.6%;
       --fill: var(--purple);
       --label: var(--white);
     }
@@ -1547,9 +2200,27 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 2.2%;
+      height: 5.6%;
       --fill: var(--yellow);
     }
+
+    .s5 .r28-footer {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      align-items: center;
+      gap: clamp(8px, 2vw, 28px);
+      padding: 0 clamp(12px, 1.9vw, 28px);
+      color: var(--purple);
+      font: 400 clamp(9px, .95vw, 14px)/1.15 "Suit", Arial, sans-serif;
+    }
+
+    .s5 .r28-footer p { margin: 0; }
+    .s5 .r28-footer-title { font-weight: 700; }
+    .s5 .r28-footer-center { text-align: center; }
+    .s5 .r28-footer-copyright { align-self: end; justify-self: end; padding-bottom: clamp(3px, .45vw, 7px); text-align: right; }
+    .s5 .r28::after { top: 3px; right: 4px; bottom: auto; color: var(--purple); }
 
     /* ───────── MOBILE (720px 이하): 칸 재배치 ─────────
        화면 한 장 = 4열 x 8행, 비율 1:2 → 1칸이 정사각형.
@@ -1658,15 +2329,37 @@
         --x: 0;
         --y: 0.35;
         --w: 2;
-        --h: 1;
+        --h: 0.55;
       }
 
       .s2 .r14 {
         --x: 0;
-        --y: 1.35;
+        --y: 0.9;
         --w: 2;
-        --h: 3;
+        --h: 3.45;
       }
+
+      .microscope-panel { grid-template-rows: minmax(0, 30%) minmax(0, 13%) minmax(0, 34%) minmax(0, 1fr); gap: 4px; padding: clamp(10px, 2.2vw, 16px) 5px 5px; }
+      .microscope-workbench { grid-template-columns: minmax(39px, .38fr) minmax(0, 1fr); gap: 3px; }
+      .microscope-workbench { top: 0; }
+      .microscope-controls { gap: 3px; font-size: clamp(5px, 1.55vw, 7px); }
+      .microscope-magnifications { gap: 2px; }
+      .microscope-control-button { min-height: 14px; padding: 1px; }
+      .microscope-toggles { gap: 2px; }
+      .microscope-toggle { gap: 2px; }
+      .microscope-toggle input { width: 9px; height: 9px; }
+      .microscope-slider input { height: 9px; }
+      .microscope-view { width: min(100%, 18vh); }
+      .microscope-position { grid-template-columns: 1fr; gap: 2px; font-size: clamp(5px, 1.4vw, 7px); }
+      .microscope-position { top: -6px; margin-bottom: -6px; }
+      .microscope-overview { width: 56%; transform: translateY(-4px); }
+      .microscope-coordinates { justify-content: space-between; }
+      .microscope-coordinates output { font-size: clamp(6px, 1.55vw, 8px); }
+      .microscope-thumbnails { gap: 2px; }
+      .microscope-thumbnail span { font-size: 7px; }
+      .microscope-caption-title { margin-bottom: 2px; font-size: clamp(6px, 1vw, 20px); }
+      .microscope-caption-copy { margin-bottom: 4px; font-size: clamp(5.5px, 1.55vw, 8px); line-height: 1.18; }
+      .s2 .r13 .expanded-title { font-size: clamp(14.4px, 3.24vw, 21.6px); }
 
       .s2 .r15 {
         --x: 2;
@@ -1740,7 +2433,7 @@
       .use-change-columns { gap: 7px; margin-top: 2px; }
       .use-change-column-title { margin-bottom: 7px; padding-bottom: 0; font-size: clamp(13px, 3.2vw, 18px); font-weight: 400; line-height: 1.15; }
       .use-group-list { gap: 0; }
-      .use-group-button { padding: 1px 2px; font-size: clamp(18px, 5.1vw, 27px); font-weight: 400; line-height: 1.65; letter-spacing: normal; }
+      .use-group-button { padding: 1px 2px; font-size: clamp(12.6px, 3.57vw, 18.9px); font-weight: 400; line-height: 1.65; letter-spacing: normal; }
       .use-detail-list { gap: 0; }
       .use-detail-list li,.use-detail-placeholder { gap: 3px; font-size: clamp(11px, 3vw, 15px); font-weight: 400; line-height: 1.2; }
       .use-change-bottom { min-height: clamp(48px, 7vh, 62px); padding-top: 2px; }
@@ -1783,15 +2476,24 @@
         --x: 0;
         --y: 0;
         --w: 4;
-        --h: 7.85;
+        --h: 7.55;
       }
 
       .s5 .r28 {
         --x: 0;
-        --y: 7.85;
+        --y: 7.55;
         --w: 4;
-        --h: 0.15;
+        --h: 0.45;
       }
+
+      .s5 .r28-footer {
+        grid-template-columns: 1fr 1.35fr 1fr;
+        gap: 4px;
+        padding: 0 8px;
+        font-size: clamp(6px, 1.7vw, 9px);
+        line-height: 1.05;
+      }
+      .s5 .r28-footer-copyright { padding-bottom: 4px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1837,8 +2539,9 @@
       </div>
 
       <div class="region r10" data-number="10">
-        <img class="ten-heading" src="10/10.png" alt="Architecture as a Second Body"><div class="ten-description">Architecture is both a vessel for humanity and an extension of the human form. Much like the human body possesses a skeleton, skin, and organs, a building is composed of structure, facade, spaces, and systems.</div>
-        <img class="ten-composition" src="10/10-1.png" alt="Body parts and architectural elements">
+        <img class="ten-heading" src="10/10.png" alt="Architecture as a Second Body" draggable="false">
+        <div class="ten-description">Architecture is both a vessel for humanity and an extension of the human form. Much like the human body possesses a skeleton, skin, and organs, a building is composed of structure, facade, spaces, and systems.</div>
+        <div class="ten-sticker-stage" id="ten-sticker-stage" aria-label="신체와 건축 부품 이미지 스티커. 드래그해 이동하고 가장자리에서 회전할 수 있습니다."></div>
       </div>
     </section>
     <section class="screen s2" aria-label="두 번째 화면">
@@ -1849,8 +2552,58 @@
         <div class="expanded-noise" aria-hidden="true"></div>
         <div class="expanded-title" aria-hidden="true"><span class="expanded-word">Expanded</span><span class="expanded-word expanded-word-body">Body</span></div>
       </div>
-      <div class="region r14" data-number="14"></div>
-      <div class="region r15" data-number="15"></div>
+      <div class="region r14" data-number="14" aria-label="대화형 현미경">
+        <div class="microscope-panel" id="microscope-panel-14">
+          <div class="microscope-workbench">
+            <aside class="microscope-controls" aria-label="현미경 조작">
+              <div class="microscope-magnifications" role="group" aria-label="배율">
+                <button class="microscope-control-button" type="button" data-magnification="20">×20</button>
+                <button class="microscope-control-button" type="button" data-magnification="10">×10</button>
+                <button class="microscope-control-button" type="button" data-magnification="40">×40</button>
+                <button class="microscope-control-button is-active" type="button" data-magnification="2" aria-pressed="true">×2</button>
+              </div>
+              <div class="microscope-toggles">
+                <label class="microscope-toggle"><input id="microscope-grid-toggle" type="checkbox">Grid</label>
+                <label class="microscope-toggle"><input id="microscope-graticule-toggle" type="checkbox">Graticule</label>
+              </div>
+              <label class="microscope-slider">Light<input id="microscope-light" type="range" min="60" max="150" value="100" aria-label="라이트 밝기"></label>
+              <label class="microscope-slider">Focus<input id="microscope-focus" type="range" min="0" max="8" value="0" aria-label="초점"></label>
+            </aside>
+            <div class="microscope-view-wrap">
+              <div class="microscope-view" id="microscope-view">
+                <img class="microscope-view-image" id="microscope-image" src="14/14-1.jpg" alt="현미경으로 보는 이미지">
+                <span class="microscope-grid" aria-hidden="true"></span>
+                <span class="microscope-graticule" aria-hidden="true"></span>
+                <span class="microscope-crosshair" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="microscope-position">
+            <div class="microscope-overview" id="microscope-overview" aria-label="전체 이미지에서 관찰 위치 선택">
+              <img id="microscope-overview-image" src="14/14-1.jpg" alt="">
+              <span class="microscope-overview-window" id="microscope-overview-window" aria-hidden="true"></span>
+            </div>
+            <div class="microscope-coordinates" aria-label="관찰 좌표"><output id="microscope-coordinate-readout">X 0000 · Y 0000</output></div>
+          </div>
+          <div class="microscope-thumbnails" role="group" aria-label="현미경 이미지 선택">
+            <button class="microscope-thumbnail is-active" type="button" data-image-index="1" aria-label="이미지 1 선택" aria-pressed="true"><img src="14/14-1.jpg" alt=""><span>1</span></button>
+            <button class="microscope-thumbnail" type="button" data-image-index="2" aria-label="이미지 2 선택" aria-pressed="false"><img src="14/14-2.jpg" alt=""><span>2</span></button>
+            <button class="microscope-thumbnail" type="button" data-image-index="3" aria-label="이미지 3 선택" aria-pressed="false"><img src="14/14-3.jpg" alt=""><span>3</span></button>
+            <button class="microscope-thumbnail" type="button" data-image-index="4" aria-label="이미지 4 선택" aria-pressed="false"><img src="14/14-4.jpg" alt=""><span>4</span></button>
+            <button class="microscope-thumbnail" type="button" data-image-index="5" aria-label="이미지 5 선택" aria-pressed="false"><img src="14/14-5.jpg" alt=""><span>5</span></button>
+            <button class="microscope-thumbnail" type="button" data-image-index="6" aria-label="이미지 6 선택" aria-pressed="false"><img src="14/14-6.jpg" alt=""><span>6</span></button>
+            <button class="microscope-thumbnail" type="button" data-image-index="7" aria-label="이미지 7 선택" aria-pressed="false"><img src="14/14-7.jpg" alt=""><span>7</span></button>
+            <button class="microscope-thumbnail" type="button" data-image-index="8" aria-label="이미지 8 선택" aria-pressed="false"><img src="14/14-8.jpg" alt=""><span>8</span></button>
+          </div>
+          <div class="microscope-caption" id="microscope-caption" aria-label="이미지 제목과 내용" aria-live="polite">
+            <h2 class="microscope-caption-title microscope-caption-title-en" id="microscope-caption-title-en"></h2>
+            <h3 class="microscope-caption-title microscope-caption-title-ko" id="microscope-caption-title-ko"></h3>
+            <p class="microscope-caption-copy microscope-caption-copy-en" id="microscope-caption-copy-en"></p>
+            <p class="microscope-caption-copy microscope-caption-copy-ko" id="microscope-caption-copy-ko"></p>
+          </div>
+        </div>
+      </div>
+      <div class="region r15" data-number="15"><img class="area-image" src="15/15.jpg" alt=""></div>
       <div class="region r15-cutout" data-number="16"><img class="area-image" src="16/16.jpg" alt=""><div class="image-quote">Architecture is a space that houses human beings, as well as another body that extends the human form.</div></div>
       <div class="region r16" data-number="17">
         <div class="card-stage-17" aria-label="겹쳐 놓인 이미지 카드">
@@ -1897,8 +2650,55 @@
         <div class="marquee-track" id="future-flow-track"></div>
       </div>
       <div class="region r19" data-number="20"><img class="section-title-20" src="20/20.png" alt="2 The identity of architecture is not fixed."></div>
-      <div class="region r20" data-number="21"></div>
-      <div class="region r21" data-number="22"></div>
+      <div class="region r20" data-number="21" id="facelift-panel-21">
+        <div class="facelift-workbench">
+          <div class="facelift-building" id="facelift-building" aria-label="Cuttable facade and added stickers">
+            <img class="facelift-structure" src="21/21-1.png" alt="">
+            <canvas class="facelift-skin" id="facelift-skin" aria-label="Cut only the outer brick facade"></canvas>
+            <canvas class="facelift-cut-preview" id="facelift-cut-preview" aria-hidden="true"></canvas>
+            <div class="facelift-piece-layer" id="facelift-piece-layer" aria-label="Cut facade pieces"></div>
+            <div class="facelift-stickers" id="facelift-stickers"></div>
+          </div>
+          <div class="facelift-palette" role="group" aria-label="Facade sticker pieces">
+            <button class="facelift-hanger" type="button" data-sticker="21-12.png" data-label="Door" aria-label="Add door" aria-pressed="false"><img src="21/21-3.png" alt=""></button>
+            <button class="facelift-hanger" type="button" data-sticker="21-13.png" data-label="Window" aria-label="Add window" aria-pressed="false"><img src="21/21-4.png" alt=""></button>
+            <button class="facelift-hanger" type="button" data-sticker="21-14.png" data-label="Perforated metal" aria-label="Add perforated metal" aria-pressed="false"><img src="21/21-5.png" alt=""></button>
+            <button class="facelift-hanger" type="button" data-sticker="21-15.png" data-label="Concrete" aria-label="Add concrete" aria-pressed="true"><img src="21/21-6.png" alt=""></button>
+            <button class="facelift-hanger" type="button" data-sticker="21-16.png" data-label="Polycarbonate" aria-label="Add polycarbonate" aria-pressed="false"><img src="21/21-7.png" alt=""></button>
+            <button class="facelift-hanger" type="button" data-sticker="21-17.png" data-label="Brick" aria-label="Add brick" aria-pressed="false"><img src="21/21-8.png" alt=""></button>
+          </div>
+          <div class="facelift-tray" aria-label="Facade cutting tools">
+            <img src="21/21-9.png" alt="">
+            <button class="facelift-knife" type="button" data-cut-tool="one" data-tray-left="62" aria-label="Select knife one" aria-pressed="false"><img src="21/21-10.png" alt=""></button>
+            <button class="facelift-knife" type="button" data-cut-tool="two" data-tray-left="72" aria-label="Select knife two" aria-pressed="false"><img src="21/21-11.png" alt=""></button>
+          </div>
+        </div>
+        <footer class="facelift-footer">
+          <p class="facelift-title">Architectural Facelift</p>
+          <p class="facelift-selection" id="facelift-selection">Concrete</p>
+          <div class="facelift-actions" aria-label="Facade controls">
+            <button class="facelift-action" type="button" id="facelift-duplicate" aria-label="Duplicate selected material" title="Duplicate selected material" disabled>＋</button>
+            <button class="facelift-action facelift-action-front" type="button" id="facelift-front" aria-label="Bring selected item to front">↑</button>
+            <button class="facelift-action" type="button" id="facelift-undo" aria-label="Undo last change">↶</button>
+            <button class="facelift-action" type="button" id="facelift-reset" aria-label="Reset facade">↻</button>
+          </div>
+        </footer>
+      </div>
+      <div class="region r21" data-number="22">
+        <article class="remodeling-copy" aria-label="Remodeling and change of use">
+          <h1 class="remodeling-copy-title">Remodeling<br>&amp;Change of Use</h1>
+          <section class="remodeling-copy-section">
+            <h2 class="remodeling-copy-heading">Remodeling</h2>
+            <p class="remodeling-copy-subtitle">Physical Maintenance<br>&amp; Modification</p>
+            <p class="remodeling-copy-body">Just as an individual reshapes their physique through exercise, updates their wardrobe, or enhances their skin and metabolism through treatments, remodeling is a physical intervention that upgrades a building’s exterior envelope (Skin) and internal systems (MEP) without altering its legal identity.</p>
+          </section>
+          <section class="remodeling-copy-section">
+            <h2 class="remodeling-copy-heading">Change of Use</h2>
+            <p class="remodeling-copy-subtitle">Shift of Social Identity</p>
+            <p class="remodeling-copy-body">Even within the exact same physical frame, transitioning from a student to a corporate worker or an artist fundamentally alters a person’s social role and permitted actions on their ID card. Similarly, a change of use rewrites a building’s legal status on the building register, assigning it an entirely new purpose in society.</p>
+          </section>
+        </article>
+      </div>
       <div class="region r22" data-number="23" aria-label="용도변경 시설군 선택 인터랙션">
         <div class="use-change-panel">
           <header class="use-change-header">
@@ -1945,6 +2745,10 @@
             <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
             <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
             <span class="use-change-ball-echo is-falling" aria-hidden="true"></span>
+            <svg class="use-change-throw-hint" aria-hidden="true" viewBox="0 0 100 38">
+              <defs><path id="use-change-throw-hint-arc" d="M 5 34 Q 50 -7 95 34"></path></defs>
+              <text><textPath href="#use-change-throw-hint-arc" startOffset="50%" text-anchor="middle">Throw me!</textPath></text>
+            </svg>
             <button class="use-change-ball is-falling" id="use-change-ball" type="button" aria-label="신고. 공을 끌어당겨 던지기."><img class="use-change-ball-image" id="use-change-ball-image" src="23/R.png" alt=""></button>
           </div>
           <dialog class="use-change-dialog" id="use-change-dialog" aria-labelledby="use-change-dialog-title">
@@ -1973,14 +2777,23 @@
         </div>
       </div>
       <div class="region r24" data-number="25"><img class="area-image" src="25/25.jpg" alt=""><div class="image-quote">A space that was just a warehouse until yesterday can become a bedroom today.</div></div>
-      <div class="region r25" data-number="26"></div>
+      <div class="region r25" data-number="26"><h2 class="boundary-dissolve-title" id="boundary-dissolve-title" aria-label="Where Boundaries Dissolve, Humans Become Architecture."></h2></div>
     </section>
     <section class="screen s4" aria-label="네 번째 화면">
       <div class="region r26" data-number="27"><iframe class="voxel-face-frame" src="test/voxel_face.html" title="Voxel face interaction"></iframe><img class="section-title-27" src="27/27.png" alt="3 Merging self and space births a new identity"></div>
     </section>
     <section class="screen s5" aria-label="다섯 번째 화면">
       <div class="region r27" data-number="28"></div>
-      <div class="region r28" data-number="29"></div>
+      <div class="region r28" data-number="29">
+        <div class="r28-footer">
+          <div class="r28-footer-left">
+            <p class="r28-footer-title">Human-Building Anatomy</p>
+            <p>UX Media Studio (AI) Final Project</p>
+          </div>
+          <p class="r28-footer-center">Department of Visual Communication Design, College of Art &amp; Design,<br>Seoul National University of Science and Technology (SeoulTech)</p>
+          <p class="r28-footer-copyright">© 2026 Jin Lee. All rights reserved.</p>
+        </div>
+      </div>
     </section>
   </main>
   <script src="9/two-point-clouds-data.js"></script>
@@ -2191,6 +3004,11 @@
           useChangeBall.style.bottom = 'auto';
           useChangeBall.style.transform = 'none';
           const now = performance.now();
+          const throwHint = ballStage.querySelector('.use-change-throw-hint');
+          if (throwHint) {
+            throwHint.style.left = `${ballX + useChangeBall.offsetWidth / 2}px`;
+            throwHint.style.top = `${Math.max(0, ballY - 26)}px`;
+          }
           const speed = Math.hypot(ballVelocityX, ballVelocityY);
           if (speed > 0.35) {
             lastBallDirectionX = ballVelocityX / speed;
@@ -2285,6 +3103,8 @@
         placeBall();
         useChangeBall.addEventListener('pointerdown', (event) => {
           ballDragging = true;
+          const throwHint = ballStage.querySelector('.use-change-throw-hint');
+          if (throwHint) throwHint.classList.add('is-hidden');
           if (ballAnimation) window.cancelAnimationFrame(ballAnimation);
           ballAnimation = 0;
           const stageRect = ballStage.getBoundingClientRect();
@@ -2329,6 +3149,125 @@
         window.addEventListener('resize', () => {
           placeBall();
         }, { passive: true });
+      }
+
+      const tenStickerStage = document.getElementById('ten-sticker-stage');
+      if (tenStickerStage) {
+        const stickerPlacements10 = [
+          { id: 1, x: 9.4, y: 41.4, w: 6.2 },
+          { id: 2, x: 9.4, y: 50.2, w: 6.2 },
+          { id: 3, x: 9.4, y: 59.0, w: 6.2 },
+          { id: 4, x: 17.8, y: 41.4, w: 6.2 },
+          { id: 5, x: 17.8, y: 50.2, w: 6.2 },
+          { id: 6, x: 17.8, y: 59.0, w: 6.2 },
+          { id: 7, x: 28.7, y: 44.0, w: 23.5 },
+          { id: 8, x: 53.1, y: 36.1, w: 8.5 },
+          { id: 9, x: 53.0, y: 49.6, w: 8.3 },
+          { id: 10, x: 63.7, y: 36.2, w: 8.2 },
+          { id: 11, x: 63.5, y: 49.8, w: 8.0 },
+          { id: 12, x: 76.2, y: 44.8, w: 6.0 },
+          { id: 13, x: 76.0, y: 54.5, w: 6.0 },
+          { id: 14, x: 76.0, y: 61.2, w: 6.0 },
+          { id: 15, x: 84.2, y: 44.8, w: 6.0 },
+          { id: 16, x: 84.0, y: 56.0, w: 5.8 },
+          { id: 17, x: 91.1, y: 56.0, w: 5.8 },
+          { id: 18, x: 7.0, y: 66.4, w: 25.2 },
+          { id: 19, x: 6.4, y: 81.8, w: 27.0 },
+          { id: 20, x: 38.3, y: 65.8, w: 7.0 },
+          { id: 21, x: 46.5, y: 65.8, w: 7.0 },
+          { id: 22, x: 54.0, y: 66.2, w: 16.7 },
+          { id: 23, x: 72.3, y: 73.6, w: 19.0 }
+        ];
+        const stickers10 = stickerPlacements10.map((placement, index) => {
+          const sticker = document.createElement('img');
+          sticker.className = 'ten-sticker';
+          sticker.src = `10/10-${placement.id}.png`;
+          sticker.alt = `10-${placement.id}`;
+          sticker.draggable = false;
+          sticker.style.left = `${placement.x}%`;
+          sticker.style.top = `${placement.y}%`;
+          sticker.style.width = `${placement.w}%`;
+          sticker.style.zIndex = String(index + 1);
+          sticker.dataset.stickerId = String(placement.id);
+          tenStickerStage.appendChild(sticker);
+          return sticker;
+        });
+
+        let activeSticker10 = null;
+        let gesture10 = 'move';
+        let dragOffsetX10 = 0;
+        let dragOffsetY10 = 0;
+        let rotationStartAngle10 = 0;
+        let rotationStartValue10 = 0;
+        let nextStickerDepth10 = stickers10.length + 1;
+        tenStickerStage.addEventListener('pointerdown', (event) => {
+          const sticker = event.target.closest('.ten-sticker');
+          if (!sticker || (event.button !== 0 && event.pointerType !== 'touch')) return;
+          const stageRect = tenStickerStage.getBoundingClientRect();
+          const stickerRect = sticker.getBoundingClientRect();
+          activeSticker10 = sticker;
+          dragOffsetX10 = event.clientX - stickerRect.left;
+          dragOffsetY10 = event.clientY - stickerRect.top;
+          const edgeDistance = Math.min(
+            event.clientX - stickerRect.left,
+            stickerRect.right - event.clientX,
+            event.clientY - stickerRect.top,
+            stickerRect.bottom - event.clientY
+          );
+          const rotateEdge = Math.max(6, Math.min(22, Math.min(stickerRect.width, stickerRect.height) * .16));
+          gesture10 = edgeDistance <= rotateEdge ? 'rotate' : 'move';
+          const centerX = stickerRect.left + stickerRect.width / 2;
+          const centerY = stickerRect.top + stickerRect.height / 2;
+          rotationStartAngle10 = Math.atan2(event.clientY - centerY, event.clientX - centerX);
+          const transform = getComputedStyle(sticker).transform;
+          const matrix = transform === 'none' ? null : new DOMMatrixReadOnly(transform);
+          rotationStartValue10 = matrix ? Math.atan2(matrix.b, matrix.a) : 0;
+          sticker.style.zIndex = String(nextStickerDepth10++);
+          sticker.classList.add('is-dragging');
+          sticker.classList.toggle('is-rotating', gesture10 === 'rotate');
+          sticker.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        tenStickerStage.addEventListener('pointermove', (event) => {
+          if (activeSticker10) return;
+          stickers10.forEach((sticker) => sticker.removeAttribute('data-cursor-gesture'));
+          const sticker = event.target.closest('.ten-sticker');
+          if (!sticker) return;
+          const rect = sticker.getBoundingClientRect();
+          const edgeDistance = Math.min(
+            event.clientX - rect.left,
+            rect.right - event.clientX,
+            event.clientY - rect.top,
+            rect.bottom - event.clientY
+          );
+          const rotateEdge = Math.max(6, Math.min(22, Math.min(rect.width, rect.height) * .16));
+          if (edgeDistance <= rotateEdge) sticker.dataset.cursorGesture = 'rotate';
+        });
+        tenStickerStage.addEventListener('pointermove', (event) => {
+          if (!activeSticker10) return;
+          const stageRect = tenStickerStage.getBoundingClientRect();
+          const stickerRect = activeSticker10.getBoundingClientRect();
+          if (gesture10 === 'rotate') {
+            const centerX = stickerRect.left + stickerRect.width / 2;
+            const centerY = stickerRect.top + stickerRect.height / 2;
+            const pointerAngle = Math.atan2(event.clientY - centerY, event.clientX - centerX);
+            activeSticker10.style.transform = `rotate(${rotationStartValue10 + pointerAngle - rotationStartAngle10}rad)`;
+            return;
+          }
+          const maxX = Math.max(0, stageRect.width - stickerRect.width);
+          const maxY = Math.max(0, stageRect.height - stickerRect.height);
+          const left = Math.min(maxX, Math.max(0, event.clientX - stageRect.left - dragOffsetX10));
+          const top = Math.min(maxY, Math.max(0, event.clientY - stageRect.top - dragOffsetY10));
+          activeSticker10.style.left = `${left / stageRect.width * 100}%`;
+          activeSticker10.style.top = `${top / stageRect.height * 100}%`;
+        });
+        const releaseSticker10 = () => {
+          if (!activeSticker10) return;
+          activeSticker10.classList.remove('is-dragging', 'is-rotating');
+          activeSticker10 = null;
+        };
+        tenStickerStage.addEventListener('pointerup', releaseSticker10);
+        tenStickerStage.addEventListener('pointercancel', releaseSticker10);
       }
 
       const cardStage17 = document.querySelector('.card-stage-17');
@@ -2993,6 +3932,1097 @@
       if (!openButton || !dialog || !closeButton) return;
       openButton.addEventListener('click', () => dialog.show());
       closeButton.addEventListener('click', () => dialog.close());
+    })();
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById('microscope-panel-14');
+      if (!panel) return;
+      const view = panel.querySelector('#microscope-view');
+      const image = panel.querySelector('#microscope-image');
+      const overview = panel.querySelector('#microscope-overview');
+      const overviewImage = panel.querySelector('#microscope-overview-image');
+      const overviewWindow = panel.querySelector('#microscope-overview-window');
+      const readout = panel.querySelector('#microscope-coordinate-readout');
+      const captionTitleEn = panel.querySelector('#microscope-caption-title-en');
+      const captionTitleKo = panel.querySelector('#microscope-caption-title-ko');
+      const captionCopyEn = panel.querySelector('#microscope-caption-copy-en');
+      const captionCopyKo = panel.querySelector('#microscope-caption-copy-ko');
+      const thumbnailButtons = Array.from(panel.querySelectorAll('.microscope-thumbnail'));
+      const magnificationButtons = Array.from(panel.querySelectorAll('[data-magnification]'));
+      const images = thumbnailButtons.map((button) => `14/14-${button.dataset.imageIndex}.jpg`);
+      const captions = [
+        {
+          titleEn: 'Le Corbusier, Le Modulor, 1948',
+          titleKo: '르 코르뷔지에, 《모듈러》, 1948',
+          en: 'In modern architecture, the body became a dynamic measure that moves and breathes. Doorknobs, stair risers, and window heights are fossils of human motion solidified in concrete—an exoskeleton crystallized outward from the body.',
+          ko: '근대 건축에서 신체는 움직이고 숨 쉬는 역동적 척도가 되었다. 문손잡이의 위치, 계단의 단높이, 창의 높이는 모두 인간의 신체 궤적이 콘크리트 속에 굳어져 남긴 화석이며, 공간은 움직임이 응고된 외골격이다.'
+        },
+        {
+          en: 'In the modern era, the body became a dynamic measure that moves and breathes—generating a golden-ratio sequence from an adult’s reach (226 cm) and navel height (113 cm). Doorknobs, stair risers, and window heights are fossils of bodily trajectories solidified in concrete; space is not a box confining humans, but an exoskeleton crystallized outward from motion.',
+          ko: '근대에 이르러 신체는 움직이고 숨 쉬는 역동적 척도가 되었으며, 성인의 팔 높이(226cm)와 배꼽 높이(113cm)는 살과 뼈의 황금비 수열을 만들어냈다. 문손잡이, 계단의 단높이, 창의 높이는 모두 신체 궤적이 콘크리트 속에 굳어진 화석이며, 공간은 인간을 가두는 상자가 아니라 움직임이 바깥으로 응고된 외골격이다.'
+        },
+        {
+          titleEn: 'Vitruvius, De Architectura',
+          titleKo: '비트루비우스, 《건축십서》',
+          en: 'The origin of architecture lies not in stone or wood, but in the anatomical order of the human body. Column and beam proportions translate how joints and skeletons bear weight, making every building an anatomical diagram transposed into stone.',
+          ko: '건축의 기원은 돌이나 나무가 아닌 인간 신체의 해부학적 질서에 있다. 기둥과 들보의 비례는 인체의 관절과 골격이 하중을 지탱하는 비율을 번역한 것이며, 모든 건축은 인간이라는 원형이 석조 구조로 치환된 또 하나의 해부도다.'
+        },
+        {
+          en: 'Overlaying a square grid, circle, and square onto an outstretched body proves that human anatomical symmetry is the geometric archetype for architectural plans and spatial grids.',
+          ko: '팔다리를 뻗은 인체 위에 정방형 격자와 원, 정사각형을 겹친 도판으로, 인간의 해부학적 대칭이 곧 건축 평면과 공간 그리드를 구획하는 기하학적 원형임을 증명한다.'
+        },
+        {
+          en: 'Architectural proportions originate directly from human anatomical units—the finger (Digitus), palm (Palmus), cubit (Cubitus), and foot (Pes). Column thicknesses and beam spans are spatial translations of living bodily dimensions.',
+          ko: '건축의 비례는 손가락, 손바닥, 팔꿈치, 발이라는 인간 신체의 단위에서 직접 비롯되었다. 기둥의 굵기와 들보 간격은 살아 있는 신체 치수를 공간적 모듈로 번역한 결과물이다.'
+        },
+        {
+          en: 'Combining octagonal geometry (θ = 1 + √2) with human stride units—steps (Gradus) and paces (Passus)—this diagram shows how walking rhythm dictates column spacing, arch height, and architectural elevation.',
+          ko: '팔각형 기하학(θ = 1 + √2)과 인간의 보폭 단위(한 걸음, 두 걸음)를 결합한 도면으로, 걷는 신체의 리듬이 회랑의 기둥 간격과 아치 높이, 입면의 질서를 결정함을 보여준다.'
+        },
+        {
+          titleEn: 'Marshall McLuhan, Understanding Media, 1964',
+          titleKo: '마셜 맥루언, 《미디어의 이해》, 1964',
+          en: 'If clothing is our first artificial skin, walls and roofs form a vast second body amplifying human thermoregulation and immunity. Internal pipes and ducts act as externalized vessels and airways, while the facade shields life like an epidermis.',
+          ko: '의복이 첫 번째 인공 피부라면, 건축의 벽체와 지붕은 인간의 체온 조절과 면역 체계를 공간으로 증폭시킨 거대한 제2의 신체다. 건물 내부의 배관과 환기구는 외부화된 혈관과 호흡기이며, 외피는 내부 생명을 지키는 표피다.'
+        },
+        {
+          titleEn: 'Juhani Pallasmaa, The Eyes of the Skin, 1996',
+          titleKo: '유하니 팔라스마, 《건축과 감각》, 1996',
+          en: 'Architecture is not merely visual geometry, but a tactile field imprinted directly onto skin, muscle, and bone. Humans remember space through contact as space absorbs human traces—forming a single organic system co-evolving through shared senses.',
+          ko: '건축은 눈으로만 보는 기하학이 아니라 피부와 근육, 골격에 직접 각인되는 촉각적 기억의 장이다. 인간은 신체 접촉으로 공간을 기억하고 공간은 거주자의 흔적을 흡수하며, 둘은 감각을 교환하며 공진화하는 하나의 유기체다.'
+        }
+      ];
+      let magnification = 2;
+      let panX = 0.5;
+      let panY = 0.5;
+      let selectingPosition = false;
+      let draggingInsideView = false;
+      let viewDragOrigin = null;
+
+      const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+      const getImageMetrics = () => {
+        const naturalWidth = image.naturalWidth || 1;
+        const naturalHeight = image.naturalHeight || 1;
+        const viewWidth = Math.max(1, view.clientWidth);
+        const viewHeight = Math.max(1, view.clientHeight);
+        const fitScale = Math.max(viewWidth / naturalWidth, viewHeight / naturalHeight);
+        const imageWidth = naturalWidth * fitScale * magnification;
+        const imageHeight = naturalHeight * fitScale * magnification;
+        const cropWidth = Math.min(1, viewWidth / imageWidth);
+        const cropHeight = Math.min(1, viewHeight / imageHeight);
+        return {
+          naturalWidth, naturalHeight, viewWidth, viewHeight, imageWidth, imageHeight, cropWidth, cropHeight,
+          minX: cropWidth / 2, maxX: 1 - cropWidth / 2,
+          minY: cropHeight / 2, maxY: 1 - cropHeight / 2
+        };
+      };
+      const getOverviewMetrics = (metrics = getImageMetrics()) => {
+        const width = Math.max(1, overview.clientWidth);
+        const height = Math.max(1, overview.clientHeight);
+        const fitScale = Math.min(width / metrics.naturalWidth, height / metrics.naturalHeight);
+        const imageWidth = metrics.naturalWidth * fitScale;
+        const imageHeight = metrics.naturalHeight * fitScale;
+        return {
+          width, height, imageWidth, imageHeight,
+          offsetX: (width - imageWidth) / 2,
+          offsetY: (height - imageHeight) / 2
+        };
+      };
+      const constrainPan = () => {
+        panX = clamp(panX);
+        panY = clamp(panY);
+      };
+      const updateCoordinates = (metrics) => {
+        const x = Math.round(panX * (metrics.naturalWidth - 1));
+        const y = Math.round(panY * (metrics.naturalHeight - 1));
+        readout.textContent = `X ${x} · Y ${y}`;
+      };
+      const updateOverviewWindow = (metrics = getImageMetrics()) => {
+        const overviewMetrics = getOverviewMetrics(metrics);
+        if (!overviewMetrics.width || !overviewMetrics.height) return;
+        const sizeX = metrics.cropWidth * overviewMetrics.imageWidth;
+        const sizeY = metrics.cropHeight * overviewMetrics.imageHeight;
+        overviewWindow.style.width = `${sizeX}px`;
+        overviewWindow.style.height = `${sizeY}px`;
+        overviewWindow.style.left = `${overviewMetrics.offsetX + panX * overviewMetrics.imageWidth}px`;
+        overviewWindow.style.top = `${overviewMetrics.offsetY + panY * overviewMetrics.imageHeight}px`;
+        overviewWindow.style.transform = 'translate(-50%, -50%)';
+      };
+      const updateView = () => {
+        const metrics = getImageMetrics();
+        constrainPan(metrics);
+        image.style.width = `${metrics.imageWidth}px`;
+        image.style.height = `${metrics.imageHeight}px`;
+        image.style.left = `${metrics.viewWidth / 2 - panX * metrics.imageWidth}px`;
+        image.style.top = `${metrics.viewHeight / 2 - panY * metrics.imageHeight}px`;
+        magnificationButtons.forEach((button) => {
+          const active = Number(button.dataset.magnification) === magnification;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        updateCoordinates(metrics);
+        updateOverviewWindow(metrics);
+      };
+      const setPositionFromPointer = (event) => {
+        const metrics = getImageMetrics();
+        const overviewMetrics = getOverviewMetrics(metrics);
+        const rect = overview.getBoundingClientRect();
+        const pointerX = event.clientX - rect.left - overview.clientLeft;
+        const pointerY = event.clientY - rect.top - overview.clientTop;
+        panX = (pointerX - overviewMetrics.offsetX) / overviewMetrics.imageWidth;
+        panY = (pointerY - overviewMetrics.offsetY) / overviewMetrics.imageHeight;
+        constrainPan(metrics);
+        updateView();
+      };
+
+      const updateCaption = (index) => {
+        const caption = captions[index];
+        const hasTitle = Boolean(caption.titleEn || caption.titleKo);
+        captionTitleEn.textContent = caption.titleEn || '';
+        captionTitleKo.textContent = caption.titleKo || '';
+        captionTitleEn.hidden = !caption.titleEn;
+        captionTitleKo.hidden = !caption.titleKo;
+        captionTitleEn.style.display = caption.titleEn ? '' : 'none';
+        captionTitleKo.style.display = caption.titleKo ? '' : 'none';
+        captionCopyEn.textContent = caption.en;
+        captionCopyKo.textContent = caption.ko;
+        if (!hasTitle) {
+          captionTitleEn.style.display = 'none';
+          captionTitleKo.style.display = 'none';
+        }
+      };
+
+      view.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0 && event.pointerType !== 'touch') return;
+        draggingInsideView = true;
+        viewDragOrigin = { x: event.clientX, y: event.clientY, panX, panY };
+        view.setPointerCapture(event.pointerId);
+        view.classList.add('is-dragging');
+        event.preventDefault();
+      });
+      view.addEventListener('pointermove', (event) => {
+        if (!draggingInsideView || !viewDragOrigin || magnification <= 1) return;
+        const metrics = getImageMetrics();
+        panX = viewDragOrigin.panX - (event.clientX - viewDragOrigin.x) / metrics.imageWidth;
+        panY = viewDragOrigin.panY - (event.clientY - viewDragOrigin.y) / metrics.imageHeight;
+        constrainPan(metrics);
+        updateView();
+      });
+      const finishViewDrag = () => {
+        draggingInsideView = false;
+        viewDragOrigin = null;
+        view.classList.remove('is-dragging');
+      };
+      view.addEventListener('pointerup', finishViewDrag);
+      view.addEventListener('pointercancel', finishViewDrag);
+
+      magnificationButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          magnification = Number(button.dataset.magnification);
+          updateView();
+        });
+      });
+      thumbnailButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          image.src = images[index];
+          overviewImage.src = images[index];
+          panX = 0.5;
+          panY = 0.5;
+          updateCaption(index);
+          thumbnailButtons.forEach((item, itemIndex) => {
+            const active = itemIndex === index;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+          updateView();
+        });
+      });
+      panel.querySelector('#microscope-grid-toggle').addEventListener('change', (event) => {
+        view.classList.toggle('has-grid', event.target.checked);
+      });
+      panel.querySelector('#microscope-graticule-toggle').addEventListener('change', (event) => {
+        view.classList.toggle('has-graticule', event.target.checked);
+      });
+      panel.querySelector('#microscope-light').addEventListener('input', (event) => {
+        image.style.filter = `brightness(${Number(event.target.value) / 100}) blur(${panel.querySelector('#microscope-focus').value}px)`;
+      });
+      panel.querySelector('#microscope-focus').addEventListener('input', (event) => {
+        image.style.filter = `brightness(${Number(panel.querySelector('#microscope-light').value) / 100}) blur(${event.target.value}px)`;
+      });
+      overview.addEventListener('pointerdown', (event) => {
+        selectingPosition = true;
+        overview.setPointerCapture(event.pointerId);
+        setPositionFromPointer(event);
+        event.preventDefault();
+      });
+      overview.addEventListener('pointermove', (event) => {
+        if (selectingPosition) setPositionFromPointer(event);
+      });
+      const finishPositionSelect = () => { selectingPosition = false; };
+      overview.addEventListener('pointerup', finishPositionSelect);
+      overview.addEventListener('pointercancel', finishPositionSelect);
+      image.addEventListener('load', updateView);
+      overviewImage.addEventListener('load', updateView);
+      window.addEventListener('resize', updateView);
+      updateCaption(0);
+      updateView();
+    })();
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById('facelift-panel-21');
+      if (!panel) return;
+
+      const building = panel.querySelector('#facelift-building');
+      const workbench = panel.querySelector('.facelift-workbench');
+      const skinCanvas = panel.querySelector('#facelift-skin');
+      const previewCanvas = panel.querySelector('#facelift-cut-preview');
+      const pieceLayer = panel.querySelector('#facelift-piece-layer');
+      const stickerLayer = panel.querySelector('#facelift-stickers');
+      const tray = panel.querySelector('.facelift-tray');
+      const selectionLabel = panel.querySelector('#facelift-selection');
+      const duplicateButton = panel.querySelector('#facelift-duplicate');
+      const hangerButtons = Array.from(panel.querySelectorAll('.facelift-hanger'));
+      const knifeButtons = Array.from(panel.querySelectorAll('[data-cut-tool]'));
+      workbench.append(pieceLayer, stickerLayer, ...knifeButtons);
+      const skinContext = skinCanvas.getContext('2d');
+      const previewContext = previewCanvas.getContext('2d');
+      const skinImage = new Image();
+      const knifeCursor = document.createElement('img');
+      knifeCursor.className = 'facelift-knife-cursor';
+      knifeCursor.alt = '';
+      knifeCursor.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(knifeCursor);
+      skinImage.src = '21/21-2.png';
+
+      let selectedSticker = { asset: '21-15.png', label: 'Concrete' };
+      let cutMode = false;
+      let cutStart = null;
+      let draggedPiece = null;
+      let resizingPiece = null;
+      let pieces = [];
+      let actionHistory = [];
+      let addedStickerCount = 0;
+      let nextPieceId = 1;
+      let selectedPieceId = null;
+      let selectedMaterial = null;
+      let frontZIndex = 30;
+      let bitmapScale = 1;
+      let skinBounds = null;
+
+      const positionKnifeButtons = () => {
+        const workbenchRect = workbench.getBoundingClientRect();
+        const trayRect = tray.getBoundingClientRect();
+        if (!workbenchRect.width || !workbenchRect.height) return;
+        knifeButtons.forEach((button) => {
+          const leftInTray = Number(button.dataset.trayLeft) || 0;
+          button.style.left = `${((trayRect.left - workbenchRect.left) + trayRect.width * leftInTray / 100) / workbenchRect.width * 100}%`;
+          button.style.top = `${((trayRect.top - workbenchRect.top) + trayRect.height * .12) / workbenchRect.height * 100}%`;
+          button.style.width = `${trayRect.width * .07 / workbenchRect.width * 100}%`;
+          button.style.height = `${trayRect.height * .78 / workbenchRect.height * 100}%`;
+        });
+      };
+
+      const clearSelection = () => {
+        stickerLayer.querySelectorAll('.facelift-sticker-item').forEach((item) => item.classList.remove('is-selected'));
+        pieces.forEach((piece) => piece.element?.classList.remove('is-selected'));
+        selectedPieceId = null;
+        selectedMaterial = null;
+        duplicateButton.disabled = true;
+      };
+
+      const selectSticker = (element) => {
+        stickerLayer.querySelectorAll('.facelift-sticker-item').forEach((item) => item.classList.toggle('is-selected', item === element));
+        pieces.forEach((piece) => piece.element?.classList.remove('is-selected'));
+        selectedPieceId = null;
+        selectedMaterial = { type: 'sticker', element };
+        selectionLabel.textContent = element.dataset.label || 'Facade';
+        duplicateButton.disabled = false;
+      };
+
+      const selectPiece = (piece) => {
+        stickerLayer.querySelectorAll('.facelift-sticker-item').forEach((item) => item.classList.remove('is-selected'));
+        pieces.forEach((item) => item.element?.classList.toggle('is-selected', item === piece));
+        selectedPieceId = piece?.id ?? null;
+        selectedMaterial = piece ? { type: 'facade', piece, element: piece.element } : null;
+        duplicateButton.disabled = !piece;
+      };
+
+      panel.addEventListener('pointerdown', (event) => {
+        if (cutMode || event.target.closest('.facelift-sticker-item, .facelift-cut-piece-item, .facelift-hanger, [data-cut-tool], .facelift-action')) return;
+        clearSelection();
+      });
+
+      const markIfDroppedInTray = (element) => {
+        if (!element?.isConnected) return;
+        const itemRect = element.getBoundingClientRect();
+        const trayRect = tray.getBoundingClientRect();
+        const centerX = itemRect.left + itemRect.width / 2;
+        const centerY = itemRect.top + itemRect.height / 2;
+        const isInTray = centerX >= trayRect.left && centerX <= trayRect.right && centerY >= trayRect.top && centerY <= trayRect.bottom;
+        element.classList.toggle('is-in-tray', isInTray);
+        if (isInTray) element.style.zIndex = String(++frontZIndex);
+      };
+
+      const getPoint = (event) => {
+        const rect = skinCanvas.getBoundingClientRect();
+        return { x: (event.clientX - rect.left) / rect.width, y: (event.clientY - rect.top) / rect.height };
+      };
+
+      const getFacadeBounds = (width, height) => {
+        const scale = Math.min(width / skinImage.naturalWidth, height / skinImage.naturalHeight);
+        const drawWidth = skinImage.naturalWidth * scale;
+        const drawHeight = skinImage.naturalHeight * scale;
+        const x = (width - drawWidth) / 2;
+        const y = (height - drawHeight) / 2;
+        return { x, y, width: drawWidth, height: drawHeight };
+      };
+
+      const rectPolygon = (bounds) => [
+        { x: bounds.x, y: bounds.y },
+        { x: bounds.x + bounds.width, y: bounds.y },
+        { x: bounds.x + bounds.width, y: bounds.y + bounds.height },
+        { x: bounds.x, y: bounds.y + bounds.height }
+      ];
+
+      const copyPieces = (source) => source.map((piece) => ({
+        polygon: piece.polygon.map((point) => ({ x: point.x, y: point.y })),
+        dx: piece.dx,
+        dy: piece.dy,
+        sx: piece.sx || 1,
+        sy: piece.sy || 1,
+        id: piece.id,
+        zIndex: piece.zIndex || 23
+      }));
+
+      const polygonBounds = (polygon) => {
+        const xs = polygon.map((point) => point.x);
+        const ys = polygon.map((point) => point.y);
+        const left = Math.min(...xs);
+        const top = Math.min(...ys);
+        return { left, top, width: Math.max(.001, Math.max(...xs) - left), height: Math.max(.001, Math.max(...ys) - top) };
+      };
+
+      const positionPiece = (piece) => {
+        if (!piece.element) return;
+        const bounds = polygonBounds(piece.polygon);
+        const sx = piece.sx || 1;
+        const sy = piece.sy || 1;
+        const buildingRect = building.getBoundingClientRect();
+        const layerRect = pieceLayer.getBoundingClientRect();
+        piece.element.style.left = `${(buildingRect.left - layerRect.left + (piece.dx + bounds.left * sx) * buildingRect.width) / layerRect.width * 100}%`;
+        piece.element.style.top = `${(buildingRect.top - layerRect.top + (piece.dy + bounds.top * sy) * buildingRect.height) / layerRect.height * 100}%`;
+        piece.element.style.width = `${bounds.width * sx * buildingRect.width / layerRect.width * 100}%`;
+        piece.element.style.height = `${bounds.height * sy * buildingRect.height / layerRect.height * 100}%`;
+      };
+
+      const polygonArea = (polygon) => Math.abs(polygon.reduce((sum, point, index) => {
+        const next = polygon[(index + 1) % polygon.length];
+        return sum + point.x * next.y - next.x * point.y;
+      }, 0) / 2);
+
+      const pointInPolygon = (point, polygon) => {
+        let inside = false;
+        for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+          const a = polygon[i];
+          const b = polygon[j];
+          const crosses = ((a.y > point.y) !== (b.y > point.y)) &&
+            (point.x < (b.x - a.x) * (point.y - a.y) / ((b.y - a.y) || Number.EPSILON) + a.x);
+          if (crosses) inside = !inside;
+        }
+        return inside;
+      };
+
+      const signedSide = (point, start, end) => (end.x - start.x) * (point.y - start.y) - (end.y - start.y) * (point.x - start.x);
+
+      const clipPolygon = (polygon, start, end, positive) => {
+        const output = [];
+        const isInside = (point) => positive ? signedSide(point, start, end) >= 0 : signedSide(point, start, end) <= 0;
+        for (let i = 0; i < polygon.length; i++) {
+          const current = polygon[i];
+          const previous = polygon[(i + polygon.length - 1) % polygon.length];
+          const currentInside = isInside(current);
+          const previousInside = isInside(previous);
+          if (currentInside !== previousInside) {
+            const previousSide = signedSide(previous, start, end);
+            const currentSide = signedSide(current, start, end);
+            const amount = previousSide / (previousSide - currentSide);
+            output.push({
+              x: previous.x + (current.x - previous.x) * amount,
+              y: previous.y + (current.y - previous.y) * amount
+            });
+          }
+          if (currentInside) output.push({ x: current.x, y: current.y });
+        }
+        return output;
+      };
+
+      const renderPieces = () => {
+        pieceLayer.replaceChildren();
+        pieces.forEach((piece) => {
+          piece.id = piece.id || nextPieceId++;
+          piece.sx = piece.sx || 1;
+          piece.sy = piece.sy || 1;
+          const bounds = polygonBounds(piece.polygon);
+          const wrapper = document.createElement('div');
+          wrapper.className = `facelift-cut-piece-item${piece.id === selectedPieceId ? ' is-selected' : ''}`;
+          wrapper.dataset.pieceId = String(piece.id);
+          piece.zIndex = piece.zIndex || ++frontZIndex;
+          wrapper.style.zIndex = String(piece.zIndex);
+          const canvas = document.createElement('canvas');
+          canvas.className = 'facelift-cut-piece';
+          canvas.width = Math.max(1, Math.round(skinCanvas.width * bounds.width));
+          canvas.height = Math.max(1, Math.round(skinCanvas.height * bounds.height));
+          const context = canvas.getContext('2d');
+          context.beginPath();
+          piece.polygon.forEach((point, index) => {
+            const x = (point.x - bounds.left) * skinCanvas.width;
+            const y = (point.y - bounds.top) * skinCanvas.height;
+            if (index === 0) context.moveTo(x, y);
+            else context.lineTo(x, y);
+          });
+          context.closePath();
+          context.clip();
+          const imageBounds = getFacadeBounds(skinCanvas.width, skinCanvas.height);
+          context.drawImage(
+            skinImage,
+            imageBounds.x - bounds.left * skinCanvas.width,
+            imageBounds.y - bounds.top * skinCanvas.height,
+            imageBounds.width,
+            imageBounds.height
+          );
+          wrapper.appendChild(canvas);
+          ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach((direction) => {
+            const handle = document.createElement('button');
+            handle.type = 'button';
+            handle.className = 'facelift-resize-handle facelift-piece-resize-handle';
+            handle.dataset.resize = direction;
+            handle.dataset.pieceResize = direction;
+            handle.setAttribute('aria-label', `Resize cut piece ${direction}`);
+            wrapper.appendChild(handle);
+          });
+          piece.element = wrapper;
+          positionPiece(piece);
+          pieceLayer.appendChild(wrapper);
+        });
+      };
+
+      const redrawSkin = () => {
+        const width = skinCanvas.width;
+        const height = skinCanvas.height;
+        if (!width || !height || !skinImage.naturalWidth) return;
+        const bounds = getFacadeBounds(width, height);
+        skinBounds = {
+          x: bounds.x / width,
+          y: bounds.y / height,
+          width: bounds.width / width,
+          height: bounds.height / height
+        };
+        skinContext.clearRect(0, 0, width, height);
+        if (!pieces.length) skinContext.drawImage(skinImage, bounds.x, bounds.y, bounds.width, bounds.height);
+        renderPieces();
+        previewContext.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+      };
+
+      const configureCanvases = () => {
+        positionKnifeButtons();
+        const rect = skinCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        bitmapScale = Math.min(2, window.devicePixelRatio || 1);
+        [skinCanvas, previewCanvas].forEach((canvas) => {
+          canvas.width = Math.round(rect.width * bitmapScale);
+          canvas.height = Math.round(rect.height * bitmapScale);
+        });
+        redrawSkin();
+      };
+
+      const drawCutPreview = (segment) => {
+        previewContext.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+        if (!segment) return;
+        previewContext.beginPath();
+        previewContext.moveTo(segment.x1 * previewCanvas.width, segment.y1 * previewCanvas.height);
+        previewContext.lineTo(segment.x2 * previewCanvas.width, segment.y2 * previewCanvas.height);
+        previewContext.strokeStyle = 'rgba(255,255,255,.96)';
+        previewContext.lineWidth = Math.max(2 * bitmapScale, Math.min(previewCanvas.width, previewCanvas.height) * .006);
+        previewContext.setLineDash([5 * bitmapScale, 4 * bitmapScale]);
+        previewContext.stroke();
+        previewContext.setLineDash([]);
+        previewContext.fillStyle = '#CCFF00';
+        [
+          { x: segment.x1 * previewCanvas.width, y: segment.y1 * previewCanvas.height },
+          { x: segment.x2 * previewCanvas.width, y: segment.y2 * previewCanvas.height }
+        ].forEach((point) => {
+          previewContext.beginPath();
+          previewContext.arc(point.x, point.y, 3.5 * bitmapScale, 0, Math.PI * 2);
+          previewContext.fill();
+        });
+      };
+
+      const stickerPolygonToCss = (polygon) => `polygon(${polygon.map((point) => `${point.x * 100}% ${point.y * 100}%`).join(', ')})`;
+
+      const createStickerItem = (item, options = {}) => {
+        const polygon = options.polygon || [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }];
+        const stickerItem = document.createElement('div');
+        stickerItem.className = 'facelift-sticker-item';
+        stickerItem.setAttribute('role', 'group');
+        stickerItem.setAttribute('aria-label', item.label);
+        stickerItem.dataset.asset = item.asset;
+        stickerItem.dataset.label = item.label;
+        stickerItem.dataset.cutPolygon = JSON.stringify(polygon);
+        stickerItem.dataset.aspect = String(options.aspect || 1);
+        stickerItem.style.left = options.left || '34%';
+        stickerItem.style.top = options.top || '30%';
+        stickerItem.style.width = options.width || '28%';
+        if (options.height) stickerItem.style.height = options.height;
+        stickerItem.style.zIndex = String(options.zIndex || ++frontZIndex);
+        const sticker = document.createElement('img');
+        sticker.className = 'facelift-sticker';
+        sticker.src = `21/${item.asset}`;
+        sticker.alt = item.label;
+        sticker.draggable = false;
+        const updateAspect = () => {
+          if (!sticker.naturalWidth || !sticker.naturalHeight) return;
+          stickerItem.dataset.aspect = String(sticker.naturalWidth / sticker.naturalHeight);
+          if (!options.height) stickerItem.style.aspectRatio = `${sticker.naturalWidth} / ${sticker.naturalHeight}`;
+        };
+        sticker.addEventListener('load', updateAspect, { once: true });
+        const clipWindow = document.createElement('div');
+        clipWindow.className = 'facelift-sticker-clip';
+        clipWindow.style.clipPath = stickerPolygonToCss(polygon);
+        clipWindow.appendChild(sticker);
+        stickerItem.appendChild(clipWindow);
+        ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach((direction) => {
+          const handle = document.createElement('button');
+          handle.type = 'button';
+          handle.className = 'facelift-resize-handle';
+          handle.dataset.resize = direction;
+          handle.setAttribute('aria-label', `Resize ${item.label} ${direction}`);
+          stickerItem.appendChild(handle);
+        });
+        stickerLayer.appendChild(stickerItem);
+
+        let dragOrigin = null;
+        let resizeOrigin = null;
+        stickerItem.addEventListener('pointerdown', (event) => {
+          if (cutMode) return;
+          if (event.button !== 0 && event.pointerType !== 'touch') return;
+          selectSticker(stickerItem);
+          const layerRect = stickerLayer.getBoundingClientRect();
+          const stickerRect = stickerItem.getBoundingClientRect();
+          const handle = event.target.closest('.facelift-resize-handle');
+          const start = {
+            x: event.clientX,
+            y: event.clientY,
+            left: (stickerRect.left - layerRect.left) / layerRect.width * 100,
+            top: (stickerRect.top - layerRect.top) / layerRect.height * 100,
+            width: stickerRect.width / layerRect.width * 100,
+            height: stickerRect.height / layerRect.height * 100,
+            layerWidth: layerRect.width,
+            layerHeight: layerRect.height,
+            direction: handle?.dataset.resize,
+            aspect: Number(stickerItem.dataset.aspect) || stickerRect.width / stickerRect.height,
+            pixelWidth: stickerRect.width,
+            pixelHeight: stickerRect.height
+          };
+          if (start.direction) resizeOrigin = start;
+          else dragOrigin = start;
+          stickerItem.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        stickerItem.addEventListener('pointermove', (event) => {
+          if (resizeOrigin) {
+            const dx = (event.clientX - resizeOrigin.x) / resizeOrigin.layerWidth * 100;
+            const dy = (event.clientY - resizeOrigin.y) / resizeOrigin.layerHeight * 100;
+            const direction = resizeOrigin.direction;
+            let left = resizeOrigin.left;
+            let top = resizeOrigin.top;
+            let width = resizeOrigin.width;
+            let height = resizeOrigin.height;
+            if (direction.length === 2) {
+              const signX = direction.includes('w') ? -1 : 1;
+              const signY = direction.includes('n') ? -1 : 1;
+              const scaleX = 1 + (event.clientX - resizeOrigin.x) * signX / resizeOrigin.pixelWidth;
+              const scaleY = 1 + (event.clientY - resizeOrigin.y) * signY / resizeOrigin.pixelHeight;
+              const scale = Math.max(.08, Math.abs(scaleX - 1) >= Math.abs(scaleY - 1) ? scaleX : scaleY);
+              const pixelWidth = resizeOrigin.pixelWidth * scale;
+              const pixelHeight = pixelWidth / resizeOrigin.aspect;
+              width = pixelWidth / resizeOrigin.layerWidth * 100;
+              height = pixelHeight / resizeOrigin.layerHeight * 100;
+              if (direction.includes('w')) left = resizeOrigin.left + resizeOrigin.width - width;
+              if (direction.includes('n')) top = resizeOrigin.top + resizeOrigin.height - height;
+            } else {
+              if (direction.includes('e')) width += dx;
+              if (direction.includes('w')) { width -= dx; left += dx; }
+              if (direction.includes('s')) height += dy;
+              if (direction.includes('n')) { height -= dy; top += dy; }
+            }
+            width = Math.max(6, Math.min(100, width));
+            height = Math.max(6, Math.min(100, height));
+            left = Math.max(0, Math.min(100 - width, left));
+            top = Math.max(0, Math.min(100 - height, top));
+            stickerItem.style.left = `${left}%`;
+            stickerItem.style.top = `${top}%`;
+            stickerItem.style.width = `${width}%`;
+            stickerItem.style.height = `${height}%`;
+            return;
+          }
+          if (!dragOrigin) return;
+          const left = dragOrigin.left + (event.clientX - dragOrigin.x) / dragOrigin.layerWidth * 100;
+          const top = dragOrigin.top + (event.clientY - dragOrigin.y) / dragOrigin.layerHeight * 100;
+          stickerItem.style.left = `${Math.max(0, Math.min(100 - dragOrigin.width, left))}%`;
+          stickerItem.style.top = `${Math.max(0, Math.min(100 - dragOrigin.height, top))}%`;
+        });
+        const stopStickerDrag = () => {
+          dragOrigin = null;
+          resizeOrigin = null;
+          markIfDroppedInTray(stickerItem);
+        };
+        stickerItem.addEventListener('pointerup', stopStickerDrag);
+        stickerItem.addEventListener('pointercancel', stopStickerDrag);
+        updateAspect();
+        return stickerItem;
+      };
+
+      const addSticker = (item = selectedSticker) => {
+        if (!item) return;
+        const offset = addedStickerCount++ % 5;
+        const workbenchRect = workbench.getBoundingClientRect();
+        const buildingRect = building.getBoundingClientRect();
+        const localLeft = 34 + offset * 4;
+        const localTop = 30 + (offset % 3) * 5;
+        const stickerItem = createStickerItem(item, {
+          left: `${(buildingRect.left - workbenchRect.left + buildingRect.width * localLeft / 100) / workbenchRect.width * 100}%`,
+          top: `${(buildingRect.top - workbenchRect.top + buildingRect.height * localTop / 100) / workbenchRect.height * 100}%`,
+          width: `${buildingRect.width * 28 / workbenchRect.width}%`
+        });
+        selectSticker(stickerItem);
+        actionHistory.push({ type: 'sticker', element: stickerItem });
+      };
+
+      const stopCutMode = () => {
+        cutMode = false;
+        cutStart = null;
+        knifeButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
+        panel.classList.remove('facelift-cut-active');
+        document.documentElement.classList.remove('facelift-knife-cursor-active');
+        knifeCursor.style.display = 'none';
+        drawCutPreview(null);
+      };
+
+      const setCutMode = (button) => {
+        const turnOff = cutMode && button.getAttribute('aria-pressed') === 'true';
+        if (turnOff) {
+          stopCutMode();
+          return;
+        }
+        cutMode = true;
+        knifeButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        knifeCursor.src = button.querySelector('img').getAttribute('src');
+        knifeCursor.style.display = 'block';
+        panel.classList.add('facelift-cut-active');
+        document.documentElement.classList.add('facelift-knife-cursor-active');
+      };
+
+      const updateKnifeCursor = (event) => {
+        if (!cutMode) return;
+        knifeCursor.style.left = `${event.clientX - knifeCursor.offsetWidth / 2}px`;
+        knifeCursor.style.top = `${event.clientY}px`;
+        if (cutStart) {
+          const point = getPoint(event);
+          drawCutPreview({ x1: cutStart.point.x, y1: cutStart.point.y, x2: point.x, y2: point.y });
+        }
+      };
+      document.addEventListener('pointermove', updateKnifeCursor);
+
+      hangerButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          selectedSticker = { asset: button.dataset.sticker, label: button.dataset.label };
+          selectionLabel.textContent = selectedSticker.label;
+          hangerButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          addSticker(selectedSticker);
+        });
+      });
+
+      knifeButtons.forEach((button) => button.addEventListener('click', (event) => {
+        setCutMode(button);
+        updateKnifeCursor(event);
+      }));
+      panel.querySelector('#facelift-front').addEventListener('click', () => {
+        if (!selectedMaterial) return;
+        const nextZ = ++frontZIndex;
+        if (selectedMaterial.type === 'facade') {
+          selectedMaterial.piece.zIndex = nextZ;
+          selectedMaterial.piece.element?.style.setProperty('z-index', String(nextZ));
+        } else if (selectedMaterial.element?.isConnected) {
+          selectedMaterial.element.style.zIndex = String(nextZ);
+        }
+      });
+      duplicateButton.addEventListener('click', () => {
+        if (!selectedMaterial) return;
+        if (selectedMaterial.type === 'sticker') {
+          const source = selectedMaterial.element;
+          if (!source?.isConnected) return;
+          const width = parseFloat(source.style.width) || 28;
+          const height = parseFloat(source.style.height);
+          const left = parseFloat(source.style.left) || 0;
+          const top = parseFloat(source.style.top) || 0;
+          const clone = createStickerItem({ asset: source.dataset.asset, label: source.dataset.label }, {
+            left: `${Math.max(0, Math.min(100 - width, left + 2.5))}%`,
+            top: `${Math.max(0, Math.min(100 - (height || width), top + 2.5))}%`,
+            width: source.style.width,
+            ...(source.style.height ? { height: source.style.height } : {}),
+            aspect: Number(source.dataset.aspect) || 1,
+            polygon: JSON.parse(source.dataset.cutPolygon || '[]'),
+            zIndex: ++frontZIndex
+          });
+          selectSticker(clone);
+          markIfDroppedInTray(clone);
+          actionHistory.push({ type: 'sticker-duplicate', element: clone, source });
+          return;
+        }
+        if (selectedMaterial.type === 'facade') {
+          const source = selectedMaterial.piece;
+          const clone = {
+            polygon: source.polygon.map((point) => ({ x: point.x, y: point.y })),
+            dx: source.dx + .025,
+            dy: source.dy + .025,
+            sx: source.sx || 1,
+            sy: source.sy || 1,
+            id: nextPieceId++,
+            zIndex: ++frontZIndex
+          };
+          actionHistory.push({ type: 'piece-duplicate', pieceId: clone.id, selectedBefore: source.id });
+          pieces.push(clone);
+          redrawSkin();
+          selectPiece(clone);
+          markIfDroppedInTray(clone.element);
+        }
+      });
+
+      const isFacadePoint = (point) => {
+        if (pieces.length) return pieces.some((piece) => pointInPolygon({
+          x: (point.x - piece.dx) / (piece.sx || 1),
+          y: (point.y - piece.dy) / (piece.sy || 1)
+        }, piece.polygon));
+        return skinBounds && point.x >= skinBounds.x && point.x <= skinBounds.x + skinBounds.width && point.y >= skinBounds.y && point.y <= skinBounds.y + skinBounds.height;
+      };
+
+      const getStickerAtPoint = (point) => {
+        const canvasRect = skinCanvas.getBoundingClientRect();
+        const clientX = canvasRect.left + point.x * canvasRect.width;
+        const clientY = canvasRect.top + point.y * canvasRect.height;
+        const candidates = Array.from(stickerLayer.querySelectorAll('.facelift-sticker-item'))
+          .filter((item) => item.isConnected && getComputedStyle(item).display !== 'none')
+          .sort((a, b) => Number(b.style.zIndex || 0) - Number(a.style.zIndex || 0));
+        for (const element of candidates) {
+          const rect = element.getBoundingClientRect();
+          const local = { x: (clientX - rect.left) / rect.width, y: (clientY - rect.top) / rect.height };
+          const polygon = JSON.parse(element.dataset.cutPolygon || '[]');
+          if (polygon.length >= 3 && pointInPolygon(local, polygon)) return { element, local };
+        }
+        return null;
+      };
+
+      const splitSticker = (target, start, end, { record = true } = {}) => {
+        const polygon = JSON.parse(target.dataset.cutPolygon || '[]');
+        const firstSide = clipPolygon(polygon, start, end, true);
+        const secondSide = clipPolygon(polygon, start, end, false);
+        const originalArea = polygonArea(polygon);
+        if (firstSide.length < 3 || secondSide.length < 3 || polygonArea(firstSide) <= originalArea * .005 || polygonArea(secondSide) <= originalArea * .005) return false;
+
+        const layerRect = stickerLayer.getBoundingClientRect();
+        const rect = target.getBoundingClientRect();
+        const placement = {
+          left: `${(rect.left - layerRect.left) / layerRect.width * 100}%`,
+          top: `${(rect.top - layerRect.top) / layerRect.height * 100}%`,
+          width: `${rect.width / layerRect.width * 100}%`,
+          height: `${rect.height / layerRect.height * 100}%`,
+          aspect: Number(target.dataset.aspect) || rect.width / rect.height
+        };
+        const item = { asset: target.dataset.asset, label: target.dataset.label };
+        target.style.display = 'none';
+        const first = createStickerItem(item, { ...placement, polygon: firstSide });
+        const second = createStickerItem(item, { ...placement, polygon: secondSide });
+        if (record) actionHistory.push({ type: 'sticker-cut', parent: target, children: [first, second] });
+        return { parent: target, children: [first, second], first };
+      };
+
+      const splitAtCut = (segment, { record = true, redraw = true } = {}) => {
+        const previous = copyPieces(pieces.length ? pieces : [{ polygon: rectPolygon(skinBounds), dx: 0, dy: 0 }]);
+        const next = [];
+        let didSplit = false;
+        previous.forEach((piece) => {
+          const sx = piece.sx || 1;
+          const sy = piece.sy || 1;
+          const start = { x: (segment.x1 - piece.dx) / sx, y: (segment.y1 - piece.dy) / sy };
+          const end = { x: (segment.x2 - piece.dx) / sx, y: (segment.y2 - piece.dy) / sy };
+          const firstSide = clipPolygon(piece.polygon, start, end, true);
+          const secondSide = clipPolygon(piece.polygon, start, end, false);
+          const firstArea = firstSide.length >= 3 ? polygonArea(firstSide) : 0;
+          const secondArea = secondSide.length >= 3 ? polygonArea(secondSide) : 0;
+          const originalArea = polygonArea(piece.polygon);
+          if (firstArea > originalArea * .005 && secondArea > originalArea * .005) {
+            const length = Math.hypot(end.x - start.x, end.y - start.y) || 1;
+            const gap = .002;
+            const offsetX = (end.y - start.y) / length * gap;
+            const offsetY = -(end.x - start.x) / length * gap;
+            next.push({ polygon: firstSide, dx: piece.dx + offsetX * sx, dy: piece.dy + offsetY * sy, sx, sy, id: nextPieceId++ });
+            next.push({ polygon: secondSide, dx: piece.dx - offsetX * sx, dy: piece.dy - offsetY * sy, sx, sy, id: nextPieceId++ });
+            didSplit = true;
+          } else {
+            next.push(piece);
+          }
+        });
+        if (!didSplit) return false;
+        if (record) actionHistory.push({ type: 'cut', before: copyPieces(pieces), selectedBefore: selectedPieceId });
+        pieces = next;
+        if (redraw) {
+          redrawSkin();
+          selectPiece(pieces[0]);
+        }
+        return true;
+      };
+
+      const splitAllAtCut = (segment) => {
+        const beforePieces = copyPieces(pieces);
+        const beforeSelectedPieceId = selectedPieceId;
+        const facadeSplit = splitAtCut(segment, { record: false, redraw: false });
+        const stickerSplits = [];
+        const canvasRect = skinCanvas.getBoundingClientRect();
+        const toClient = (point) => ({ x: canvasRect.left + point.x * canvasRect.width, y: canvasRect.top + point.y * canvasRect.height });
+        const startClient = toClient({ x: segment.x1, y: segment.y1 });
+        const endClient = toClient({ x: segment.x2, y: segment.y2 });
+        const visibleStickers = Array.from(stickerLayer.querySelectorAll('.facelift-sticker-item'))
+          .filter((item) => getComputedStyle(item).display !== 'none');
+        visibleStickers.forEach((target) => {
+          const rect = target.getBoundingClientRect();
+          const start = { x: (startClient.x - rect.left) / rect.width, y: (startClient.y - rect.top) / rect.height };
+          const end = { x: (endClient.x - rect.left) / rect.width, y: (endClient.y - rect.top) / rect.height };
+          const split = splitSticker(target, start, end, { record: false });
+          if (split) stickerSplits.push(split);
+        });
+        if (!facadeSplit && !stickerSplits.length) return false;
+        actionHistory.push({ type: 'cut-transaction', beforePieces, beforeSelectedPieceId, stickerSplits });
+        if (facadeSplit) redrawSkin();
+        if (stickerSplits.length) selectSticker(stickerSplits[stickerSplits.length - 1].first);
+        else selectPiece(pieces[0]);
+        return true;
+      };
+
+      const makeCutAnchor = (point) => {
+        const sticker = getStickerAtPoint(point);
+        if (sticker) return { type: 'sticker', element: sticker.element, local: sticker.local, point };
+        if (isFacadePoint(point)) return { type: 'facade', point };
+        return null;
+      };
+
+      workbench.addEventListener('click', (event) => {
+        if (!cutMode || event.target.closest('.facelift-hanger, [data-cut-tool]')) return;
+        const point = getPoint(event);
+        if (!cutStart) {
+          cutStart = { point };
+          drawCutPreview({ x1: point.x, y1: point.y, x2: point.x, y2: point.y });
+          return;
+        }
+        const length = Math.hypot(point.x - cutStart.point.x, point.y - cutStart.point.y);
+        const didSplit = length > .006 && splitAllAtCut({ x1: cutStart.point.x, y1: cutStart.point.y, x2: point.x, y2: point.y });
+        if (didSplit) {
+          stopCutMode();
+        } else {
+          cutStart = { point };
+          drawCutPreview({ x1: point.x, y1: point.y, x2: point.x, y2: point.y });
+        }
+      });
+
+      workbench.addEventListener('pointerdown', (event) => {
+        if (cutMode || event.target.closest('.facelift-sticker-item, .facelift-hanger, [data-cut-tool], .facelift-action')) return;
+        if (event.button !== 0 && event.pointerType !== 'touch') return;
+        const point = getPoint(event);
+        const resizeHandle = event.target.closest('.facelift-piece-resize-handle');
+        const pieceElement = event.target.closest('.facelift-cut-piece-item');
+        const selectedPiece = resizeHandle
+          ? pieces.find((piece) => String(piece.id) === resizeHandle.closest('.facelift-cut-piece-item')?.dataset.pieceId)
+          : pieceElement
+            ? pieces.find((piece) => String(piece.id) === pieceElement.dataset.pieceId)
+          : [...pieces].reverse().find((piece) => pointInPolygon({
+            x: (point.x - piece.dx) / (piece.sx || 1),
+            y: (point.y - piece.dy) / (piece.sy || 1)
+          }, piece.polygon));
+        if (!selectedPiece) return;
+        selectPiece(selectedPiece);
+        const rect = skinCanvas.getBoundingClientRect();
+        if (resizeHandle) {
+          const bounds = polygonBounds(selectedPiece.polygon);
+          resizingPiece = {
+            piece: selectedPiece,
+            direction: resizeHandle.dataset.pieceResize,
+            bounds: { ...bounds, right: bounds.left + bounds.width, bottom: bounds.top + bounds.height },
+            startX: event.clientX,
+            startY: event.clientY,
+            dx: selectedPiece.dx,
+            dy: selectedPiece.dy,
+            sx: selectedPiece.sx || 1,
+            sy: selectedPiece.sy || 1,
+            width: rect.width,
+            height: rect.height
+          };
+        } else {
+          draggedPiece = { piece: selectedPiece, startX: event.clientX, startY: event.clientY, dx: selectedPiece.dx, dy: selectedPiece.dy, width: rect.width, height: rect.height };
+          selectedPiece.element?.style.setProperty('cursor', 'grabbing');
+        }
+        workbench.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+
+      workbench.addEventListener('pointermove', (event) => {
+        if (resizingPiece) {
+          const { piece, bounds, direction, startX, startY, dx, dy, sx, sy, width, height } = resizingPiece;
+          const deltaX = (event.clientX - startX) / width;
+          const deltaY = (event.clientY - startY) / height;
+          let nextSx = sx;
+          let nextSy = sy;
+          let nextDx = dx;
+          let nextDy = dy;
+          if (direction.length === 2) {
+            const signX = direction.includes('w') ? -1 : 1;
+            const signY = direction.includes('n') ? -1 : 1;
+            const pixelWidth = bounds.width * sx * width;
+            const pixelHeight = bounds.height * sy * height;
+            const scaleX = 1 + (event.clientX - startX) * signX / pixelWidth;
+            const scaleY = 1 + (event.clientY - startY) * signY / pixelHeight;
+            const scale = Math.max(.15, Math.abs(scaleX - 1) >= Math.abs(scaleY - 1) ? scaleX : scaleY);
+            nextSx = Math.max(.15, Math.min(4, sx * scale));
+            nextSy = Math.max(.15, Math.min(4, sy * scale));
+            if (direction.includes('w')) nextDx = dx + bounds.right * (sx - nextSx);
+            if (direction.includes('n')) nextDy = dy + bounds.bottom * (sy - nextSy);
+          } else {
+            if (direction.includes('e')) nextSx = sx + deltaX / bounds.width;
+            if (direction.includes('w')) {
+              nextSx = sx - deltaX / bounds.width;
+              nextDx = dx + bounds.right * (sx - nextSx);
+            }
+            if (direction.includes('s')) nextSy = sy + deltaY / bounds.height;
+            if (direction.includes('n')) {
+              nextSy = sy - deltaY / bounds.height;
+              nextDy = dy + bounds.bottom * (sy - nextSy);
+            }
+          }
+          piece.sx = Math.max(.15, Math.min(4, nextSx));
+          piece.sy = Math.max(.15, Math.min(4, nextSy));
+          piece.dx = nextDx;
+          piece.dy = nextDy;
+          positionPiece(piece);
+        } else if (draggedPiece) {
+          draggedPiece.piece.dx = draggedPiece.dx + (event.clientX - draggedPiece.startX) / draggedPiece.width;
+          draggedPiece.piece.dy = draggedPiece.dy + (event.clientY - draggedPiece.startY) / draggedPiece.height;
+          positionPiece(draggedPiece.piece);
+        }
+      });
+
+      const finishPointerAction = (event) => {
+        if (resizingPiece) markIfDroppedInTray(resizingPiece.piece.element);
+        resizingPiece = null;
+        if (draggedPiece) {
+          draggedPiece.piece.element?.style.setProperty('cursor', 'grab');
+          markIfDroppedInTray(draggedPiece.piece.element);
+          draggedPiece = null;
+        }
+      };
+      workbench.addEventListener('pointerup', finishPointerAction);
+      workbench.addEventListener('pointercancel', finishPointerAction);
+
+      panel.querySelector('#facelift-undo').addEventListener('click', () => {
+        const action = actionHistory.pop();
+        if (!action) return;
+        if (action.type === 'sticker') {
+          action.element.remove();
+          if (selectedMaterial?.element === action.element) clearSelection();
+        }
+        if (action.type === 'sticker-duplicate') {
+          action.element.remove();
+          selectSticker(action.source);
+        }
+        if (action.type === 'piece-duplicate') {
+          pieces = pieces.filter((piece) => piece.id !== action.pieceId);
+          redrawSkin();
+          selectPiece(pieces.find((piece) => piece.id === action.selectedBefore));
+        }
+        if (action.type === 'sticker-cut') {
+          action.children.forEach((element) => element.remove());
+          action.parent.style.display = '';
+          selectSticker(action.parent);
+        }
+        if (action.type === 'cut') {
+          pieces = copyPieces(action.before);
+          selectedPieceId = action.selectedBefore;
+          redrawSkin();
+          const selectedPiece = pieces.find((piece) => piece.id === selectedPieceId);
+          selectPiece(selectedPiece);
+        }
+        if (action.type === 'cut-transaction') {
+          action.stickerSplits.forEach((split) => {
+            split.children.forEach((element) => element.remove());
+            split.parent.style.display = '';
+          });
+          pieces = copyPieces(action.beforePieces);
+          selectedPieceId = action.beforeSelectedPieceId;
+          redrawSkin();
+          const restoredSticker = action.stickerSplits[action.stickerSplits.length - 1]?.parent;
+          if (restoredSticker) selectSticker(restoredSticker);
+          else selectPiece(pieces.find((piece) => piece.id === selectedPieceId));
+        }
+      });
+
+      panel.querySelector('#facelift-reset').addEventListener('click', () => {
+        actionHistory = [];
+        pieces = [];
+        clearSelection();
+        stickerLayer.replaceChildren();
+        stopCutMode();
+        redrawSkin();
+      });
+
+      skinImage.addEventListener('load', configureCanvases);
+      if ('ResizeObserver' in window) {
+        const workbenchObserver = new ResizeObserver(configureCanvases);
+        workbenchObserver.observe(building);
+        workbenchObserver.observe(workbench);
+      }
+      else window.addEventListener('resize', configureCanvases);
+      if (skinImage.complete && skinImage.naturalWidth) configureCanvases();
+    })();
+  </script>
+  <script>
+    (() => {
+      const title = document.getElementById('boundary-dissolve-title');
+      if (!title) return;
+      const phrase = 'Where Boundaries Dissolve, Humans Become Architecture.';
+      const fragment = document.createDocumentFragment();
+      phrase.split(/\s+/).forEach((word) => {
+        const wordElement = document.createElement('span');
+        wordElement.className = 'boundary-dissolve-word';
+        Array.from(word).forEach((character) => {
+          const letter = document.createElement('span');
+          letter.className = 'boundary-dissolve-letter';
+          letter.textContent = character;
+          wordElement.appendChild(letter);
+        });
+        fragment.appendChild(wordElement);
+      });
+      title.appendChild(fragment);
+
+      const restoreTimers = new WeakMap();
+      title.addEventListener('pointerover', (event) => {
+        const letter = event.target.closest('.boundary-dissolve-letter');
+        if (!letter || !title.contains(letter)) return;
+        window.clearTimeout(restoreTimers.get(letter));
+        letter.classList.add('is-melting');
+        restoreTimers.set(letter, window.setTimeout(() => {
+          letter.classList.remove('is-melting');
+          restoreTimers.delete(letter);
+        }, 1000));
+      });
     })();
   </script>
 </body>
