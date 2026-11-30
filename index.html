@@ -722,17 +722,6 @@
       pointer-events: none;
     }
 
-    .section-title-27 {
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      left: 0;
-      width: 34.72%;
-      height: 12.9%;
-      object-fit: contain;
-      pointer-events: none;
-    }
-
     .s2 .r14 {
       left: 0;
       top: 21.6%;
@@ -2137,7 +2126,7 @@
       --label: var(--white);
     }
 
-    .voxel-face-frame {
+    .tower-studio-frame {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -2189,6 +2178,64 @@
     .s5 {
       background: var(--purple);
     }
+
+    .skyline {
+      position: absolute;
+      inset: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: #bf91bf transparent;
+    }
+
+    .skyline-row {
+      position: relative;
+      width: 100%;
+      min-width: 100%;
+      height: 100%;
+    }
+
+    .skyline-row img { display: block; }
+    .sky-building { position:absolute; display:block; cursor:grab; touch-action:none; }
+    .sky-building:active { cursor:grabbing; }
+    .sky-building.selected { z-index:4; outline:1px solid #f2dc37; outline-offset:2px; }
+    .sky-tower-image { position:absolute; inset:0; width:100%; height:100%; image-rendering:auto; }
+    .sky-label { position:absolute; left:0; bottom:calc(100% + 6px); display:flex; align-items:center; gap:6px; min-width:126px; max-width:220px; padding:3px 6px 3px 3px; border:0; color:#f2dc37; background:rgb(0 0 0 / 88%); font-family:Suit,Arial,sans-serif; text-align:left; cursor:pointer; }
+    .sky-face { flex:none; width:25px; height:25px; object-fit:cover; background:#292929; }
+    .sky-meta { display:flex; min-width:0; flex-direction:column; line-height:1.2; color:#f2dc37; font-family:Suit,Arial,sans-serif; }
+    .sky-meta b { max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 11px Suit,Arial,sans-serif; }
+    .sky-meta small { font:500 10px Suit,Arial,sans-serif; }
+    .sky-controls { position:absolute; left:50%; top:6px; bottom:auto; display:none; flex-direction:column; align-items:center; gap:4px; transform:translateX(-50%); padding:5px 7px; color:#f2dc37; background:rgb(0 0 0 / 90%); font:500 10px Suit,Arial,sans-serif; white-space:nowrap; }
+    .sky-building.selected .sky-controls { display:flex; }
+    .sky-front-button { padding:3px 6px; border:1px solid #f2dc37; color:#f2dc37; background:#191919; font:500 9px Suit,Arial,sans-serif; cursor:pointer; }
+    .sky-front-button:hover { color:#111; background:#f2dc37; }
+    .sky-scale-wrap { display:flex; align-items:center; gap:5px; font:500 10px Suit,Arial,sans-serif; }
+    .sky-scale { width:76px; accent-color:#f2dc37; }
+    .sky-scale-value { min-width:32px; font:500 10px Suit,Arial,sans-serif; }
+    .sky-view-controls { display:grid; grid-template-columns:repeat(3,22px); grid-template-rows:repeat(3,19px); align-items:center; justify-items:center; gap:2px; }
+    .sky-view-button { display:grid; place-items:center; width:22px; height:19px; padding:0; border:1px solid #f2dc37; color:#f2dc37; background:#191919; font:700 11px/1 Suit,Arial,sans-serif; cursor:pointer; }
+    .sky-view-button:hover,.sky-view-button[aria-pressed="true"] { color:#111; background:#f2dc37; }
+    .sky-view-button[data-view="front"] { grid-column:2; grid-row:1; }
+    .sky-view-button[data-view="left"] { grid-column:1; grid-row:2; }
+    .sky-view-button[data-view="right"] { grid-column:3; grid-row:2; }
+    .sky-view-button[data-view="back"] { grid-column:2; grid-row:3; }
+    .sky-people { position:absolute; z-index:6; inset:0; width:100%; height:100%; pointer-events:none; }
+    .sky-profile-dialog { position:fixed; z-index:100000; inset:auto; margin:0; width:min(198px,calc(100vw - 24px)); max-width:calc(100vw - 24px); padding:0; border:1px solid #f2dc37; color:#f4f0df; background:#101012; box-shadow:0 12px 42px #000b; }
+    .sky-profile-card { padding:8px; font-family:Suit,Arial,sans-serif; }
+    .sky-profile-card header { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; margin-bottom:6px; }
+    .sky-profile-kicker { color:#f2dc37; font:600 7px Suit,Arial,sans-serif; letter-spacing:.13em; text-transform:uppercase; }
+    .sky-profile-card h2 { margin:2px 0 0; color:#f2dc37; font:650 10px Suit,Arial,sans-serif; }
+    .sky-profile-card header button { flex:none; width:17px; height:17px; padding:0; border:1px solid #f2dc37; color:#f2dc37; background:#171719; font:13px/1 Suit,Arial,sans-serif; cursor:pointer; }
+    .sky-profile-body { display:grid; grid-template-columns:67px minmax(0,1fr); gap:7px; }
+    .sky-profile-body>img { width:67px; height:79px; object-fit:cover; background:#222; }
+    .sky-profile-body dl { display:grid; align-content:start; gap:4px; margin:0; }
+    .sky-profile-body dl div { border-bottom:1px solid #393735; padding-bottom:2px; }
+    .sky-profile-body dt { color:#bcb8a7; font:500 6px Suit,Arial,sans-serif; }
+    .sky-profile-body dd { margin:1px 0 0; color:#f2dc37; font:550 7px Suit,Arial,sans-serif; }
+    .sky-tools { position:absolute; z-index:8; top:12px; left:12px; display:flex; gap:6px; }
+    .skyshot { position:static; padding:5px 9px; color:#fff; background:var(--purple); border:1px solid rgb(255 255 255 / 65%); font:500 11px Suit,Arial,sans-serif; cursor:pointer; }
+    .skyshot.active { color:#111; background:#f2dc37; border-color:#f2dc37; }
+    .skyline.monochrome .skyline-row,.skyline.monochrome .sky-people { filter:grayscale(1); }
 
     .s5 .r27 {
       inset: 0 0 5.6%;
@@ -2780,10 +2827,10 @@
       <div class="region r25" data-number="26"><h2 class="boundary-dissolve-title" id="boundary-dissolve-title" aria-label="Where Boundaries Dissolve, Humans Become Architecture."></h2></div>
     </section>
     <section class="screen s4" aria-label="네 번째 화면">
-      <div class="region r26" data-number="27"><iframe class="voxel-face-frame" src="test/voxel_face.html" title="Voxel face interaction"></iframe><img class="section-title-27" src="27/27.png" alt="3 Merging self and space births a new identity"></div>
+      <div class="region r26" data-number="27" id="tower-editor"><iframe class="tower-studio-frame" id="tower-studio" src="27/index.html" title="Face tower editor"></iframe></div>
     </section>
     <section class="screen s5" aria-label="다섯 번째 화면">
-      <div class="region r27" data-number="28"></div>
+      <div class="region r27" data-number="28" id="tower-skyline"><div class="sky-tools"><button class="skyshot" id="skyshot" aria-label="Save skyline image" title="Save skyline image">▣ Camera</button><button class="skyshot sky-mono" id="skyMono" aria-label="Toggle black and white" title="Toggle black and white" aria-pressed="false">◐ B&amp;W</button></div><div id="skyline" class="skyline" role="region" aria-label="Saved tower skyline" tabindex="0"><div class="skyline-row" role="list"></div><canvas id="skyPeople" class="sky-people" aria-hidden="true"></canvas></div></div>
       <div class="region r28" data-number="29">
         <div class="r28-footer">
           <div class="r28-footer-left">
@@ -2796,6 +2843,7 @@
       </div>
     </section>
   </main>
+  <script src="27/skyline.js"></script>
   <script src="9/two-point-clouds-data.js"></script>
   <script>
     (() => {
@@ -3759,7 +3807,7 @@
         });
         nineCloudCanvas.addEventListener('pointermove', (event) => {
           if (!nineCloudActive || !nineCloudLastPointer) return;
-          nineCloudActive.rotationY += (event.clientX - nineCloudLastPointer.x) * .012;
+          nineCloudActive.rotationY -= (event.clientX - nineCloudLastPointer.x) * .012;
           nineCloudActive.rotationX += (event.clientY - nineCloudLastPointer.y) * .012;
           nineCloudLastPointer = { x: event.clientX, y: event.clientY };
           scheduleNineCloudDraw();
@@ -5023,6 +5071,17 @@
           restoreTimers.delete(letter);
         }, 1000));
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      const clickSound = new Audio('music/btn.mp3');
+      clickSound.preload = 'auto';
+      document.addEventListener('click', () => {
+        clickSound.currentTime = 0;
+        const playback = clickSound.play();
+        if (playback?.catch) playback.catch(() => {});
+      }, true);
     })();
   </script>
 </body>

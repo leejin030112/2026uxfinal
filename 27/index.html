@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face Tower · Portrait architecture</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="portraits.js"></script>
+<script defer src="mapping-data.js"></script>
+<script defer src="materials.js"></script>
+<script defer src="renderer.js"></script>
+<script defer src="studio.js"></script>
+<style>html,body{font-family:"Suit",Arial,sans-serif} .skyline-row{position:relative;width:100%;min-width:100%;height:100%;display:block;overflow:visible}.skyshot{position:absolute;z-index:4;right:10px;top:10px;padding:4px 8px;color:#fff;background:#722e74;border:1px solid rgba(255,255,255,.6);font-size:14px;cursor:pointer}</style>
+</head>
+<body>
+<main>
+<section class="left" aria-label="Tower preview and library">
+<div class="viewport">
+<canvas id="model" tabindex="0" aria-label="Tower model. Drag to rotate, scroll to zoom, or use the arrow keys."></canvas>
+<div class="transform-tools" aria-label="Portrait transforms"><div class="transform-first-row"><button id="rot">Rotate 90°</button><button id="stackPlay" aria-label="Play stacking animation" title="Play stacking animation" aria-pressed="false">▶</button></div><button id="mirror" aria-pressed="false">Mirror</button><button id="invert" aria-pressed="false">Invert</button><button id="reset">Reset transform</button></div>
+<div class="viewhead"><button id="newTower" class="new-tower-top">＋ New tower</button><div class="modes"><button id="extrusionMode" aria-pressed="true">Extrusion</button><button id="reliefMode" aria-pressed="false">Portrait relief</button></div><div class="views"><button id="baseView" aria-pressed="true" title="Toggle all support plates">Support plates</button><button id="iso" aria-pressed="true">3D</button><button id="plan" aria-pressed="false">Plan</button></div></div>
+<div class="viewfoot"><div id="stats" class="metrics"></div><div class="camera"><button id="spin" aria-label="Auto rotate" title="Auto rotate" aria-pressed="false">⟳</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button id="fit" title="Reset view">Fit</button></div></div>
+</div>
+<section class="archive"><div class="sectionhead"><h2>Saved towers <span id="count">00</span></h2><label class="tower-name"><span class="sr-only">Tower name</span><input id="towerName" type="text" maxlength="48" placeholder="Tower name"></label><div class="archive-actions"><button class="save" id="updateTower" disabled>Update tower</button><button class="save" id="save">＋ Save tower</button></div></div><div id="shelf" class="shelf"></div><div class="status" id="status" role="status"></div></section>
+</section>
+<aside>
+<div class="portraits"><div class="sectionhead"><h2>Portraits</h2><div class="portrait-actions"><button id="webcam" class="webcam">◎ Camera</button><label class="upload">＋ Add photo<input type="file" accept="image/*" id="upload"></label></div></div><div id="faces" class="faces"></div></div>
+<nav aria-label="Editing tools"><button data-tab="form" aria-pressed="true">Form</button><button data-tab="material" aria-pressed="false">Materials</button><button data-tab="assembly" aria-pressed="false">Assembly <span id="blockCount">0</span></button></nav>
+<div class="panels">
+<section id="form"><div class="groupname">Extrusion <span>Plane → extrusion</span></div><div id="principal"></div><div class="advanced-panel"><div class="groupname">Advanced</div><div id="detail"></div></div></section>
+<section id="material" hidden><div class="groupname">Color palette <span>Face and outline colors</span></div><div class="seg"><button id="solid">Solid color</button><button id="sample">Sampled edges</button><button id="photoFill">Photo color fill</button></div><div id="colors"></div><label class="custom">Edge color <span id="hex"></span><input type="color" id="color"></label><label class="check"><input id="walls" type="checkbox"> Connect outlines with facade walls</label>
+<fieldset id="facades"><legend>Facade texture</legend><div class="material-choices">
+<button data-facade="concrete"><i></i>Concrete</button><button data-facade="ribs"><i></i>Vertical ribs</button><button data-facade="brick"><i></i>Brick</button><button data-facade="white"><i></i>White panel</button><button data-facade="perforated"><i></i>Perforated</button><button data-facade="solid"><i></i>Solid color</button><button data-facade="photo"><i></i>Photo edge pixels</button>
+</div></fieldset><div class="facade-colors"><span>Color</span><div id="facadeColors"></div><input id="facadeColor" type="color" aria-label="Custom facade color"></div></section>
+<section id="assembly" hidden><div class="groupname">ASSEMBLY <span>Bottom → top</span></div><div id="blocks"></div><div id="assemblySliders"></div></section>
+</div>
+<div class="action"><button id="fix" class="fix">＋ Fix current form</button><p id="hint">Fix a form, then select another portrait to build upward.</p></div>
+</aside>
+</main>
+<dialog id="webcamDialog" class="webcam-dialog" aria-labelledby="webcamTitle"><div class="webcam-content"><h2 id="webcamTitle">Capture a portrait</h2><video id="webcamVideo" autoplay playsinline muted></video><div class="webcam-actions"><button id="closeWebcam" type="button">Cancel</button><button id="captureWebcam" type="button" class="capture">Capture photo</button></div></div></dialog>
+</body>
+</html>

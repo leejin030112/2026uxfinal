@@ -40,7 +40,7 @@ for(let i=0;i<N;i++){
   IX[i]=VOX[3*i];IY[i]=VOX[3*i+1];IZ[i]=VOX[3*i+2];occ.set(K([IX[i],IY[i],IZ[i]]),i);
   cellPos(IX[i],IY[i],IZ[i],P0);dummy.position.copy(P0);dummy.scale.setScalar(1);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
   const j=1+(Math.random()-.5)*.08;   /* 면마다 살짝 다른 밝기 */
-  tmpC.setRGB(VC[3*i]/255,VC[3*i+1]/255,VC[3*i+2]/255).convertSRGBToLinear().multiplyScalar(1.25*j);
+  tmpC.set("#34739d").convertSRGBToLinear().multiplyScalar(1.25*j);
   base[3*i]=tmpC.r;base[3*i+1]=tmpC.g;base[3*i+2]=tmpC.b;mesh.setColorAt(i,tmpC)}
 mesh.instanceColor.needsUpdate=true;mesh.instanceMatrix.needsUpdate=true;scene.add(mesh);
 
