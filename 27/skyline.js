@@ -120,13 +120,14 @@
     const details=document.createElement("dl"),viewName={front:"Front",back:"Back",left:"Left",right:"Right"};
     const rows=[["Floors",(item.floors||0)+" floors"],["Footprint",Math.round(item.width)+" × "+Math.round(item.height)],["Scale",Math.round((p.scale||1)*100)+"%"],["Elevation",(viewName[p.view||"front"]||"Front")]];
     for(const [label,value] of rows){const div=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;div.append(dt,dd);details.append(div);}
-    body.append(face,details);cardContent.append(header,body);dialog.append(cardContent);document.body.append(dialog);
+    body.append(face,details);cardContent.append(header,body);dialog.append(cardContent);
+    const host=skyline.parentElement;host.append(dialog);
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});
     dialog.addEventListener("pointerdown",event=>event.stopPropagation());
     dialog.show();
-    const box=dialog.getBoundingClientRect(),rect=badge.getBoundingClientRect(),offset=(document.querySelectorAll(".sky-profile-dialog").length-1)*12;
-    dialog.style.left=Math.max(12,Math.min(innerWidth-box.width-12,rect.right+10+offset))+"px";
-    dialog.style.top=Math.max(12,Math.min(innerHeight-box.height-12,rect.top+offset))+"px";
+    const hostRect=host.getBoundingClientRect(),box=dialog.getBoundingClientRect(),rect=badge.getBoundingClientRect(),offset=(host.querySelectorAll(".sky-profile-dialog").length-1)*12;
+    dialog.style.left=Math.max(12,Math.min(host.clientWidth-box.width-12,rect.right-hostRect.left+10+offset))+"px";
+    dialog.style.top=Math.max(12,Math.min(host.clientHeight-box.height-12,rect.top-hostRect.top+offset))+"px";
   }
   function createBuilding(item,index){
     const card=document.createElement("div");

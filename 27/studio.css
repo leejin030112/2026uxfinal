@@ -33,6 +33,22 @@ body,body *{font-family:"Suit",Arial,sans-serif}
 #blocks .block{cursor:grab}#blocks .block:active{cursor:grabbing}
 .new-tower-top{pointer-events:auto;margin-right:8px;padding:6px 10px;color:#fff;background:#34739d;border-color:#34739d;font-size:11px;font-weight:700;white-space:nowrap}.new-tower-top:hover{background:#4389b4!important;border-color:#4389b4!important}
 @media (max-width:760px){.viewhead{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:5px}.new-tower-top{grid-column:1;grid-row:1;margin:0}.modes{grid-column:2;grid-row:1;justify-self:end;margin:0}.views{grid-column:1 / span 2;grid-row:2;justify-self:end}}
+
+/* Keep the saved-tower shelf and editor sidebar inside their grid columns. */
+.left,.archive,aside,.panels{min-width:0}
+.left{overflow:hidden}
+.archive{width:100%;max-width:100%;overflow:hidden}
+.shelf{width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+aside{position:relative;z-index:1;overflow:hidden}
+.panels{overflow-x:hidden}
+
+/* Keep the viewport layer full size while leaving a scroll-friendly black rim around its canvas. */
+.viewport canvas{width:calc(100% - 4cm);height:calc(100% - 4cm);margin:2cm auto}
 .transform-tools{position:absolute;z-index:2;left:16px;top:50%;display:flex;flex-direction:column;gap:6px;transform:translateY(-50%);pointer-events:auto}.transform-tools button{min-width:112px;padding:8px 9px;border:1px solid #fff;color:#fff;background:rgba(0,0,0,.88);text-align:left;font-size:11px}.transform-tools button:hover,.transform-tools button[aria-pressed=true]{color:#fff;background:#34739d;border-color:#fff}.advanced-panel{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.advanced-panel .groupname{margin-bottom:13px}
 .transform-first-row{display:flex;gap:5px}.transform-tools .transform-first-row #stackPlay{min-width:32px;width:32px;padding-inline:0;text-align:center;font-size:13px}
 .portrait-actions{display:flex;align-items:center;gap:6px}.webcam{padding:5px 8px;border:1px solid var(--line);font-size:11px;font-weight:700;white-space:nowrap}.webcam-dialog{width:min(560px,calc(100vw - 28px));max-width:calc(100vw - 28px);padding:0;border:1px solid #fff;background:#080808;color:var(--ink)}.webcam-dialog::backdrop{background:rgb(0 0 0 / 78%)}.webcam-content{padding:16px}.webcam-content h2{margin:0 0 12px;font:700 16px "Suit",Arial,sans-serif}.webcam-content video{display:block;width:min(100%,420px);height:auto;max-height:65vh;aspect-ratio:1/1;object-fit:cover;background:#000;transform:scaleX(-1)!important;scale:1!important;margin-inline:auto}.webcam-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}.webcam-actions button{padding:7px 11px;border:1px solid #fff;color:#fff;background:#050505;font-size:12px}.webcam-actions .capture{border-color:#34739d;background:#34739d}
+.face-card{position:relative;flex:0 0 calc((100% - 20px)/5);min-width:0}.face-card .face-choice{display:block;width:100%;flex:none;max-width:none}.faces button.face-delete{position:absolute;z-index:2;right:5px;top:5px;width:20px;height:20px;min-width:20px;max-width:none;padding:0;aspect-ratio:auto;border:1px solid #fff;background:#050505e8;color:#fff;font-size:15px;line-height:16px}.faces button.face-delete:hover{background:#a32b38;border-color:#fff}.webcam-content #webcamPreview{display:block;width:min(100%,420px);height:auto;max-height:65vh;aspect-ratio:1/1;object-fit:contain;background:#000;margin-inline:auto}.webcam-content #webcamPreview[hidden]{display:none}.webcam-content #webcamQuestion{margin:12px 0 0;text-align:center;font-size:13px}.webcam-actions button[hidden]{display:none}
+@media (max-width:760px){.face-card{flex-basis:52px;max-width:52px}}
+
+.cutout-actions{display:flex;align-items:center;gap:6px;margin-top:8px}
+#cutoutStatus{display:inline-block;margin:4px 0 0 8px;font:12px/1.4 Suit,Arial,sans-serif}

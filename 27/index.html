@@ -24,7 +24,13 @@
 <section class="archive"><div class="sectionhead"><h2>Saved towers <span id="count">00</span></h2><label class="tower-name"><span class="sr-only">Tower name</span><input id="towerName" type="text" maxlength="48" placeholder="Tower name"></label><div class="archive-actions"><button class="save" id="updateTower" disabled>Update tower</button><button class="save" id="save">＋ Save tower</button></div></div><div id="shelf" class="shelf"></div><div class="status" id="status" role="status"></div></section>
 </section>
 <aside>
-<div class="portraits"><div class="sectionhead"><h2>Portraits</h2><div class="portrait-actions"><button id="webcam" class="webcam">◎ Camera</button><label class="upload">＋ Add photo<input type="file" accept="image/*" id="upload"></label></div></div><div id="faces" class="faces"></div></div>
+<div class="portraits"><div class="sectionhead"><h2>Portraits</h2><div class="portrait-actions"><button id="webcam" class="webcam">◎ Camera</button><label class="upload">＋ Add photo<input type="file" accept="image/*" id="upload"></label></div></div><div id="faces" class="faces"></div>
+  <div class="cutout-actions">
+    <button type="button" class="webcam" id="portraitCutout" disabled>Remove background</button>
+    <button type="button" class="webcam" id="cancelCutout" disabled>Cancel</button>
+  </div>
+  <span id="cutoutStatus" role="status"></span>
+</div>
 <nav aria-label="Editing tools"><button data-tab="form" aria-pressed="true">Form</button><button data-tab="material" aria-pressed="false">Materials</button><button data-tab="assembly" aria-pressed="false">Assembly <span id="blockCount">0</span></button></nav>
 <div class="panels">
 <section id="form"><div class="groupname">Extrusion <span>Plane → extrusion</span></div><div id="principal"></div><div class="advanced-panel"><div class="groupname">Advanced</div><div id="detail"></div></div></section>
@@ -37,6 +43,6 @@
 <div class="action"><button id="fix" class="fix">＋ Fix current form</button><p id="hint">Fix a form, then select another portrait to build upward.</p></div>
 </aside>
 </main>
-<dialog id="webcamDialog" class="webcam-dialog" aria-labelledby="webcamTitle"><div class="webcam-content"><h2 id="webcamTitle">Capture a portrait</h2><video id="webcamVideo" autoplay playsinline muted></video><div class="webcam-actions"><button id="closeWebcam" type="button">Cancel</button><button id="captureWebcam" type="button" class="capture">Capture photo</button></div></div></dialog>
+<dialog id="webcamDialog" class="webcam-dialog" aria-labelledby="webcamTitle"><div class="webcam-content"><h2 id="webcamTitle">Capture a portrait</h2><video id="webcamVideo" autoplay playsinline muted></video><img id="webcamPreview" alt="Captured portrait preview" hidden><p id="webcamQuestion" hidden>Remove the background from this photo?</p><div class="webcam-actions"><button id="closeWebcam" type="button">Cancel</button><button id="retakeWebcam" type="button" hidden>Retake photo</button><button id="useWebcamPhoto" type="button" hidden>Use photo</button><button id="removeWebcamBackground" type="button" class="capture" hidden>Remove background</button><button id="captureWebcam" type="button" class="capture">Capture photo</button></div></div></dialog>
 </body>
 </html>

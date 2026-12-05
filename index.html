@@ -2220,7 +2220,7 @@
     .sky-view-button[data-view="right"] { grid-column:3; grid-row:2; }
     .sky-view-button[data-view="back"] { grid-column:2; grid-row:3; }
     .sky-people { position:absolute; z-index:6; inset:0; width:100%; height:100%; pointer-events:none; }
-    .sky-profile-dialog { position:fixed; z-index:100000; inset:auto; margin:0; width:min(198px,calc(100vw - 24px)); max-width:calc(100vw - 24px); padding:0; border:1px solid #f2dc37; color:#f4f0df; background:#101012; box-shadow:0 12px 42px #000b; }
+    .sky-profile-dialog { position:absolute; z-index:100; inset:auto; margin:0; width:min(198px,calc(100% - 24px)); max-width:calc(100% - 24px); padding:0; border:1px solid #f2dc37; color:#f4f0df; background:#101012; box-shadow:0 12px 42px #000b; }
     .sky-profile-card { padding:8px; font-family:Suit,Arial,sans-serif; }
     .sky-profile-card header { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; margin-bottom:6px; }
     .sky-profile-kicker { color:#f2dc37; font:600 7px Suit,Arial,sans-serif; letter-spacing:.13em; text-transform:uppercase; }
@@ -2236,6 +2236,105 @@
     .skyshot { position:static; padding:5px 9px; color:#fff; background:var(--purple); border:1px solid rgb(255 255 255 / 65%); font:500 11px Suit,Arial,sans-serif; cursor:pointer; }
     .skyshot.active { color:#111; background:#f2dc37; border-color:#f2dc37; }
     .skyline.monochrome .skyline-row,.skyline.monochrome .sky-people { filter:grayscale(1); }
+
+    /* Section 28: skyline headline and project note */
+    .s5 .skyshot { color:var(--yellow); border-color:var(--yellow); }
+    .s5 .skyshot.active { color:#111; background:var(--yellow); border-color:var(--yellow); }
+    .s5 .skyline-headline {
+      position:absolute;
+      z-index:7;
+      top:7%;
+      right:5%;
+      width:min(66%, 820px);
+      margin:0;
+      color:var(--yellow);
+      font:700 clamp(24px, 3.2vw, 54px)/1.12 Futura, "Century Gothic", sans-serif;
+      letter-spacing:-.025em;
+      text-align:right;
+      pointer-events:none;
+    }
+    .s5 .skyline-help-button {
+      position:absolute;
+      z-index:10;
+      top:12px;
+      right:clamp(12px, 2.3vw, 30px);
+      display:grid;
+      place-items:center;
+      width:clamp(18px, 2.35vw, 27px);
+      aspect-ratio:1;
+      padding:0;
+      border:1.5px solid #111;
+      border-radius:50%;
+      color:#111;
+      background:var(--yellow);
+      font:700 clamp(12px, 1.2vw, 15px)/1 Futura, "Century Gothic", sans-serif;
+      cursor:pointer;
+    }
+    .s5 .skyline-help-button:hover { transform:scale(1.06); }
+    .s5 .skyline-help-button:focus-visible,
+    .s5 .skyline-help-dialog button:focus-visible { outline:2px solid #111; outline-offset:3px; }
+    .s5 .skyline-help-dialog {
+      position:absolute;
+      z-index:100;
+      top:29%;
+      right:3%;
+      box-sizing:border-box;
+      width:clamp(320px, 34vw, 430px);
+      height:min(68%, 500px);
+      min-height:280px;
+      max-width:calc(100% - 24px);
+      padding:0;
+      overflow:hidden;
+      border:1px solid #111;
+      color:#111;
+      background:var(--yellow);
+      font-family:Futura, "Century Gothic", "Suit", sans-serif;
+    }
+    .s5 .skyline-help-dialog:not([hidden]) { display:grid; grid-template-rows:clamp(22px, 2.5vw, 28px) auto minmax(0, 1fr) clamp(82px, 17vh, 126px); }
+    .s5 .skyline-help-titlebar { display:flex; justify-content:flex-end; border-bottom:1px solid #111; }
+    .s5 .skyline-help-close {
+      display:grid;
+      place-items:center;
+      flex:none;
+      width:28px;
+      height:100%;
+      padding:0;
+      border:0;
+      border-left:1px solid #111;
+      color:#111;
+      background:transparent;
+      font:600 18px/1 Futura, "Century Gothic", sans-serif;
+      cursor:pointer;
+    }
+    .s5 .skyline-help-heading { margin:0; padding:clamp(10px, 1.4vw, 18px) clamp(14px, 2.2vw, 26px) 6px; font:700 clamp(12px, 1.35vw, 17px)/1.2 Suit, Arial, sans-serif; }
+    .s5 .skyline-help-heading span { display:block; }
+    .s5 .skyline-help-copy { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(10px, 1.8vw, 20px); min-height:0; padding:0 clamp(14px, 2.2vw, 26px); overflow-y:auto; font:400 clamp(7.5px, .72vw, 9.5px)/1.28 Futura, "Century Gothic", "Suit", sans-serif; }
+    .s5 .skyline-help-copy p { margin:0 0 .9em; }
+    .s5 .skyline-help-images { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); align-items:end; gap:clamp(5px, 1.2vw, 14px); min-height:0; padding:0 clamp(14px, 2.2vw, 26px) clamp(18px, 2.2vh, 24px); }
+    .s5 .skyline-help-images img { display:block; width:100%; height:clamp(58px, 12vh, 92px); max-height:100%; object-fit:contain; object-position:center bottom; align-self:end; }
+    .s4 .portrait-confirm-layer { position:absolute; z-index:130; inset:0; display:grid; place-items:center; padding:16px; background:rgb(0 0 0 / 82%); font-family:Suit,Arial,sans-serif; }
+    .s4 .portrait-confirm-layer[hidden] { display:none; }
+    .s4 .portrait-confirm-dialog { box-sizing:border-box; width:min(420px,100%); padding:0; border:1px solid #fff; outline:2px solid #34739d; color:#fff; background:#050505; box-shadow:0 16px 52px #000c; font-family:Suit,Arial,sans-serif; }
+    .s4 .portrait-confirm-header { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:42px; padding:0 12px 0 16px; border-bottom:1px solid #34739d; }
+    .s4 .portrait-confirm-header h2 { margin:0; color:#fff; font:650 13px/1 Suit,Arial,sans-serif; letter-spacing:.08em; }
+    .s4 .portrait-confirm-header button { display:grid; place-items:center; width:28px; height:28px; padding:0; border:1px solid #fff; color:#fff; background:#050505; font:500 20px/1 Suit,Arial,sans-serif; cursor:pointer; }
+    .s4 .portrait-confirm-dialog p { margin:0; padding:22px 16px; color:#fff; font:400 14px/1.5 Suit,Arial,sans-serif; }
+    .s4 .portrait-confirm-actions { display:flex; justify-content:flex-end; gap:8px; padding:0 16px 16px; }
+    .s4 .portrait-confirm-actions button { min-width:78px; padding:8px 12px; border:1px solid #fff; color:#fff; background:#050505; font:500 12px/1.2 Suit,Arial,sans-serif; cursor:pointer; }
+    .s4 .portrait-confirm-actions #portraitConfirmAccept { border-color:#fff; color:#050505; background:#34739d; }
+    .s4 .portrait-confirm-dialog button:hover { outline:1px solid #34739d; outline-offset:2px; }
+    .s4 .portrait-confirm-dialog button:focus-visible { outline:2px solid #34739d; outline-offset:3px; }
+    @media (max-width:720px) {
+      .s5 .skyline-headline { top:15%; right:5%; width:90%; font-size:clamp(25px, 7vw, 44px); line-height:1.1; }
+      .s5 .sky-tools { top:12px; left:12px; }
+      .s5 .skyshot { padding:5px 7px; font-size:10px; }
+      .s5 .skyline-help-dialog { top:calc(15% + clamp(107px, 23.6vw, 170px)); right:5%; width:90%; height:min(62%, 500px); }
+      .s5 .skyline-help-dialog:not([hidden]) { grid-template-rows:22px auto minmax(0, 1fr) clamp(82px, 15vh, 120px); }
+      .s5 .skyline-help-heading { padding:10px 12px 6px; font-size:clamp(12px, 3.3vw, 17px); }
+      .s5 .skyline-help-copy { gap:10px; padding:0 12px; font-size:clamp(7.5px, 2vw, 9px); line-height:1.28; }
+      .s5 .skyline-help-images { gap:4px; padding:0 10px 12px; }
+      .s5 .skyline-help-images img { height:clamp(52px, 9vh, 72px); }
+    }
 
     .s5 .r27 {
       inset: 0 0 5.6%;
@@ -2827,10 +2926,46 @@
       <div class="region r25" data-number="26"><h2 class="boundary-dissolve-title" id="boundary-dissolve-title" aria-label="Where Boundaries Dissolve, Humans Become Architecture."></h2></div>
     </section>
     <section class="screen s4" aria-label="네 번째 화면">
-      <div class="region r26" data-number="27" id="tower-editor"><iframe class="tower-studio-frame" id="tower-studio" src="27/index.html" title="Face tower editor"></iframe></div>
+      <div class="region r26" data-number="27" id="tower-editor">
+        <iframe class="tower-studio-frame" id="tower-studio" src="27/index.html" title="Face tower editor"></iframe>
+        <div class="portrait-confirm-layer" id="portraitConfirmLayer" hidden>
+          <section class="portrait-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="portraitConfirmTitle" aria-describedby="portraitConfirmMessage">
+            <header class="portrait-confirm-header"><h2 id="portraitConfirmTitle">CONFIRM DELETE</h2><button id="portraitConfirmClose" type="button" aria-label="Close confirmation">×</button></header>
+            <p id="portraitConfirmMessage"></p>
+            <footer class="portrait-confirm-actions"><button id="portraitConfirmCancel" type="button">Cancel</button><button id="portraitConfirmAccept" type="button">Delete</button></footer>
+          </section>
+        </div>
+      </div>
     </section>
     <section class="screen s5" aria-label="다섯 번째 화면">
-      <div class="region r27" data-number="28" id="tower-skyline"><div class="sky-tools"><button class="skyshot" id="skyshot" aria-label="Save skyline image" title="Save skyline image">▣ Camera</button><button class="skyshot sky-mono" id="skyMono" aria-label="Toggle black and white" title="Toggle black and white" aria-pressed="false">◐ B&amp;W</button></div><div id="skyline" class="skyline" role="region" aria-label="Saved tower skyline" tabindex="0"><div class="skyline-row" role="list"></div><canvas id="skyPeople" class="sky-people" aria-hidden="true"></canvas></div></div>
+      <div class="region r27" data-number="28" id="tower-skyline">
+        <div class="sky-tools"><button class="skyshot" id="skyshot" aria-label="Save skyline image" title="Save skyline image">▣ Camera</button><button class="skyshot sky-mono" id="skyMono" aria-label="Toggle black and white" title="Toggle black and white" aria-pressed="false">◐ B&amp;W</button></div>
+        <h1 class="skyline-headline">How far can we<br>become a part of it,<br>and what defines us?</h1>
+        <button class="skyline-help-button" id="skylineHelpOpen" type="button" aria-label="Open project information" aria-haspopup="dialog" aria-expanded="false">?</button>
+        <div id="skyline" class="skyline" role="region" aria-label="Saved tower skyline" tabindex="0"><div class="skyline-row" role="list"></div><canvas id="skyPeople" class="sky-people" aria-hidden="true"></canvas></div>
+        <div class="skyline-help-dialog" id="skylineHelpDialog" role="dialog" aria-modal="false" aria-labelledby="skylineHelpHeading" hidden>
+          <div class="skyline-help-titlebar"><button class="skyline-help-close" id="skylineHelpClose" type="button" aria-label="Close project information">×</button></div>
+          <h2 class="skyline-help-heading" id="skylineHelpHeading"><span>I BECOME A BUILDING. WE BECOME A CITY.</span><span>나는 건축물이 되고, 우리는 도시가 된다.</span></h2>
+          <div class="skyline-help-copy">
+            <div lang="en">
+              <p>Architecture is not defined solely by its original form and function. It continually evolves, embracing new uses and acquiring new identities in the process. Humans, likewise, are not confined to a fixed form but extend their existence through relationships with their surroundings.</p>
+              <p>If architecture is another body that houses us, could we ourselves become architecture? The unique characteristics of each individual are translated into new architectural forms, and these distinct beings come together to form a city.</p>
+              <p>As the boundaries between humans and architecture begin to dissolve, how far can we extend ourselves, and what ultimately defines who we are?</p>
+            </div>
+            <div lang="ko">
+              <p>건축물은 처음 만들어진 형태와 기능으로만 정의되지 않는다. 새로운 쓰임을 받아들이며 끊임없이 변화하고, 그 과정에서 또 다른 정체성을 획득한다. 인간 역시 고정된 모습에 머무르지 않고 주변 환경과 관계를 맺으며 자신의 존재를 확장해 나간다.</p>
+              <p>건축물이 인간을 담는 또 다른 신체라면, 인간 또한 하나의 건축물이 될 수 있지 않을까? 저마다 다른 인간의 고유한 특징은 새로운 건축적 형태로 나타나고, 서로 다른 존재들이 모여 하나의 도시를 이룬다.</p>
+              <p>인간과 건축의 경계가 흐려진 자리에서 우리는 어디까지 확장될 수 있으며, 무엇으로 정의될 수 있을까?</p>
+            </div>
+          </div>
+          <div class="skyline-help-images" aria-label="건축물 이미지">
+            <img src="28/28.png" alt="겹겹이 쌓인 층으로 이루어진 건축물">
+            <img src="28/28-1.png" alt="가느다란 곡선이 솟아오른 건축물">
+            <img src="28/28-2.png" alt="계단형 구조의 건축물">
+            <img src="28/28-3.png" alt="서로 얽힌 곡면의 건축물">
+          </div>
+        </div>
+      </div>
       <div class="region r28" data-number="29">
         <div class="r28-footer">
           <div class="r28-footer-left">
@@ -5082,6 +5217,73 @@
         const playback = clickSound.play();
         if (playback?.catch) playback.catch(() => {});
       }, true);
+    })();
+  </script>
+  <script>
+    (() => {
+      const openButton = document.getElementById('skylineHelpOpen');
+      const closeButton = document.getElementById('skylineHelpClose');
+      const dialog = document.getElementById('skylineHelpDialog');
+      if (!openButton || !closeButton || !dialog) return;
+      const closeHelp = () => {
+        dialog.hidden = true;
+        openButton.setAttribute('aria-expanded', 'false');
+        openButton.focus();
+      };
+      openButton.addEventListener('click', () => {
+        dialog.hidden = false;
+        openButton.setAttribute('aria-expanded', 'true');
+        closeButton.focus();
+      });
+      closeButton.addEventListener('click', closeHelp);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !dialog.hidden) {
+          event.preventDefault();
+          closeHelp();
+        }
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const studio = document.getElementById('tower-studio');
+      const layer = document.getElementById('portraitConfirmLayer');
+      const message = document.getElementById('portraitConfirmMessage');
+      const closeButton = document.getElementById('portraitConfirmClose');
+      const cancelButton = document.getElementById('portraitConfirmCancel');
+      const acceptButton = document.getElementById('portraitConfirmAccept');
+      if (!studio || !layer || !message || !closeButton || !cancelButton || !acceptButton) return;
+
+      let pendingRequest = null;
+      const answer = (confirmed) => {
+        if (!pendingRequest) return;
+        const request = pendingRequest;
+        pendingRequest = null;
+        layer.hidden = true;
+        const targetOrigin = request.origin === 'null' ? '*' : request.origin;
+        request.source.postMessage({ type: 'ux-delete-confirm-response', requestId: request.requestId, confirmed }, targetOrigin);
+        window.setTimeout(() => studio.focus(), 220);
+      };
+
+      window.addEventListener('message', (event) => {
+        if (event.source !== studio.contentWindow || event.data?.type !== 'ux-delete-confirm-request') return;
+        if (pendingRequest) return;
+        pendingRequest = { source: event.source, origin: event.origin, requestId: event.data.requestId };
+        message.textContent = String(event.data.message || 'Delete this item?');
+        layer.hidden = false;
+        window.setTimeout(() => acceptButton.focus(), 220);
+      });
+
+      closeButton.addEventListener('click', () => answer(false));
+      cancelButton.addEventListener('click', () => answer(false));
+      acceptButton.addEventListener('click', () => answer(true));
+      layer.addEventListener('click', (event) => { if (event.target === layer) answer(false); });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !layer.hidden) {
+          event.preventDefault();
+          answer(false);
+        }
+      });
     })();
   </script>
 </body>

@@ -10,8 +10,24 @@ const skylineViews=new Map();
 let skylineConnected=false;
 const parentOrigin=location.protocol==="file:"?"*":location.origin;
 const storageKey="ux-face-tower-library-v1";
+const hiddenPortraitsKey="ux-face-tower-hidden-portraits-v1";
+const parentConfirmationRequests=new Map();
 const pad=n=>String(n).padStart(2,"0");
 const note=t=>{$("status").textContent=t;};
+window.addEventListener("message",event=>{
+  if(event.source!==window.parent||event.data?.type!=="ux-delete-confirm-response")return;
+  const resolve=parentConfirmationRequests.get(event.data.requestId);if(!resolve)return;
+  parentConfirmationRequests.delete(event.data.requestId);resolve(!!event.data.confirmed);
+});
+function confirmOnSection28(message){
+  if(window.parent===window){note("Open the main project page to confirm deletion on section 28.");return Promise.resolve(false);}
+  const requestId="delete-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+  return new Promise(resolve=>{
+    const timeout=setTimeout(()=>{parentConfirmationRequests.delete(requestId);resolve(false);},120000);
+    parentConfirmationRequests.set(requestId,confirmed=>{clearTimeout(timeout);resolve(confirmed);});
+    window.parent.postMessage({type:"ux-delete-confirm-request",requestId,message},parentOrigin);
+  });
+}
 const nameOf=id=>faces.get(id)?.name||"Portrait";
 function updatePressed(el,value){el.setAttribute("aria-pressed",String(value));}
 function invalidate(){if(ready && !frame && onscreen)frame=requestAnimationFrame(draw);}
@@ -106,8 +122,9 @@ function syncMaterials(){
   updatePressed($("mirror"),edit.mirror);updatePressed($("invert"),edit.invert);
 }
 function syncUI(){
+  syncCutoutButton();
   for(const [,key] of ranges)inputs.get(key)(edit[key]);
-  for(const b of $("faces").children)updatePressed(b,b.dataset.id===edit.face);
+  for(const b of $("faces").querySelectorAll(".face-choice"))updatePressed(b,b.dataset.id===edit.face);
   syncMaterials();syncAssembly();listBlocks();refreshAction();invalidate();
 }
 function button(label,callback,description){
@@ -116,13 +133,182 @@ function button(label,callback,description){
   return b;
 }
 function selectFace(id){edit={...edit,face:id};setDraft();syncUI();}
-async function addFace(id,name,src){
+function decodeFaceImage(src){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=src;});}
+async function addFace(id,name,src,metadata={},signal){
   const img=new Image();img.src=src;await img.decode();
   if(faces.has(id))return;
-  faces.set(id,{name,src,image:img});
-  const b=button("",()=>selectFace(id),name);
-  const thumb=img.cloneNode();thumb.alt="";b.append(thumb);b.dataset.id=id;updatePressed(b,id===edit.face);$("faces").append(b);
+  const originalSrc=metadata.originalSrc||src;
+  const originalImage=originalSrc===src?img:await decodeFaceImage(originalSrc);
+  signal?.throwIfAborted();
+  faces.set(id,{name,src,image:img,originalSrc,originalImage,backgroundRemoved:!!metadata.backgroundRemoved});
+  const card=document.createElement("div");card.className="face-card";card.dataset.id=id;
+  const b=button("",()=>selectFace(id),"Select "+name);b.className="face-choice";
+  const thumb=img.cloneNode();thumb.alt=name;b.append(thumb);b.dataset.id=id;updatePressed(b,id===edit.face);card.append(b);
+  card.append(button("×",()=>deleteFace(id),"Delete "+name));
+  $("faces").append(card);
 }
+async function deleteFace(id){
+  if(!faces.has(id))return;
+  if(faces.size<=1){note("Keep at least one portrait in the editor.");return;}
+  const affected=library.filter(t=>t.blocks.some(p=>p.face===id));
+  const message=affected.length
+    ?`Delete this portrait and ${affected.length} saved tower${affected.length===1?"":"s"} that use it?`
+    :"Delete this portrait?";
+  if(!await confirmOnSection28(message))return;
+  const nextLibrary=library.filter(t=>!t.blocks.some(p=>p.face===id));
+  if(!saveRecords(nextLibrary))return;
+  let persistenceWarning=false;
+  if(!id.startsWith("u-")){
+    try{const value=JSON.parse(localStorage.getItem(hiddenPortraitsKey)||"[]"),hidden=Array.isArray(value)?value:[];if(!hidden.includes(id))localStorage.setItem(hiddenPortraitsKey,JSON.stringify([...hidden,id]));}
+    catch{persistenceWarning=true;}
+  }
+  faces.delete(id);$("faces").querySelector(`.face-card[data-id="${CSS.escape(id)}"]`)?.remove();
+  fixed=fixed.filter(p=>p.face!==id);editingIndex=null;
+  if(loadedTowerNumber!==null&&affected.some(t=>t.number===loadedTowerNumber))loadedTowerNumber=null;
+  if(edit.face===id){const nextFace=faces.keys().next().value;if(nextFace)edit={...edit,face:nextFace};}
+  if(!fixed.length){draft=true;loadedTowerNumber=null;}
+  models.clear();skylineCache=new WeakMap();syncUI();
+  note(persistenceWarning?"Portrait deleted for this session; browser storage could not save the change.":"Portrait deleted.");
+}
+async function replaceFaceImage(id,src,originalSrc,backgroundRemoved){
+  const face=faces.get(id);if(!face)return;
+  const image=await decodeFaceImage(src),restoreSrc=originalSrc||src;
+  const originalImage=restoreSrc===src?image:await decodeFaceImage(restoreSrc);
+  Object.assign(face,{src,image,originalSrc:restoreSrc,originalImage,backgroundRemoved});
+  const thumb=$("faces").querySelector('[data-id="'+CSS.escape(id)+'"] img');if(thumb)thumb.src=src;
+}
+
+let portraitModelPromise;
+const loadedCutoutScripts = new Set();
+
+async function loadCutoutScript(file) {
+  if (loadedCutoutScripts.has(file)) return;
+  await new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "portrait-model/" + file;
+    script.onload = resolve;
+    script.onerror = () => { script.remove(); reject(new Error("Could not load the local portrait model.")); };
+    document.head.append(script);
+  });
+  loadedCutoutScripts.add(file);
+}
+
+async function loadPortraitModel() {
+  await loadCutoutScript("tf.min.js");
+  await loadCutoutScript("body-pix.min.umd.js");
+  await loadCutoutScript("weights.js");
+  const tf = window.tf;
+  await tf.setBackend("cpu");
+  await tf.ready();
+  const {graph, weights} = window.portraitModelData;
+  const bytes = Uint8Array.from(atob(weights), char => char.charCodeAt(0));
+  const modelUrl = tf.io.fromMemory({
+    modelTopology: graph.modelTopology,
+    weightSpecs: graph.weightsManifest[0].weights,
+    weightData: bytes.buffer
+  });
+  return window["body-pix"].load({architecture:"MobileNetV1", multiplier:0.75, outputStride:16, quantBytes:2, modelUrl});
+}
+
+async function makeBackgroundTransparent(src, signal) {
+  const photo = await decodeFaceImage(src);
+  portraitModelPromise ??= loadPortraitModel().catch(error => {
+    portraitModelPromise = null;
+    throw error;
+  });
+  const model = await portraitModelPromise;
+  signal?.throwIfAborted();
+  const output = surface(photo.naturalWidth || photo.width, photo.naturalHeight || photo.height);
+  const ctx = output.getContext("2d");
+  ctx.drawImage(photo, 0, 0);
+  const pixels = ctx.getImageData(0, 0, output.width, output.height);
+  const input = window.tf.browser.fromPixels({data:new Uint8Array(pixels.data.buffer), width:output.width, height:output.height});
+  let data;
+  try {
+    ({data} = await model.segmentPerson(input, {internalResolution:"full", segmentationThreshold:0.55}));
+  } finally {
+    input.dispose();
+  }
+  if (signal) {
+    await new Promise(resolve => setTimeout(resolve, 0));
+    signal.throwIfAborted();
+  }
+  if (!data.includes(1)) throw new Error("No person detected. Try a better-lit portrait.");
+  if (!data.includes(0)) throw new Error("No background detected. Include some space around the face.");
+  for (let i = 0; i < data.length; i++) {
+    if (!data[i]) pixels.data[i * 4 + 3] = 0;
+  }
+  ctx.putImageData(pixels, 0, 0);
+  return output.toDataURL("image/png");
+}
+
+let cutoutJob = null;
+let restoringOriginal = false;
+function syncCutoutButton() {
+  const face = faces.get(edit.face);
+  $("portraitCutout").disabled = !!cutoutJob || restoringOriginal || !face || face.backgroundRemoved;
+  $("cancelCutout").disabled = restoringOriginal || (!cutoutJob && !face?.backgroundRemoved);
+  $("cancelCutout").textContent = !cutoutJob && face?.backgroundRemoved ? "Restore original" : "Cancel";
+}
+
+$("portraitCutout").onclick = async () => {
+  const id = edit.face, face = faces.get(id);
+  if (!face || cutoutJob || restoringOriginal || face.backgroundRemoved) return;
+  const job = new AbortController();
+  cutoutJob = job;
+  syncCutoutButton();
+  $("cutoutStatus").textContent = "Removing background…";
+  try {
+    let copy = [...faces.entries()].find(([, item]) => item.backgroundRemoved && item.originalSrc === face.src)?.[0];
+    if (!copy) {
+      const src = await makeBackgroundTransparent(face.src, job.signal);
+      if (!faces.has(id)) return;
+      copy = "u-cut-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      await addFace(copy, face.name + " (cutout)", src, {originalSrc:face.src, backgroundRemoved:true}, job.signal);
+    }
+    if (edit.face === id) {
+      selectFace(copy);
+      $("faces").querySelector('.face-choice[data-id="' + CSS.escape(copy) + '"]')?.scrollIntoView({block:"nearest", inline:"nearest"});
+    }
+    $("cutoutStatus").textContent = "Cutout added.";
+  } catch (error) {
+    if (!job.signal.aborted) $("cutoutStatus").textContent = error.message || "Could not remove the background.";
+  } finally {
+    if (cutoutJob === job) cutoutJob = null;
+    syncCutoutButton();
+  }
+};
+
+$("cancelCutout").onclick = async () => {
+  if (cutoutJob) {
+    cutoutJob.abort();
+    cutoutJob = null;
+    $("cutoutStatus").textContent = "Background removal canceled.";
+    syncCutoutButton();
+    return;
+  }
+  const id = edit.face, face = faces.get(id);
+  if (!face?.backgroundRemoved || restoringOriginal) return;
+  restoringOriginal = true;
+  syncCutoutButton();
+  try {
+    let original = [...faces].find(([, item]) => !item.backgroundRemoved && item.src === face.originalSrc)?.[0];
+    if (!original) {
+      original = "u-original-" + id;
+      await addFace(original, face.name.replace(/ \(cutout\)$/, ""), face.originalSrc);
+    }
+    if (edit.face === id) {
+      selectFace(original);
+      $("faces").querySelector('.face-choice[data-id="' + CSS.escape(original) + '"]')?.scrollIntoView({block:"nearest", inline:"nearest"});
+      $("cutoutStatus").textContent = "Original selected.";
+    }
+  } catch {
+    $("cutoutStatus").textContent = "Could not open the original photo.";
+  } finally {
+    restoringOriginal = false;
+    syncCutoutButton();
+  }
+};
 function listBlocks(){
   $("blockCount").textContent=fixed.length;
   const list=$("blocks");list.replaceChildren();
@@ -202,15 +388,19 @@ $("upload").onchange=async e=>{
   }catch{note("Could not open image. Choose a JPG, PNG, or WebP file.");}
   finally{URL.revokeObjectURL(url);}
 };
-let webcamStream=null;
+let webcamStream=null,pendingWebcamPhoto=null;
 function stopWebcam(){
   if(webcamStream){for(const track of webcamStream.getTracks())track.stop();webcamStream=null;}
-  $("webcamVideo").srcObject=null;
+  $("webcamVideo").srcObject=null;pendingWebcamPhoto=null;
+  $("webcamVideo").hidden=false;$("webcamPreview").hidden=true;$("webcamPreview").removeAttribute("src");
+  $("webcamQuestion").hidden=true;$("captureWebcam").hidden=false;
+  $("retakeWebcam").hidden=true;$("useWebcamPhoto").hidden=true;$("removeWebcamBackground").hidden=true;
+  $("webcamTitle").textContent="Capture a portrait";
 }
 $("webcam").onclick=async()=>{
   if(!navigator.mediaDevices?.getUserMedia){note("Camera capture needs a secure browser connection.");return;}
   try{
-    webcamStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"user"}},audio:false});
+    stopWebcam();webcamStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"user"}},audio:false});
     const video=$("webcamVideo");video.style.transform="scaleX(-1)";video.style.scale="1";video.srcObject=webcamStream;
     await video.play();$("webcamDialog").showModal();
   }catch(error){stopWebcam();note(error.name==="NotAllowedError"?"Allow camera access to capture a portrait.":"Could not open the camera. Check that it is connected and available.");}
@@ -223,15 +413,41 @@ $("captureWebcam").onclick=async()=>{
   const c=surface(Math.max(1,Math.round(crop*scale)),Math.max(1,Math.round(crop*scale)));
   const sx=(video.videoWidth-crop)/2,sy=(video.videoHeight-crop)/2;
   const context=c.getContext("2d");context.setTransform(-1,0,0,1,c.width,0);context.drawImage(video,sx,sy,crop,crop,0,0,c.width,c.height);
-  const id="u-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);
-  try{await addFace(id,"Webcam portrait",c.toDataURL("image/jpeg",.9));selectFace(id);$("faces").lastChild.scrollIntoView({block:"nearest",inline:"nearest"});$("webcamDialog").close();note("Webcam portrait added. Fix the form to use it in the tower.");}
-  catch{note("Could not process the camera photo.");}
+  pendingWebcamPhoto=c.toDataURL("image/jpeg",.9);
+  $("webcamPreview").src=pendingWebcamPhoto;$("webcamVideo").hidden=true;$("webcamPreview").hidden=false;
+  $("webcamTitle").textContent="Remove the background?";$("webcamQuestion").textContent="Remove the background from this photo?";$("webcamQuestion").hidden=false;
+  $("captureWebcam").hidden=true;$("retakeWebcam").hidden=false;$("useWebcamPhoto").hidden=false;$("removeWebcamBackground").hidden=false;
 };
+$("retakeWebcam").onclick=()=>{
+  pendingWebcamPhoto=null;$("webcamVideo").hidden=false;$("webcamPreview").hidden=true;$("webcamPreview").removeAttribute("src");
+  $("webcamQuestion").hidden=true;$("webcamTitle").textContent="Capture a portrait";
+  $("captureWebcam").hidden=false;$("retakeWebcam").hidden=true;$("useWebcamPhoto").hidden=true;$("removeWebcamBackground").hidden=true;
+};
+async function finishWebcamCapture(removeBackground){
+  if(!pendingWebcamPhoto)return;
+  const photo=pendingWebcamPhoto,buttons=["closeWebcam","retakeWebcam","useWebcamPhoto","removeWebcamBackground"];
+  buttons.forEach(id=>$(id).disabled=true);
+  try{
+    if(removeBackground)$("webcamQuestion").textContent="Removing background…";
+    const src=removeBackground?await makeBackgroundTransparent(photo):photo;
+    if (!$("webcamDialog").open || pendingWebcamPhoto !== photo) return;
+    const id="u-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);
+    await addFace(id,"Webcam portrait",src,{originalSrc:photo,backgroundRemoved:removeBackground});
+    selectFace(id);$("faces").lastElementChild?.scrollIntoView({block:"nearest",inline:"nearest"});
+    $("webcamDialog").close();note(removeBackground?"Portrait added with background removed.":"Webcam portrait added.");
+  }catch(error){
+    console.error("Could not finish webcam capture:",error);
+    $("webcamQuestion").textContent=(error.message || "Could not process this photo.")+" Retake or use the original photo.";
+  }finally{buttons.forEach(id=>$(id).disabled=false);}
+}
+$("useWebcamPhoto").onclick=()=>finishWebcamCapture(false);
+$("removeWebcamBackground").onclick=()=>finishWebcamCapture(true);
 function saveRecords(next){
   const assets={};
   for(const tower of next)for(const p of tower.blocks){
-    if(!p.face.startsWith("u-")||assets[p.face])continue;
-    const {name,src}=faces.get(p.face);assets[p.face]={name,src};
+    const face=faces.get(p.face);if(!face||assets[p.face])continue;
+    if(!p.face.startsWith("u-")&&!face.backgroundRemoved)continue;
+    assets[p.face]={name:face.name,src:face.src,originalSrc:face.originalSrc,backgroundRemoved:face.backgroundRemoved};
   }
   try{
     localStorage.setItem(storageKey,JSON.stringify({assets,towers:next}));
@@ -328,7 +544,7 @@ function listShelf(){
       if(!append)camera.gap=t.gap;
       $("towerName").value=append?"":name;camera.cut=100;setMode(t.mode||"extrusion");syncUI();tab("assembly");note(name+(append?" stacked above current tower.":" loaded."));
     }
-    actions.append(button("Open",()=>load(false),"Open "+name),button("Stack",()=>load(true),"Stack "+name),button("×",()=>{if(confirm("Delete "+name+"?")&&saveRecords(library.filter(x=>x!==t))){if(loadedTowerNumber===t.number){loadedTowerNumber=null;refreshAction();}note(name+" deleted.");}},name+" Delete"));
+    actions.append(button("Open",()=>load(false),"Open "+name),button("Stack",()=>load(true),"Stack "+name),button("×",async()=>{if(await confirmOnSection28("Delete "+name+"?")&&saveRecords(library.filter(x=>x!==t))){if(loadedTowerNumber===t.number){loadedTowerNumber=null;refreshAction();}note(name+" deleted.");}},name+" Delete"));
     body.append(title,actions);card.append(thumb,body);shelf.append(card);
   });
 }
@@ -362,7 +578,8 @@ async function readLibrary(){
     const raw=localStorage.getItem(storageKey);
     const data=raw?JSON.parse(raw):{assets:{},towers:[]};
     for(const [id,a] of Object.entries(data.assets)){
-      if(!faces.has(id))await addFace(id,a.name,a.src);
+      if(!faces.has(id))await addFace(id,a.name,a.src,a);
+      else if(a.backgroundRemoved)await replaceFaceImage(id,a.src,a.originalSrc||a.src,true);
     }
     if(version!==libraryRead)return;
     library=data.towers.filter(t=>t.blocks.length&&t.blocks.every(p=>faces.has(p.face)));
@@ -375,7 +592,8 @@ window.addEventListener("storage",event=>{
 async function start(){
   $("fix").disabled=true;$("save").disabled=true;
   await loadFacadeMaps();
-  for(const f of PORTRAITS)await addFace(f.id,"Portrait "+f.id,f.src);
+  let hidden=[];try{const value=JSON.parse(localStorage.getItem(hiddenPortraitsKey)||"[]");hidden=Array.isArray(value)?value:[];}catch{}
+  for(const f of PORTRAITS)if(!hidden.includes(f.id))await addFace(f.id,"Portrait "+f.id,f.src);
   await readLibrary();
   ready=true;$("save").disabled=false;listShelf();syncUI();
 }
