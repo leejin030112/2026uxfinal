@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title></title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <style>
     @font-face {
       font-family: "Presentation";
@@ -81,6 +82,13 @@
       font-display: swap;
     }
 
+    @font-face {
+      font-family: "NanumBarunPen";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumBarunpen.woff") format("woff");
+      font-weight: normal;
+      font-display: swap;
+    }
+
     :root {
       color-scheme: light;
       --yellow: #e6d61e;
@@ -102,11 +110,26 @@
 
     * {
       box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input, textarea, select, [contenteditable="true"], [contenteditable=""], [role="textbox"] {
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+    }
+
+    :lang(ko) {
+      word-break: keep-all;
+      line-break: strict;
+      hyphens: none;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
     }
 
     body {
@@ -134,19 +157,6 @@
       display: block;
       color: var(--label, var(--black));
       background: var(--fill, transparent);
-    }
-
-    .region::after {
-      content: attr(data-number);
-      position: absolute;
-      z-index: 10;
-      right: clamp(6px, 0.8vw, 12px);
-      bottom: clamp(5px, 0.8vw, 10px);
-      font: 500 clamp(10px, 0.9vw, 13px)/1 Arial, sans-serif;
-      letter-spacing: 0;
-      color: inherit;
-      text-shadow: 0 0 2px color-mix(in srgb, var(--fill, transparent), transparent 70%);
-      pointer-events: none;
     }
 
     /* Numbered visual areas */
@@ -333,13 +343,13 @@
       height: 100%;
       aspect-ratio: 144 / 856;
       display: block;
-      cursor: grab;
+      cursor: var(--cursor-grab);
       touch-action: none;
       user-select: none;
       will-change: left;
     }
 
-    .six-ruler:active { cursor: grabbing; }
+    .six-ruler:active { cursor: var(--cursor-grabbing); }
 
     .six-ruler img {
       display: block;
@@ -351,7 +361,7 @@
     }
 
     .s1 .r7 {
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
       touch-action: manipulation;
     }
 
@@ -555,14 +565,14 @@
       max-width: none;
       max-height: 88%;
       object-fit: contain;
-      cursor: grab;
+      cursor: var(--cursor-grab);
       touch-action: none;
       user-select: none;
       -webkit-user-drag: none;
       transition: filter 140ms ease;
     }
 
-    .ten-sticker:active { cursor: grabbing; }
+    .ten-sticker:active { cursor: var(--cursor-grabbing); }
     .ten-sticker[data-cursor-gesture="rotate"],
     .ten-sticker.is-rotating {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 32 32'%3E%3Cpath d='M25 12a10 10 0 0 0-17-4L5 11m0 0V5m0 6h6M7 20a10 10 0 0 0 17 4l3-3m0 0v6m0-6h-6' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 10 10, crosshair;
@@ -579,9 +589,37 @@
       line-height: 1.15;
       font-weight: 400;
       text-align: left;
-      pointer-events: none;
+      pointer-events: auto;
     }
 
+    .r15-cutout, .s3 .r24 { overflow: hidden; }
+    .image-quote.word-stage {
+      inset: 0; width: 100%; height: 100%; padding: 0;
+      overflow: hidden; isolation: isolate;
+    }
+    .quote-layout {
+      position: absolute; left: 7.5%; top: 6%; width: 85%;
+      visibility: hidden; pointer-events: none;
+    }
+    .quote-layout span { display: inline-block; }
+    .quote-piece {
+      position: absolute; left: 0; top: 0; z-index: 2;
+      appearance: none; display: block; margin: 0; padding: 0; border: 0;
+      white-space: nowrap; background: transparent; color: inherit; font: inherit;
+      cursor: var(--cursor-grab); touch-action: none; user-select: none;
+      transform-origin: top left;
+    }
+    .r15-cutout .quote-piece { text-shadow: 0 1px 2px #160c23; }
+    .quote-piece:active { cursor: var(--cursor-grabbing); }
+    .quote-piece:focus-visible { outline: 1px dashed currentColor; }
+    .quote-piece span { display: block; }
+    .quote-piece.puffed {
+      z-index: 1; font-weight: 900; color: #ffe968;
+      -webkit-text-stroke: .055em currentColor;
+    }
+    .r24 .word-stage:has(.puffed) .quote-piece:not(.puffed) {
+      color: var(--yellow); background: #211625; border-radius: 2px;
+    }
     .s2 .r15-cutout .image-quote {
       color: var(--yellow);
       font-size: clamp(7px, .8vw, 13px);
@@ -606,12 +644,12 @@
       display: block;
       width: 100%;
       height: 100%;
-      cursor: grab;
+      cursor: var(--cursor-grab);
       touch-action: none;
       outline: none;
     }
 
-    .nine-two-cloud:active { cursor: grabbing; }
+    .nine-two-cloud:active { cursor: var(--cursor-grabbing); }
 
     .nine-frame {
       position: absolute;
@@ -777,7 +815,7 @@
       background: #fff;
       color: #333;
       font: inherit;
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
     }
 
     .microscope-control-button.is-active {
@@ -796,18 +834,26 @@
       align-items: center;
       gap: 4px;
       white-space: nowrap;
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
     }
 
     .microscope-toggle input { width: 11px; height: 11px; margin: 0; accent-color: var(--purple); }
 
-    .microscope-slider {
-      display: grid;
-      gap: 1px;
-      line-height: 1.1;
+    .microscope-dials { display:grid; gap:clamp(7px,.8vw,12px); }
+    .microscope-dial-control { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 20px; align-items:center; justify-items:center; row-gap:3px; min-width:0; line-height:1.05; }
+    .microscope-dial-label { grid-column:1; grid-row:1; justify-self:start; color:#3b3c3d; font:700 clamp(6px,.62vw,9px)/1 Consolas,"Courier New",monospace; letter-spacing:.04em; text-transform:uppercase; }
+    .microscope-dial-value { grid-column:2; grid-row:1; justify-self:end; color:#64686b; font:500 clamp(6px,.58vw,8px)/1 Consolas,"Courier New",monospace; font-variant-numeric:tabular-nums; }
+    .microscope-dial {
+      position:relative; grid-column:1 / -1; grid-row:2; justify-self:stretch; width:100%; height:20px; padding:2px 3px; border:1px solid #aeb1b2; border-radius:999px;
+      background:linear-gradient(180deg,#f0f1f1 0%,#9b9e9f 35%,#f7f7f7 52%,#8c9091 100%);
+      box-shadow:0 2px 5px #0006,inset 0 1px 1px #fff; cursor:var(--cursor-grab); touch-action:none; user-select:none;
     }
-
-    .microscope-slider input { width: 100%; height: 12px; margin: 0; accent-color: #777; }
+    .microscope-dial:active { cursor:var(--cursor-grabbing); }
+    .microscope-dial:focus-visible { outline:2px solid var(--purple); outline-offset:2px; }
+    .microscope-dial-face { position:relative; display:block; width:100%; height:100%; overflow:hidden; border:1px solid #0a0b0c; border-radius:999px; background:linear-gradient(180deg,#050607 0%,#191b1d 42%,#050607 100%); box-shadow:inset 0 1px 3px #000,0 1px 1px #ffffff9c; }
+    .microscope-dial-face::before { position:absolute; content:""; inset:1px 3px; border-radius:999px; background:linear-gradient(180deg,#ffffff18 0%,transparent 34%,#0009 100%),repeating-linear-gradient(90deg,#090a0b 0 5px,#3b3e3f 5px 6px,#101112 6px 10px); background-size:auto,10px 100%; background-position:0 0; }
+    .microscope-dial.is-turning .microscope-dial-face::before { animation:microscope-knurl-turn .12s linear infinite; }
+    @keyframes microscope-knurl-turn { to { background-position:0 0,5px 0; } }
 
     .microscope-view-wrap {
       display: grid;
@@ -826,11 +872,11 @@
       border-radius: 50%;
       background: #f3f8fa;
       isolation: isolate;
-      cursor: grab;
+      cursor: var(--cursor-grab);
       touch-action: none;
     }
 
-    .microscope-view.is-dragging { cursor: grabbing; }
+    .microscope-view.is-dragging { cursor: var(--cursor-grabbing); }
 
     .microscope-view-image {
       position: absolute;
@@ -949,7 +995,7 @@
       padding: 0;
       border: 1px solid #d9dfe1;
       background: #f3f6f6;
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
     }
     .microscope-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
     .microscope-thumbnail.is-active { outline: 2px solid var(--purple); outline-offset: -2px; }
@@ -1005,14 +1051,14 @@
       height: auto;
       max-height: 78%;
       object-fit: contain;
-      cursor: grab;
+      cursor: var(--cursor-grab);
       touch-action: none;
       -webkit-user-drag: none;
       box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
       transition: filter 160ms ease;
     }
 
-    .card-17:active { cursor: grabbing; }
+    .card-17:active { cursor: var(--cursor-grabbing); }
     .card-17[data-cursor-gesture="rotate"],
     .card-17.is-rotating {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 32 32'%3E%3Cpath d='M25 12a10 10 0 0 0-17-4L5 11m0 0V5m0 6h6M7 20a10 10 0 0 0 17 4l3-3m0 0v6m0-6h-6' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 10 10, crosshair;
@@ -1151,7 +1197,7 @@
     }
 
     .marquee-me {
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
       font-weight: 700;
     }
 
@@ -1232,7 +1278,7 @@
       border: 1px solid rgb(0 0 0 / 20%);
       border-radius: 50%;
       background: var(--swatch-color);
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
     }
 
     .change-swatch[aria-pressed="true"] {
@@ -1338,7 +1384,7 @@
 
     .facelift-cut-piece-item {
       position: absolute;
-      cursor: grab;
+      cursor: var(--cursor-grab);
       pointer-events: auto;
     }
 
@@ -1360,7 +1406,7 @@
       width: 28%;
       height: auto;
       aspect-ratio: 1 / 1;
-      cursor: grab;
+      cursor: var(--cursor-grab);
       pointer-events: auto;
       touch-action: none;
       user-select: none;
@@ -1381,7 +1427,7 @@
       filter: drop-shadow(0 1px 2px rgb(0 0 0 / 25%));
     }
 
-    .facelift-sticker-item:active { cursor: grabbing; }
+    .facelift-sticker-item:active { cursor: var(--cursor-grabbing); }
 
     .facelift-resize-handle {
       position: absolute;
@@ -1429,7 +1475,7 @@
       padding: 0;
       border: 0;
       background: transparent;
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
       touch-action: manipulation;
     }
 
@@ -1475,7 +1521,7 @@
       padding: 0;
       border: 0;
       background: transparent;
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
       touch-action: manipulation;
     }
 
@@ -1543,7 +1589,7 @@
       background: #fff;
       color: #123d3c;
       font: 500 clamp(16px, 2.1vw, 30px)/1 "Suit", sans-serif;
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
       touch-action: manipulation;
     }
 
@@ -1665,7 +1711,7 @@
       background: transparent;
       color: inherit;
       font: 400 clamp(14px, 1.55vw, 22px)/1 "Presentation", "Malgun Gothic", sans-serif;
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
     }
 
     .use-change-more:focus-visible,
@@ -1721,7 +1767,7 @@
       background: transparent;
       color: inherit;
       font: 400 clamp(12px, 1.4vw, 18px)/1 "Presentation", Arial, sans-serif;
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
     }
 
     .use-change-dialog-body {
@@ -1807,6 +1853,15 @@
       scrollbar-width: thin;
     }
 
+    .use-group-rank {
+      order: -1;
+      flex: none;
+      padding: 2px clamp(3px, .45vw, 7px);
+      font-size: clamp(10px, .8vw, 12px);
+      line-height: 1.3;
+    }
+    .use-group-rank:last-of-type { order: 1; }
+
     .use-group-button {
       display: block;
       width: 100%;
@@ -1818,7 +1873,7 @@
       font: 400 clamp(13.65px, 1.575vw, 23.1px)/1.65 "Presentation", "Malgun Gothic", sans-serif;
       letter-spacing: normal;
       text-align: left;
-      cursor: pointer;
+      cursor: var(--cursor-pointer);
       transition: background-color 140ms ease;
     }
 
@@ -1873,6 +1928,7 @@
     .use-change-result { width: 100%; min-width: 0; text-align: center; }
 
     .use-change-flow {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1894,6 +1950,15 @@
 
     .use-change-step.is-report { background: var(--blue); }
     .use-change-step.is-permit { background: #e02f2f; }
+
+    .use-change-caption {
+      position: absolute;
+      inset: calc(100% + 3px) 0 auto;
+      font-size: clamp(10px, .85vw, 13px);
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+    }
 
     .use-change-step.has-value { animation: use-change-pop 260ms ease-out; }
 
@@ -1925,7 +1990,7 @@
       border: 0;
       border-radius: 50%;
       background: transparent;
-      cursor: grab;
+      cursor: var(--cursor-grab);
       pointer-events: auto;
       touch-action: none;
       transition: box-shadow 150ms ease;
@@ -1980,7 +2045,7 @@
 
     .use-change-ball.is-rising,
     .use-change-ball.is-falling { background: transparent; }
-    .use-change-ball.is-held { cursor: grabbing; box-shadow: 0 8px 18px rgb(0 0 0 / 22%); }
+    .use-change-ball.is-held { cursor: var(--cursor-grabbing); box-shadow: 0 8px 18px rgb(0 0 0 / 22%); }
 
     .use-change-ball::after {
       position: absolute;
@@ -2038,6 +2103,7 @@
       right: 7%;
       bottom: clamp(8px, 2vw, 24px);
       left: 7%;
+      container-type: inline-size;
       color: #f5ed00;
       font-family: Futura, "Century Gothic", sans-serif;
       pointer-events: none;
@@ -2046,8 +2112,10 @@
 
     .palimpsest-caption h2 {
       margin: 0 0 clamp(4px, .8vw, 10px);
-      font: 700 clamp(24px, 3.2vw, 48px)/.98 Futura, "Century Gothic", sans-serif;
-      overflow-wrap: anywhere;
+      font: 700 clamp(7px, 3.2vw, 48px)/.98 Futura, "Century Gothic", sans-serif;
+      font-size: clamp(7px, 16.5cqw, 48px);
+      white-space: nowrap;
+      overflow-wrap: normal;
     }
 
     .palimpsest-caption p {
@@ -2092,7 +2160,7 @@
 
     @media (max-width: 720px) {
       .palimpsest-caption { bottom: 7px; }
-      .palimpsest-caption h2 { margin-bottom: 4px; font-size: clamp(20px, 6vw, 30px); }
+      .palimpsest-caption h2 { margin-bottom: 4px; font-size: clamp(7px, 16.5cqw, 30px); }
       .palimpsest-caption p { font-size: clamp(8px, 2.35vw, 12px); line-height: 1.16; }
     }
 
@@ -2196,24 +2264,24 @@
     }
 
     .skyline-row img { display: block; }
-    .sky-building { position:absolute; display:block; cursor:grab; touch-action:none; }
-    .sky-building:active { cursor:grabbing; }
+    .sky-building { position:absolute; display:block; cursor:var(--cursor-grab); touch-action:none; }
+    .sky-building:active { cursor:var(--cursor-grabbing); }
     .sky-building.selected { z-index:4; outline:1px solid #f2dc37; outline-offset:2px; }
     .sky-tower-image { position:absolute; inset:0; width:100%; height:100%; image-rendering:auto; }
-    .sky-label { position:absolute; left:0; bottom:calc(100% + 6px); display:flex; align-items:center; gap:6px; min-width:126px; max-width:220px; padding:3px 6px 3px 3px; border:0; color:#f2dc37; background:rgb(0 0 0 / 88%); font-family:Suit,Arial,sans-serif; text-align:left; cursor:pointer; }
+    .sky-label { position:absolute; left:0; bottom:calc(100% + 6px); display:flex; align-items:center; gap:6px; min-width:126px; max-width:220px; padding:3px 6px 3px 3px; border:0; color:#f2dc37; background:rgb(0 0 0 / 88%); font-family:Suit,Arial,sans-serif; text-align:left; cursor:var(--cursor-pointer); }
     .sky-face { flex:none; width:25px; height:25px; object-fit:cover; background:#292929; }
     .sky-meta { display:flex; min-width:0; flex-direction:column; line-height:1.2; color:#f2dc37; font-family:Suit,Arial,sans-serif; }
     .sky-meta b { max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 11px Suit,Arial,sans-serif; }
     .sky-meta small { font:500 10px Suit,Arial,sans-serif; }
     .sky-controls { position:absolute; left:50%; top:6px; bottom:auto; display:none; flex-direction:column; align-items:center; gap:4px; transform:translateX(-50%); padding:5px 7px; color:#f2dc37; background:rgb(0 0 0 / 90%); font:500 10px Suit,Arial,sans-serif; white-space:nowrap; }
     .sky-building.selected .sky-controls { display:flex; }
-    .sky-front-button { padding:3px 6px; border:1px solid #f2dc37; color:#f2dc37; background:#191919; font:500 9px Suit,Arial,sans-serif; cursor:pointer; }
+    .sky-front-button { padding:3px 6px; border:1px solid #f2dc37; color:#f2dc37; background:#191919; font:500 9px Suit,Arial,sans-serif; cursor:var(--cursor-pointer); }
     .sky-front-button:hover { color:#111; background:#f2dc37; }
     .sky-scale-wrap { display:flex; align-items:center; gap:5px; font:500 10px Suit,Arial,sans-serif; }
     .sky-scale { width:76px; accent-color:#f2dc37; }
     .sky-scale-value { min-width:32px; font:500 10px Suit,Arial,sans-serif; }
     .sky-view-controls { display:grid; grid-template-columns:repeat(3,22px); grid-template-rows:repeat(3,19px); align-items:center; justify-items:center; gap:2px; }
-    .sky-view-button { display:grid; place-items:center; width:22px; height:19px; padding:0; border:1px solid #f2dc37; color:#f2dc37; background:#191919; font:700 11px/1 Suit,Arial,sans-serif; cursor:pointer; }
+    .sky-view-button { display:grid; place-items:center; width:22px; height:19px; padding:0; border:1px solid #f2dc37; color:#f2dc37; background:#191919; font:700 11px/1 Suit,Arial,sans-serif; cursor:var(--cursor-pointer); }
     .sky-view-button:hover,.sky-view-button[aria-pressed="true"] { color:#111; background:#f2dc37; }
     .sky-view-button[data-view="front"] { grid-column:2; grid-row:1; }
     .sky-view-button[data-view="left"] { grid-column:1; grid-row:2; }
@@ -2225,15 +2293,17 @@
     .sky-profile-card header { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; margin-bottom:6px; }
     .sky-profile-kicker { color:#f2dc37; font:600 7px Suit,Arial,sans-serif; letter-spacing:.13em; text-transform:uppercase; }
     .sky-profile-card h2 { margin:2px 0 0; color:#f2dc37; font:650 10px Suit,Arial,sans-serif; }
-    .sky-profile-card header button { flex:none; width:17px; height:17px; padding:0; border:1px solid #f2dc37; color:#f2dc37; background:#171719; font:13px/1 Suit,Arial,sans-serif; cursor:pointer; }
+    .sky-profile-card header button { flex:none; width:17px; height:17px; padding:0; border:1px solid #f2dc37; color:#f2dc37; background:#171719; font:13px/1 Suit,Arial,sans-serif; cursor:var(--cursor-pointer); }
     .sky-profile-body { display:grid; grid-template-columns:67px minmax(0,1fr); gap:7px; }
     .sky-profile-body>img { width:67px; height:79px; object-fit:cover; background:#222; }
     .sky-profile-body dl { display:grid; align-content:start; gap:4px; margin:0; }
     .sky-profile-body dl div { border-bottom:1px solid #393735; padding-bottom:2px; }
     .sky-profile-body dt { color:#bcb8a7; font:500 6px Suit,Arial,sans-serif; }
     .sky-profile-body dd { margin:1px 0 0; color:#f2dc37; font:550 7px Suit,Arial,sans-serif; }
-    .sky-tools { position:absolute; z-index:8; top:12px; left:12px; display:flex; gap:6px; }
-    .skyshot { position:static; padding:5px 9px; color:#fff; background:var(--purple); border:1px solid rgb(255 255 255 / 65%); font:500 11px Suit,Arial,sans-serif; cursor:pointer; }
+    .sky-tools { position:absolute; z-index:8; top:12px; left:12px; display:flex; align-items:center; gap:6px; }
+    .sky-count { color:var(--yellow); font:500 10px Suit,Arial,sans-serif; text-shadow:0 1px 3px #000; }
+    .skyshot:disabled { opacity:.42; cursor:not-allowed; }
+    .skyshot { position:static; padding:5px 9px; color:#fff; background:var(--purple); border:1px solid rgb(255 255 255 / 65%); font:500 11px Suit,Arial,sans-serif; cursor:var(--cursor-pointer); }
     .skyshot.active { color:#111; background:#f2dc37; border-color:#f2dc37; }
     .skyline.monochrome .skyline-row,.skyline.monochrome .sky-people { filter:grayscale(1); }
 
@@ -2268,7 +2338,7 @@
       color:#111;
       background:var(--yellow);
       font:700 clamp(12px, 1.2vw, 15px)/1 Futura, "Century Gothic", sans-serif;
-      cursor:pointer;
+      cursor:var(--cursor-pointer);
     }
     .s5 .skyline-help-button:hover { transform:scale(1.06); }
     .s5 .skyline-help-button:focus-visible,
@@ -2304,7 +2374,7 @@
       color:#111;
       background:transparent;
       font:600 18px/1 Futura, "Century Gothic", sans-serif;
-      cursor:pointer;
+      cursor:var(--cursor-pointer);
     }
     .s5 .skyline-help-heading { margin:0; padding:clamp(10px, 1.4vw, 18px) clamp(14px, 2.2vw, 26px) 6px; font:700 clamp(12px, 1.35vw, 17px)/1.2 Suit, Arial, sans-serif; }
     .s5 .skyline-help-heading span { display:block; }
@@ -2317,10 +2387,10 @@
     .s4 .portrait-confirm-dialog { box-sizing:border-box; width:min(420px,100%); padding:0; border:1px solid #fff; outline:2px solid #34739d; color:#fff; background:#050505; box-shadow:0 16px 52px #000c; font-family:Suit,Arial,sans-serif; }
     .s4 .portrait-confirm-header { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:42px; padding:0 12px 0 16px; border-bottom:1px solid #34739d; }
     .s4 .portrait-confirm-header h2 { margin:0; color:#fff; font:650 13px/1 Suit,Arial,sans-serif; letter-spacing:.08em; }
-    .s4 .portrait-confirm-header button { display:grid; place-items:center; width:28px; height:28px; padding:0; border:1px solid #fff; color:#fff; background:#050505; font:500 20px/1 Suit,Arial,sans-serif; cursor:pointer; }
+    .s4 .portrait-confirm-header button { display:grid; place-items:center; width:28px; height:28px; padding:0; border:1px solid #fff; color:#fff; background:#050505; font:500 20px/1 Suit,Arial,sans-serif; cursor:var(--cursor-pointer); }
     .s4 .portrait-confirm-dialog p { margin:0; padding:22px 16px; color:#fff; font:400 14px/1.5 Suit,Arial,sans-serif; }
     .s4 .portrait-confirm-actions { display:flex; justify-content:flex-end; gap:8px; padding:0 16px 16px; }
-    .s4 .portrait-confirm-actions button { min-width:78px; padding:8px 12px; border:1px solid #fff; color:#fff; background:#050505; font:500 12px/1.2 Suit,Arial,sans-serif; cursor:pointer; }
+    .s4 .portrait-confirm-actions button { min-width:78px; padding:8px 12px; border:1px solid #fff; color:#fff; background:#050505; font:500 12px/1.2 Suit,Arial,sans-serif; cursor:var(--cursor-pointer); }
     .s4 .portrait-confirm-actions #portraitConfirmAccept { border-color:#fff; color:#050505; background:#34739d; }
     .s4 .portrait-confirm-dialog button:hover { outline:1px solid #34739d; outline-offset:2px; }
     .s4 .portrait-confirm-dialog button:focus-visible { outline:2px solid #34739d; outline-offset:3px; }
@@ -2494,7 +2564,10 @@
       .microscope-toggles { gap: 2px; }
       .microscope-toggle { gap: 2px; }
       .microscope-toggle input { width: 9px; height: 9px; }
-      .microscope-slider input { height: 9px; }
+      .microscope-dial-control { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 18px; row-gap:2px; }
+      .microscope-dial { height:18px; padding:2px; }
+      .microscope-dial-face::before { inset:1px 2px; background:linear-gradient(180deg,#ffffff18 0%,transparent 34%,#0009 100%),repeating-linear-gradient(90deg,#090a0b 0 3px,#3b3e3f 3px 4px,#101112 4px 7px); }
+      .microscope-dial-face::after { width:2px; }
       .microscope-view { width: min(100%, 18vh); }
       .microscope-position { grid-template-columns: 1fr; gap: 2px; font-size: clamp(5px, 1.4vw, 7px); }
       .microscope-position { top: -6px; margin-bottom: -6px; }
@@ -2642,15 +2715,271 @@
       .s5 .r28-footer-copyright { padding-bottom: 4px; }
     }
 
+    /* First visit guide */
+    .user-guide-overlay {
+      position: fixed;
+      z-index: 10000;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 2.6vw, 36px);
+      overflow: auto;
+      background: rgb(0 0 0 / 72%);
+      font-family: "NanumBarunPen", sans-serif;
+      color: #fff;
+    }
+    .user-guide-overlay[hidden] { display: none; }
+    .user-guide-shortcut {
+      position: fixed;
+      z-index: 9998;
+      top: clamp(12px, 2vw, 24px);
+      left: clamp(12px, 2vw, 24px);
+      display: block;
+      width: clamp(46px, 5.27vw, 70px);
+      padding: 0;
+      overflow: visible;
+      border: 2px solid #111;
+      border-radius: 8px;
+      background: var(--yellow);
+      box-shadow: 0 4px 16px rgb(0 0 0 / 38%);
+      cursor: var(--cursor-pointer);
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      transform-origin: 50% 15%;
+      animation: user-guide-wiggle 5.8s ease-in-out infinite;
+    }
+    .user-guide-shortcut img { display: block; width: 100%; height: auto; }
+    .user-guide-shortcut:hover { animation-duration: 1.1s; }
+    .user-guide-shortcut::after {
+      content: "CLICK: OPEN\A DRAG: MOVE";
+      position: absolute;
+      z-index: 1;
+      top: calc(100% + 4px);
+      left: 50%;
+      padding: 3px 5px;
+      border-radius: 3px;
+      color: #fff;
+      background: rgb(0 0 0 / 82%);
+      font: 400 8px/1.15 "NanumBarunPen", sans-serif;
+      white-space: pre;
+      text-align: center;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .user-guide-shortcut.is-dragging { animation: none; cursor: var(--cursor-grabbing); }
+    @keyframes user-guide-wiggle {
+      0%, 76%, 100% { transform: rotate(0); }
+      78% { transform: rotate(-6deg); }
+      80% { transform: rotate(6deg); }
+      82% { transform: rotate(-5deg); }
+      84% { transform: rotate(4deg); }
+      86% { transform: rotate(0); }
+    }
+    .user-guide-panel {
+      position: relative;
+      width: min(1440px, 100%);
+      max-height: 94vh;
+      overflow: auto;
+      padding: clamp(22px, 3vw, 44px);
+      border: 0;
+      border-radius: 22px;
+      background: rgb(24 24 24 / 96%);
+      box-shadow: 0 24px 90px rgb(0 0 0 / 55%);
+      font-family: "NanumBarunPen", sans-serif;
+    }
+    .user-guide-tools {
+      position: absolute;
+      z-index: 1;
+      top: clamp(14px, 2vw, 25px);
+      right: clamp(14px, 2vw, 25px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .user-guide-language {
+      min-width: 58px;
+      padding: 7px 14px;
+      border: 1px solid #fff;
+      border-radius: 999px;
+      color: #111;
+      background: #fff;
+      font: 400 15px/1 "NanumBarunPen", sans-serif;
+      cursor: var(--cursor-pointer);
+    }
+    .user-guide-close {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: #111;
+      background: var(--yellow);
+      font: 400 30px/1 "NanumBarunPen", sans-serif;
+      cursor: var(--cursor-pointer);
+    }
+    .user-guide-heading { max-width: none; }
+    .user-guide-heading h1 {
+      max-width: calc(100% - 145px);
+      margin: 0 0 12px;
+      color: var(--yellow);
+      font: 400 clamp(24px, 3.1vw, 42px)/1.2 "NanumBarunPen", sans-serif;
+    }
+    .user-guide-intro {
+      max-width: none;
+      margin: 0;
+      color: #f4f1df;
+      font: 400 clamp(13px, .9vw, 15px)/1.5 "NanumBarunPen", sans-serif;
+      white-space: pre-line;
+    }
+    .user-guide-columns {
+      display: grid;
+      grid-template-columns: minmax(250px, .78fr) minmax(0, 1.22fr);
+      align-items: start;
+      gap: clamp(18px, 2.5vw, 36px);
+      margin-top: clamp(24px, 3vw, 38px);
+    }
+    .user-guide-columns > section {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .user-guide-section-title {
+      margin: 0 0 12px;
+      color: var(--yellow);
+      font: 400 clamp(18px, 1.8vw, 24px)/1.2 "NanumBarunPen", sans-serif;
+    }
+    .user-guide-cover, .user-guide-slide-frame {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .user-guide-cover { min-height: 250px; }
+    .user-guide-cover img, .user-guide-slide-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(46vh, 570px);
+      object-fit: contain;
+    }
+    .user-guide-slide-frame { position: relative; }
+    .user-guide-slide-frame img { transition: transform 360ms ease, opacity 360ms ease; }
+    .user-guide-slide-frame img.is-sliding { opacity: .25; transform: translateX(var(--guide-slide-offset, 28px)); }
+    .user-guide-caption {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 42px;
+      align-items: center;
+      gap: 12px;
+      min-height: 74px;
+      margin-top: 12px;
+    }
+    .user-guide-arrow {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      color: var(--yellow);
+      background: transparent;
+      font: 400 42px/1 "NanumBarunPen", sans-serif;
+      cursor: var(--cursor-pointer);
+    }
+    .user-guide-copy { min-width: 0; text-align: center; }
+    .user-guide-copy h3 {
+      margin: 0;
+      color: var(--yellow);
+      font: 400 clamp(18px, 2vw, 26px)/1.25 "NanumBarunPen", sans-serif;
+    }
+    .user-guide-chapter-description {
+      max-width: 760px;
+      margin: 6px auto 0;
+      color: #f4f1df;
+      font: 400 clamp(13px, 1.05vw, 15px)/1.45 "NanumBarunPen", sans-serif;
+      text-align: center;
+      text-wrap: pretty;
+    }
+    .user-guide-dots { display: flex; justify-content: center; gap: 11px; margin-top: 10px; }
+    .user-guide-dot {
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      border: 1px solid #fff;
+      border-radius: 50%;
+      background: #fff;
+      cursor: var(--cursor-pointer);
+    }
+    .user-guide-dot[aria-current="true"] { border-color: var(--yellow); background: var(--yellow); }
+    .user-guide-overlay button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .user-guide-overlay { padding: 8px; align-items: start; }
+      .user-guide-shortcut { top: 10px; left: 10px; width: 43px; }
+      .user-guide-shortcut::after { font-size: 7px; }
+      .user-guide-panel { max-height: calc(100dvh - 16px); padding: 72px 16px 20px; border-radius: 15px; }
+      .user-guide-tools { top: 14px; right: 14px; }
+      .user-guide-heading { max-width: none; }
+      .user-guide-heading h1 { max-width: none; font-size: clamp(22px, 6vw, 30px); }
+      .user-guide-columns { grid-template-columns: 1fr; gap: 23px; margin-top: 24px; }
+      .user-guide-cover { min-height: 0; }
+      .user-guide-cover img, .user-guide-slide-frame img { max-height: 34vh; }
+      .user-guide-caption { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 4px; }
+      .user-guide-arrow { width: 34px; font-size: 34px; }
+    }
     @media (prefers-reduced-motion: reduce) {
+      .user-guide-shortcut { animation: none; }
+      .user-guide-slide-frame img { transition: none; }
       html {
         scroll-behavior: auto;
       }
     }
   </style>
+<link rel="stylesheet" href="cursors.css">
 </head>
 
 <body>
+  <div class="user-guide-overlay" id="userGuide" role="dialog" aria-modal="true" aria-labelledby="userGuideHeading">
+    <section class="user-guide-panel">
+      <div class="user-guide-tools">
+        <button class="user-guide-language" id="userGuideLanguage" type="button" aria-label="Switch to English">ENG</button>
+        <button class="user-guide-close" id="userGuideClose" type="button" aria-label="Close user guide">×</button>
+      </div>
+      <header class="user-guide-heading">
+        <h1 id="userGuideHeading">유저 가이드 : 뭐든 클릭하고, 경험하고, 즐겨보세요!</h1>
+        <p class="user-guide-intro" id="userGuideIntro">이 웹사이트는 총 28개의 영역으로 구성되어 있으며, 각 영역에는 다양한 인터랙션과 시각적 실험이 담겨 있습니다. 화면을 스크롤하고, 마우스를 움직이고, 이미지와 텍스트를 클릭하며 숨겨진 인터랙션을 발견해 보세요.
+정해진 정답이나 경험의 순서는 없습니다. 자유로운 탐색을 통해 인간과 건축물의 관계를 경험하고, 자신만의 새로운 건축물을 만들어 보세요.</p>
+      </header>
+      <div class="user-guide-columns">
+        <section aria-labelledby="userGuideStructureTitle">
+          <h2 class="user-guide-section-title" id="userGuideStructureTitle">&lt;사이트 구성&gt;</h2>
+          <div class="user-guide-cover"><img id="userGuideCover" src="29/KOVER.png" alt="사이트 전체 구성 안내 이미지"></div>
+        </section>
+        <section aria-labelledby="userGuideSlideHeading">
+          <h2 class="user-guide-section-title" id="userGuideSlideHeading">&lt;챕터 안내&gt;</h2>
+          <div class="user-guide-slide-frame"><img id="userGuideSlideImage" src="29/k1.png" alt="1장 아마도, 건축 안내 이미지"></div>
+          <div class="user-guide-caption">
+            <button class="user-guide-arrow" id="userGuidePrev" type="button" aria-label="이전 챕터">◀</button>
+            <div class="user-guide-copy" aria-live="polite">
+              <h3 id="userGuideSlideTitle">01. 아마도, 건축</h3>
+              <p class="user-guide-chapter-description" id="userGuideChapterDescription">또 다른 나와의 첫 만남: 건축이 어떻게 사람과 닮아있는지 질문하는 공간입니다.</p>
+            </div>
+            <button class="user-guide-arrow" id="userGuideNext" type="button" aria-label="다음 챕터">▶</button>
+          </div>
+          <div class="user-guide-dots" id="userGuideDots" aria-label="챕터 선택"></div>
+        </section>
+      </div>
+    </section>
+  </div>
+  <button class="user-guide-shortcut" id="userGuideOpen" type="button" aria-label="사용설명서 다시 열기" aria-expanded="true" aria-controls="userGuide">
+    <img src="29/guid.png" alt="USER GUIDE" draggable="false">
+  </button>
   <main aria-label="색면 레이아웃">
     <section class="screen s1" aria-label="첫 번째 화면">
       <div class="region r1" data-number="1">
@@ -2712,8 +3041,10 @@
                 <label class="microscope-toggle"><input id="microscope-grid-toggle" type="checkbox">Grid</label>
                 <label class="microscope-toggle"><input id="microscope-graticule-toggle" type="checkbox">Graticule</label>
               </div>
-              <label class="microscope-slider">Light<input id="microscope-light" type="range" min="60" max="150" value="100" aria-label="라이트 밝기"></label>
-              <label class="microscope-slider">Focus<input id="microscope-focus" type="range" min="0" max="8" value="0" aria-label="초점"></label>
+              <div class="microscope-dials" aria-label="조명과 초점 조절">
+                <div class="microscope-dial-control"><span class="microscope-dial-label">Light</span><output class="microscope-dial-value" id="microscope-light-value">78%</output><button class="microscope-dial" id="microscope-light" type="button" role="slider" aria-label="Light brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" aria-valuetext="78 percent brightness"><span class="microscope-dial-face" aria-hidden="true"></span></button></div>
+                <div class="microscope-dial-control"><span class="microscope-dial-label">Focus</span><output class="microscope-dial-value" id="microscope-focus-value">70%</output><button class="microscope-dial" id="microscope-focus" type="button" role="slider" aria-label="Focus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-valuetext="70 percent focus"><span class="microscope-dial-face" aria-hidden="true"></span></button></div>
+              </div>
             </aside>
             <div class="microscope-view-wrap">
               <div class="microscope-view" id="microscope-view">
@@ -2832,7 +3163,7 @@
       </div>
       <div class="region r21" data-number="22">
         <article class="remodeling-copy" aria-label="Remodeling and change of use">
-          <h1 class="remodeling-copy-title">Remodeling<br>&amp;Change of Use</h1>
+          <h1 class="remodeling-copy-title">Remodeling<br>&amp; Change of Use</h1>
           <section class="remodeling-copy-section">
             <h2 class="remodeling-copy-heading">Remodeling</h2>
             <p class="remodeling-copy-subtitle">Physical Maintenance<br>&amp; Modification</p>
@@ -2859,7 +3190,10 @@
           <div class="use-change-columns">
             <section class="use-change-column" aria-labelledby="use-groups-title">
               <h3 class="use-change-column-title" id="use-groups-title">시설군</h3>
-              <div class="use-group-list" id="use-group-list" role="group" aria-label="시설군 선택"></div>
+              <div class="use-group-list" id="use-group-list" role="group" aria-label="시설군 선택">
+                <small class="use-group-rank">↑ 상위 시설군</small>
+                <small class="use-group-rank">↓ 하위 시설군</small>
+              </div>
             </section>
             <section class="use-change-column" aria-labelledby="use-details-title">
               <h3 class="use-change-column-title" id="use-details-title">용도군</h3>
@@ -2875,6 +3209,7 @@
                 <span class="use-change-step" id="use-change-from">—</span>
                 <span class="use-change-arrow" aria-hidden="true">→</span>
                 <span class="use-change-step" id="use-change-to">—</span>
+                <span class="use-change-caption" id="use-change-caption" role="status"></span>
               </div>
             </div>
           </div>
@@ -2939,7 +3274,7 @@
     </section>
     <section class="screen s5" aria-label="다섯 번째 화면">
       <div class="region r27" data-number="28" id="tower-skyline">
-        <div class="sky-tools"><button class="skyshot" id="skyshot" aria-label="Save skyline image" title="Save skyline image">▣ Camera</button><button class="skyshot sky-mono" id="skyMono" aria-label="Toggle black and white" title="Toggle black and white" aria-pressed="false">◐ B&amp;W</button></div>
+        <div class="sky-tools"><button class="skyshot" id="skyshot" aria-label="Save skyline image" title="Save skyline image">▣ Camera</button><button class="skyshot sky-mono" id="skyMono" aria-label="Toggle black and white" title="Toggle black and white" aria-pressed="false">◐ B&amp;W</button><button class="skyshot" id="skyDelete" type="button" disabled>Delete Tower</button><span class="sky-count" id="skyCount" aria-live="polite">0 towers</span></div>
         <h1 class="skyline-headline">How far can we<br>become a part of it,<br>and what defines us?</h1>
         <button class="skyline-help-button" id="skylineHelpOpen" type="button" aria-label="Open project information" aria-haspopup="dialog" aria-expanded="false">?</button>
         <div id="skyline" class="skyline" role="region" aria-label="Saved tower skyline" tabindex="0"><div class="skyline-row" role="list"></div><canvas id="skyPeople" class="sky-people" aria-hidden="true"></canvas></div>
@@ -2978,6 +3313,227 @@
       </div>
     </section>
   </main>
+  <script>
+    (() => {
+      const dialog = document.getElementById('userGuide');
+      const openButton = document.getElementById('userGuideOpen');
+      const closeButton = document.getElementById('userGuideClose');
+      const languageButton = document.getElementById('userGuideLanguage');
+      const slideImage = document.getElementById('userGuideSlideImage');
+      const title = document.getElementById('userGuideSlideTitle');
+      const chapterDescription = document.getElementById('userGuideChapterDescription');
+      const dots = document.getElementById('userGuideDots');
+      const previous = document.getElementById('userGuidePrev');
+      const next = document.getElementById('userGuideNext');
+      const cover = document.getElementById('userGuideCover');
+      if (!dialog || !closeButton || !slideImage || !dots) return;
+
+      const slides = [
+        {
+          koTitle: '01. 아마도, 건축',
+          enTitle: '01. Maybe Architecture',
+          koDescription: '또 다른 나와의 첫 만남: 건축이 어떻게 사람과 닮아있는지 질문하는 공간입니다.',
+          enDescription: 'A first encounter with another self: questioning how architecture mirrors the human body.',
+        },
+        {
+          koTitle: '02. 근거 1: 확장된 신체',
+          enTitle: '02. Evidence 1: Extended Body',
+          koDescription: `해부학적 구조와 건축적 구조를 비교하며 '확장된 신체(Extended Body)' 이론을 탐구합니다.`,
+          enDescription: 'Exploring the "Extended Body" theory by comparing anatomical and architectural structures.',
+        },
+        {
+          koTitle: '03. 근거 2: 변하는 정체성 (리모델링, 용도변경)',
+          enTitle: '03. Evidence 2: Shifting Identity',
+          koDescription: '성형과 패션을 리모델링에, 사회적 지위를 용도변경(적응적 재사용)에 비유합니다.',
+          enDescription: 'Comparing cosmetic surgery and fashion to remodeling, and social status to adaptive reuse.',
+        },
+        {
+          koTitle: "04. '나'로 건축하기",
+          enTitle: '04. Build as Me',
+          koDescription: '당신의 신체적 특징을 바탕으로 나만의 인간-건축물을 생성해 보는 인터랙티브 경험입니다.',
+          enDescription: 'An interactive experience that generates a personalized human-building from your own physical traits.',
+        },
+        {
+          koTitle: '05. 인간도시',
+          enTitle: '05. Human City',
+          koDescription: '개별 인간-건축물들이 모여 거대한 도시 풍경을 이루는 공간입니다.',
+          enDescription: 'A vast urban landscape formed as individual human-buildings come together.',
+        }
+      ];
+      let index = 0;
+      let language = 'ko';
+      let slideTimer = 0;
+      const texts = {
+        ko: {
+          heading: '유저 가이드 : 뭐든 클릭하고, 경험하고, 즐겨보세요!',
+          intro: '이 웹사이트는 총 28개의 영역으로 구성되어 있으며, 각 영역에는 다양한 인터랙션과 시각적 실험이 담겨 있습니다. 화면을 스크롤하고, 마우스를 움직이고, 이미지와 텍스트를 클릭하며 숨겨진 인터랙션을 발견해 보세요.\n정해진 정답이나 경험의 순서는 없습니다. 자유로운 탐색을 통해 인간과 건축물의 관계를 경험하고, 자신만의 새로운 건축물을 만들어 보세요.',
+          structure: '&lt;사이트 구성&gt;', chapter: '&lt;챕터 안내&gt;', previous: '이전 챕터', next: '다음 챕터', dots: '챕터 선택', coverAlt: '사이트 전체 구성 안내 이미지'
+        },
+        en: {
+          heading: 'USER GUIDE: Click, experience, and enjoy!',
+          intro: 'This website is made up of 28 areas, each with its own interactions and visual experiments. Scroll, move your mouse, and click images and text to discover what is hidden.\nThere is no set answer or order. Explore freely, experience the relationship between people and architecture, and create a new building of your own.',
+          structure: '&lt;SITE OVERVIEW&gt;', chapter: '&lt;CHAPTER GUIDE&gt;', previous: 'Previous chapter', next: 'Next chapter', dots: 'Choose a chapter', coverAlt: 'Website overview guide image'
+        }
+      };
+
+      const paintSlide = (direction = 1) => {
+        const slide = slides[index];
+        slideImage.classList.add('is-sliding');
+        slideImage.style.setProperty('--guide-slide-offset', `${direction * 26}px`);
+        window.clearTimeout(slideTimer);
+        slideTimer = window.setTimeout(() => {
+          slideImage.src = `29/${language === 'ko' ? `k${index + 1}` : `e${index + 1}`}.png`;
+          slideImage.alt = `${slide[language === 'ko' ? 'koTitle' : 'enTitle']} guide image`;
+          title.textContent = slide[language === 'ko' ? 'koTitle' : 'enTitle'];
+          chapterDescription.textContent = slide[language === 'ko' ? 'koDescription' : 'enDescription'];
+          slideImage.style.setProperty('--guide-slide-offset', `${direction * -26}px`);
+          requestAnimationFrame(() => slideImage.classList.remove('is-sliding'));
+        }, 140);
+        [...dots.children].forEach((dot, dotIndex) => {
+          if (dotIndex === index) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      };
+      const goTo = (newIndex, direction = newIndex > index ? 1 : -1) => {
+        index = (newIndex + slides.length) % slides.length;
+        paintSlide(direction);
+      };
+      slides.forEach((slide, slideIndex) => {
+        const dot = document.createElement('button');
+        dot.className = 'user-guide-dot';
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `${slideIndex + 1}`);
+        dot.addEventListener('click', () => goTo(slideIndex));
+        dots.appendChild(dot);
+      });
+      paintSlide(1);
+      previous.addEventListener('click', () => goTo(index - 1, -1));
+      next.addEventListener('click', () => goTo(index + 1, 1));
+      languageButton.addEventListener('click', () => {
+        language = language === 'ko' ? 'en' : 'ko';
+        const copy = texts[language];
+        document.getElementById('userGuideHeading').textContent = copy.heading;
+        document.getElementById('userGuideIntro').textContent = copy.intro;
+        document.getElementById('userGuideStructureTitle').innerHTML = copy.structure;
+        document.getElementById('userGuideSlideHeading').innerHTML = copy.chapter;
+        previous.setAttribute('aria-label', copy.previous);
+        next.setAttribute('aria-label', copy.next);
+        dots.setAttribute('aria-label', copy.dots);
+        cover.alt = copy.coverAlt;
+        cover.src = language === 'ko' ? '29/KOVER.png' : '29/EONER.png';
+        languageButton.textContent = language === 'ko' ? 'ENG' : 'KOR';
+        languageButton.setAttribute('aria-label', language === 'ko' ? 'Switch to English' : '한국어로 전환');
+        paintSlide(1);
+      });
+
+      const oldOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      closeButton.focus({ preventScroll: true });
+      const close = () => {
+        dialog.hidden = true;
+        document.body.style.overflow = oldOverflow;
+        openButton?.setAttribute('aria-expanded', 'false');
+        openButton?.focus({ preventScroll: true });
+      };
+      const open = () => {
+        dialog.hidden = false;
+        document.body.style.overflow = 'hidden';
+        openButton?.setAttribute('aria-expanded', 'true');
+        closeButton.focus({ preventScroll: true });
+      };
+      let pointerState = null;
+      let suppressShortcutClick = false;
+      const keepShortcutOnscreen = (left, top) => {
+        const rect = openButton.getBoundingClientRect();
+        const margin = 8;
+        return {
+          left: Math.max(margin, Math.min(left, window.innerWidth - rect.width - margin)),
+          top: Math.max(margin, Math.min(top, window.innerHeight - rect.height - margin))
+        };
+      };
+      const restoreShortcutPosition = () => {
+        try {
+          const saved = JSON.parse(window.localStorage.getItem('ux-user-guide-position-v1') || 'null');
+          if (!Number.isFinite(saved?.left) || !Number.isFinite(saved?.top)) return;
+          const position = keepShortcutOnscreen(saved.left, saved.top);
+          openButton.style.left = `${position.left}px`;
+          openButton.style.top = `${position.top}px`;
+          openButton.style.right = 'auto';
+          openButton.style.bottom = 'auto';
+        } catch {}
+      };
+      if (openButton) {
+        restoreShortcutPosition();
+        openButton.addEventListener('pointerdown', (event) => {
+          if (event.button !== 0) return;
+          const rect = openButton.getBoundingClientRect();
+          pointerState = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            startLeft: rect.left,
+            startTop: rect.top,
+            dragged: false
+          };
+          openButton.setPointerCapture?.(event.pointerId);
+        });
+        openButton.addEventListener('pointermove', (event) => {
+          if (!pointerState || event.pointerId !== pointerState.pointerId) return;
+          const dx = event.clientX - pointerState.startX;
+          const dy = event.clientY - pointerState.startY;
+          if (Math.hypot(dx, dy) > 4) {
+            pointerState.dragged = true;
+            const position = keepShortcutOnscreen(pointerState.startLeft + dx, pointerState.startTop + dy);
+            openButton.style.left = `${position.left}px`;
+            openButton.style.top = `${position.top}px`;
+            openButton.style.right = 'auto';
+            openButton.style.bottom = 'auto';
+            openButton.classList.add('is-dragging');
+          }
+        });
+        const finishShortcutPointer = (event) => {
+          if (!pointerState || event.pointerId !== pointerState.pointerId) return;
+          const shouldSuppressClick = pointerState.dragged;
+          if (pointerState.dragged) {
+            const rect = openButton.getBoundingClientRect();
+            try {
+              window.localStorage.setItem('ux-user-guide-position-v1', JSON.stringify({ left: rect.left, top: rect.top }));
+            } catch {}
+          }
+          pointerState = null;
+          openButton.classList.remove('is-dragging');
+          if (shouldSuppressClick) {
+            suppressShortcutClick = true;
+            window.setTimeout(() => { suppressShortcutClick = false; }, 500);
+          }
+        };
+        openButton.addEventListener('pointerup', finishShortcutPointer);
+        openButton.addEventListener('pointercancel', finishShortcutPointer);
+        openButton.addEventListener('click', (event) => {
+          if (suppressShortcutClick) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            suppressShortcutClick = false;
+            return;
+          }
+          open();
+        });
+        window.addEventListener('resize', () => {
+          if (!openButton.style.left || !openButton.style.top) return;
+          const position = keepShortcutOnscreen(parseFloat(openButton.style.left), parseFloat(openButton.style.top));
+          openButton.style.left = `${position.left}px`;
+          openButton.style.top = `${position.top}px`;
+        });
+      }
+      closeButton.addEventListener('click', close);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !dialog.hidden) {
+          event.preventDefault();
+          close();
+        }
+      });
+    })();
+  </script>
   <script src="27/skyline.js"></script>
   <script src="9/two-point-clouds-data.js"></script>
   <script>
@@ -3065,6 +3621,7 @@
       const useDetails = document.getElementById('use-details');
       const useChangeFrom = document.getElementById('use-change-from');
       const useChangeTo = document.getElementById('use-change-to');
+      const useChangeCaption = document.getElementById('use-change-caption');
       const firstUseDetail = document.getElementById('use-detail-first');
       const secondUseDetail = document.getElementById('use-detail-second');
       if (useGroupList && useDetails && useChangeFrom && useChangeTo && firstUseDetail && secondUseDetail) {
@@ -3146,12 +3703,13 @@
           useChangeFrom.textContent = fromUseGroup === null ? '—' : String(fromUseGroup);
           useChangeTo.textContent = toUseGroup === null ? '—' : String(toUseGroup);
           const resultClass = fromUseGroup === null || toUseGroup === null ? '' : fromUseGroup < toUseGroup ? 'is-report' : fromUseGroup > toUseGroup ? 'is-permit' : '';
+          const resultText = resultClass === 'is-report' ? '신고' : resultClass === 'is-permit' ? '허가' : '';
+          useChangeCaption.textContent = resultText;
           [useChangeFrom, useChangeTo].forEach((step, index) => {
             const hasValue = index === 0 ? fromUseGroup !== null : toUseGroup !== null;
             step.classList.toggle('has-value', hasValue);
             step.classList.toggle('is-report', hasValue && resultClass === 'is-report');
             step.classList.toggle('is-permit', hasValue && resultClass === 'is-permit');
-            const resultText = resultClass === 'is-report' ? '신고' : resultClass === 'is-permit' ? '허가' : '';
             step.setAttribute('aria-label', `${index === 0 ? '변경 전' : '변경 후'} 시설군 ${hasValue ? step.textContent : '미선택'}${resultText ? `, ${resultText}` : ''}`);
           });
         };
@@ -4327,11 +4885,81 @@
       panel.querySelector('#microscope-graticule-toggle').addEventListener('change', (event) => {
         view.classList.toggle('has-graticule', event.target.checked);
       });
-      panel.querySelector('#microscope-light').addEventListener('input', (event) => {
-        image.style.filter = `brightness(${Number(event.target.value) / 100}) blur(${panel.querySelector('#microscope-focus').value}px)`;
+      const lightDial = panel.querySelector('#microscope-light');
+      const focusDial = panel.querySelector('#microscope-focus');
+      const lightValue = panel.querySelector('#microscope-light-value');
+      const focusValue = panel.querySelector('#microscope-focus-value');
+      let lightLevel = 78;
+      let focusLevel = 70;
+      let focusBlur = focusLevel / 100 * 8;
+      const applyOptics = () => {
+        image.style.filter = `brightness(${lightLevel / 100}) blur(${focusBlur}px)`;
+      };
+      const bindRotaryControl = (button, output, { min, max, step, initial, format, ariaText }) => {
+        let value = initial;
+        let pointerStart = null;
+        let turnTimer = 0;
+        const showTurn = () => {
+          button.classList.add('is-turning');
+          window.clearTimeout(turnTimer);
+          turnTimer = window.setTimeout(() => button.classList.remove('is-turning'), 180);
+        };
+        const renderValue = (next) => {
+          const steps = Math.round((next - min) / step);
+          value = Math.max(min, Math.min(max, min + steps * step));
+          const precision = step < 1 ? 2 : 0;
+          const normalized = Number(value.toFixed(precision));
+          button.setAttribute('aria-valuenow', String(normalized));
+          button.setAttribute('aria-valuetext', ariaText(normalized));
+          output.textContent = format(normalized);
+          if (button === lightDial) lightLevel = normalized;
+          else { focusLevel = normalized; focusBlur = focusLevel / 100 * 8; }
+          applyOptics();
+        };
+        button.addEventListener('pointerdown', (event) => {
+          if (event.button !== 0) return;
+          const rect = button.getBoundingClientRect();
+          const progress = Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(1, rect.width)));
+          renderValue(min + progress * (max - min));
+          pointerStart = { id:event.pointerId, x:event.clientX, value };
+          showTurn();
+          button.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        button.addEventListener('pointermove', (event) => {
+          if (!pointerStart || event.pointerId !== pointerStart.id) return;
+          showTurn();
+          const dragRange = Math.max(24, button.clientWidth * .45);
+          renderValue(pointerStart.value + (event.clientX - pointerStart.x) / dragRange * (max - min));
+        });
+        const stopTurning = (event) => {
+          if (!pointerStart || event.pointerId !== pointerStart.id) return;
+          pointerStart = null;
+          if (button.hasPointerCapture(event.pointerId)) button.releasePointerCapture(event.pointerId);
+        };
+        button.addEventListener('pointerup', stopTurning);
+        button.addEventListener('pointercancel', stopTurning);
+        button.addEventListener('wheel', (event) => {
+          event.preventDefault();
+          showTurn();
+          renderValue(value + (event.deltaY < 0 ? 5 : -5));
+        }, { passive:false });
+        button.addEventListener('keydown', (event) => {
+          if (['ArrowUp','ArrowRight'].includes(event.key)) renderValue(value + 5);
+          else if (['ArrowDown','ArrowLeft'].includes(event.key)) renderValue(value - 5);
+          else if (event.key === 'Home') renderValue(min);
+          else if (event.key === 'End') renderValue(max);
+          else return;
+          showTurn();
+          event.preventDefault();
+        });
+        renderValue(initial);
+      };
+      bindRotaryControl(lightDial, lightValue, {
+        min:0,max:100,step:1,initial:78,format:value=>`${value}%`,ariaText:value=>`${value} percent brightness`
       });
-      panel.querySelector('#microscope-focus').addEventListener('input', (event) => {
-        image.style.filter = `brightness(${Number(panel.querySelector('#microscope-light').value) / 100}) blur(${event.target.value}px)`;
+      bindRotaryControl(focusDial, focusValue, {
+        min:0,max:100,step:1,initial:70,format:value=>`${value}%`,ariaText:value=>`${value} percent focus`
       });
       overview.addEventListener('pointerdown', (event) => {
         selectingPosition = true;
@@ -5052,7 +5680,7 @@
           };
         } else {
           draggedPiece = { piece: selectedPiece, startX: event.clientX, startY: event.clientY, dx: selectedPiece.dx, dy: selectedPiece.dy, width: rect.width, height: rect.height };
-          selectedPiece.element?.style.setProperty('cursor', 'grabbing');
+          selectedPiece.element?.style.setProperty('cursor', 'var(--cursor-grabbing)');
         }
         workbench.setPointerCapture(event.pointerId);
         event.preventDefault();
@@ -5107,7 +5735,7 @@
         if (resizingPiece) markIfDroppedInTray(resizingPiece.piece.element);
         resizingPiece = null;
         if (draggedPiece) {
-          draggedPiece.piece.element?.style.setProperty('cursor', 'grab');
+          draggedPiece.piece.element?.style.setProperty('cursor', 'var(--cursor-grab)');
           markIfDroppedInTray(draggedPiece.piece.element);
           draggedPiece = null;
         }
@@ -5286,6 +5914,7 @@
       });
     })();
   </script>
+  <script src="quote-words.js"></script>
 </body>
 
 </html>

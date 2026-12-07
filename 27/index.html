@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Face Tower · Portrait architecture</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="studio.css">
 <script defer src="portraits.js"></script>
 <script defer src="mapping-data.js"></script>
 <script defer src="materials.js"></script>
 <script defer src="renderer.js"></script>
 <script defer src="studio.js"></script>
-<style>html,body{font-family:"Suit",Arial,sans-serif} .skyline-row{position:relative;width:100%;min-width:100%;height:100%;display:block;overflow:visible}.skyshot{position:absolute;z-index:4;right:10px;top:10px;padding:4px 8px;color:#fff;background:#722e74;border:1px solid rgba(255,255,255,.6);font-size:14px;cursor:pointer}</style>
+<style>html,body{font-family:"Suit",Arial,sans-serif} .skyline-row{position:relative;width:100%;min-width:100%;height:100%;display:block;overflow:visible}.skyshot{position:absolute;z-index:4;right:10px;top:10px;padding:4px 8px;color:#fff;background:#722e74;border:1px solid rgba(255,255,255,.6);font-size:14px;cursor:var(--cursor-pointer)}</style>
+<link rel="stylesheet" href="../cursors.css">
 </head>
 <body>
 <main>
@@ -21,7 +23,7 @@
 <div class="viewhead"><button id="newTower" class="new-tower-top">＋ New tower</button><div class="modes"><button id="extrusionMode" aria-pressed="true">Extrusion</button><button id="reliefMode" aria-pressed="false">Portrait relief</button></div><div class="views"><button id="baseView" aria-pressed="true" title="Toggle all support plates">Support plates</button><button id="iso" aria-pressed="true">3D</button><button id="plan" aria-pressed="false">Plan</button></div></div>
 <div class="viewfoot"><div id="stats" class="metrics"></div><div class="camera"><button id="spin" aria-label="Auto rotate" title="Auto rotate" aria-pressed="false">⟳</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button id="fit" title="Reset view">Fit</button></div></div>
 </div>
-<section class="archive"><div class="sectionhead"><h2>Saved towers <span id="count">00</span></h2><label class="tower-name"><span class="sr-only">Tower name</span><input id="towerName" type="text" maxlength="48" placeholder="Tower name"></label><div class="archive-actions"><button class="save" id="updateTower" disabled>Update tower</button><button class="save" id="save">＋ Save tower</button></div></div><div id="shelf" class="shelf"></div><div class="status" id="status" role="status"></div></section>
+<section class="archive"><div class="sectionhead"><h2>Saved towers <span id="count">00</span></h2><label class="tower-name"><span class="sr-only">Tower name</span><input id="towerName" type="text" maxlength="48" placeholder="Tower name"></label><div class="archive-actions"><button class="save" id="updateTower" disabled>Update tower</button><button class="save" id="save">＋ Save tower</button><button class="save" id="addToCity" title="Add the current generated building to section 28">＋ Add to City</button></div></div><div id="shelf" class="shelf"></div><div class="status" id="status" role="status"></div></section>
 </section>
 <aside>
 <div class="portraits"><div class="sectionhead"><h2>Portraits</h2><div class="portrait-actions"><button id="webcam" class="webcam">◎ Camera</button><label class="upload">＋ Add photo<input type="file" accept="image/*" id="upload"></label></div></div><div id="faces" class="faces"></div>

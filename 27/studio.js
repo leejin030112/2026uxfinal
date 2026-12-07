@@ -454,6 +454,29 @@ function saveRecords(next){
     library=next;listShelf();return true;
   }catch{note("Browser storage is full. Remove saved towers or check your browser storage settings.");return false;}
 }
+function citySignature(blocks,gap,mode,showPlates){
+  return JSON.stringify({blocks,gap,mode,showPlates});
+}
+$("addToCity").onclick=()=>{
+  if(!ready)return;
+  const blocks=active().map(p=>({...p}));if(!blocks.length){note("Generate a building before adding it to the city.");return;}
+  const signature=citySignature(blocks,camera.gap,camera.mode,camera.showPlates);
+  if(library.some(t=>citySignature(t.blocks,t.gap,t.mode||"extrusion",t.showPlates!==false)===signature)){
+    note("This generated building is already in the city.");return;
+  }
+  const number=Math.max(0,...library.map(t=>t.number))+1,thumb=surface(144,112);
+  renderModel(thumb,entries(blocks),{...camera,cut:100,zoom:.92,pitch:.66},{width:144,height:112});
+  const name=$("towerName").value.trim()||"Tower "+pad(number);
+  if(saveRecords([...library,{number,name,blocks,gap:camera.gap,mode:camera.mode,showPlates:camera.showPlates,thumb:thumb.toDataURL("image/jpeg",.77)}]))note(name+" added to the city.");
+};
+window.addEventListener("message",event=>{
+  if(parent===window||event.source!==parent||(parentOrigin!=="*"&&event.origin!==parentOrigin))return;
+  if(event.data?.type!=="face-tower:delete-city-tower")return;
+  const number=Number(event.data.number);if(!Number.isFinite(number))return;
+  const next=library.filter(t=>t.number!==number);
+  if(next.length===library.length)return;
+  saveRecords(next);
+});
 $("save").onclick=()=>{
   if(!ready)return;
   const blocks=active().map(p=>({...p})), number=Math.max(0,...library.map(t=>t.number))+1;

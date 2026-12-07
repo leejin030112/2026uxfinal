@@ -7,7 +7,7 @@
   const localFile=location.protocol==="file:";
   const target=localFile?"*":location.origin;
   const layoutKey="face-tower-skyline-layout-v1";
-  let buildings=[],positions={},drag=null,selected=null,crowd=[],crowdFrame=0,crowdVisible=true,lastCrowdTime=0,frontOrderCounter=20;
+  let buildings=[],positions={},drag=null,selected=null,crowd=[],crowdFrame=0,crowdVisible=true,lastCrowdTime=0,frontOrderCounter=20,sceneScale=null,hasReceivedSkyline=false;
   const monoKey="face-tower-skyline-monochrome-v1";
   let monochrome=localStorage.getItem(monoKey)==="true";
   const clothing=["#f2dc37","#34739d","#e7755a","#e6e1d0","#8c6bb5","#65a782"];
@@ -35,7 +35,11 @@
   }
   function setSelected(card){
     selected=card?.dataset.number||null;
-    for(const child of row.children)child.classList.toggle("selected",child.dataset.number===selected);
+    for(const child of row.children){
+      const isSelected=child.dataset.number===selected;
+      child.classList.toggle("selected",isSelected);child.setAttribute("aria-selected",String(isSelected));
+    }
+    document.getElementById("skyDelete").disabled=!selected;
   }
   function seedCrowd(){
     crowd=Array.from({length:13},(_,i)=>({u:Math.random(),direction:Math.random()<.5?-1:1,speed:.018+Math.random()*.025,size:.72+Math.random()*.48,color:clothing[i%clothing.length],skin:["#e7b993","#c98e68","#f0cdb0","#9c674d"][i%4],phase:Math.random()*7,state:"walk",timer:1+Math.random()*6,target:null,afterRush:"wow"}));
@@ -110,6 +114,7 @@
     setSelected(card);
     const p=positionFor(item,Array.from(row.children).indexOf(card));
     const dialog=document.createElement("dialog");dialog.className="sky-profile-dialog";
+    dialog.dataset.number=String(item.number);
     const cardContent=document.createElement("section");cardContent.className="sky-profile-card";
     const header=document.createElement("header"),headingWrap=document.createElement("div"),kicker=document.createElement("span"),heading=document.createElement("h2"),close=document.createElement("button");
     kicker.className="sky-profile-kicker";kicker.textContent="Tower profile";heading.textContent=item.name||("Tower "+String(item.number).padStart(2,"0"));
@@ -132,7 +137,7 @@
   function createBuilding(item,index){
     const card=document.createElement("div");
     card.className="sky-building";card.dataset.number=item.number;card.tabIndex=0;
-    card.setAttribute("role","listitem");card.setAttribute("aria-label",(item.name||("Tower "+item.number))+", "+item.floors+" floors. Drag to move.");
+    card.setAttribute("role","listitem");card.setAttribute("aria-selected","false");card.setAttribute("aria-label",(item.name||("Tower "+item.number))+", "+item.floors+" floors. Drag to move.");
     const img=new Image();img.src=item.src;img.alt="Tower "+item.number;img.draggable=false;img.className="sky-tower-image";
     const badge=document.createElement("button");badge.type="button";badge.className="sky-label";
     const face=new Image();face.src=item.faceSrc||"";face.alt="";face.className="sky-face";
@@ -167,11 +172,14 @@
     return card;
   }
   function sizeBuildings(){
-    const tallest=buildings.reduce((h,item)=>Math.max(h,item.height),1);
-    const baseScale=Math.min(Math.max(96,skyline.clientWidth*.18)/180,skyline.clientHeight*.58/tallest);
+    if(!buildings.length){sceneScale=null;resizePeopleCanvas();drawCrowd(performance.now());return;}
+    if(sceneScale===null){
+      const tallest=buildings.reduce((h,item)=>Math.max(h,item.height),1);
+      sceneScale=Math.min(Math.max(96,skyline.clientWidth*.18)/180,skyline.clientHeight*.58/tallest);
+    }
     for(let i=0;i<buildings.length;i++){
       const item=buildings[i],card=row.children[i],p=positionFor(item,i);
-      const scale=baseScale*(p.scale||1);
+      const scale=sceneScale*(p.scale||1);
       card.style.width=(item.width*scale)+"px";card.style.height=(item.height*scale)+"px";
       const range=card.querySelector(".sky-scale"),value=card.querySelector(".sky-scale-value");
       if(document.activeElement!==range)range.value=Math.round((p.scale||1)*100);
@@ -182,17 +190,25 @@
   window.addEventListener("message",event=>{
     if(event.source!==studio.contentWindow||(!localFile&&event.origin!==location.origin))return;
     if(event.data?.type!=="face-tower:skyline"||!Array.isArray(event.data.buildings))return;
+    const addedNumbers=hasReceivedSkyline
+      ?event.data.buildings.filter(item=>!buildings.some(existing=>String(existing.number)===String(item.number))).map(item=>item.number)
+      :[];
     buildings=event.data.buildings;
+    hasReceivedSkyline=true;
     row.replaceChildren(...buildings.map(createBuilding));
     if(selected&&!buildings.some(item=>String(item.number)===selected))selected=null;
-    sizeBuildings();
+    sizeBuildings();persist();
+    document.getElementById("skyCount").textContent=buildings.length+" tower"+(buildings.length===1?"":"s");
     if(selected)setSelected(row.querySelector('[data-number="'+CSS.escape(selected)+'"]'));
+    else setSelected(null);
+    for(const number of addedNumbers)wowCrowdAt(number);
   });
   function placeBuildings(){
     for(let i=0;i<row.children.length;i++){
       const card=row.children[i],p=positionFor(buildings[i],i);
       card.style.left=(p.x*skyline.clientWidth-card.offsetWidth/2)+"px";
-      card.style.bottom=(p.y*skyline.clientHeight)+"px";
+      // All towers share the same fixed ground line. Ignore stale saved elevations.
+      card.style.bottom="0px";
     }
   }
   function persist(){
@@ -200,14 +216,14 @@
     for(let i=0;i<row.children.length;i++){
       const card=row.children[i],rect=card.getBoundingClientRect(),box=skyline.getBoundingClientRect();
       const previous=positionFor(buildings[i],i);
-      items[card.dataset.number]={x:(rect.left+rect.width/2-box.left)/box.width,y:(box.bottom-rect.bottom)/box.height,scale:previous.scale||1,view:previous.view||"front",frontOrder:previous.frontOrder||0};
+      items[card.dataset.number]={x:(rect.left+rect.width/2-box.left)/box.width,y:0,scale:previous.scale||1,view:previous.view||"front",frontOrder:previous.frontOrder||0};
     }
     positions=items;localStorage.setItem(layoutKey,JSON.stringify(positions));
   }
   function startDrag(e){
     if(e.target.closest(".sky-controls,.sky-label"))return;
     const card=e.currentTarget;setSelected(card);
-    drag={card,x:e.clientX,y:e.clientY,moved:false};card.setPointerCapture(e.pointerId);card.style.cursor="grabbing";e.preventDefault();
+    drag={card,x:e.clientX,y:e.clientY,moved:false};card.setPointerCapture(e.pointerId);card.style.cursor="var(--cursor-grabbing)";e.preventDefault();
     card.onpointermove=moveDrag;card.onpointerup=endDrag;card.onlostpointercapture=endDrag;
   }
   function moveDrag(e){
@@ -215,19 +231,17 @@
     const box=skyline.getBoundingClientRect(),card=drag.card;
     if(Math.abs(e.clientX-drag.x)>1||Math.abs(e.clientY-drag.y)>1)drag.moved=true;
     const left=Math.max(0,Math.min(box.width-card.offsetWidth,card.offsetLeft+e.clientX-drag.x));
-    const bottom=Math.max(0,Math.min(box.height-card.offsetHeight,box.height-card.offsetTop-card.offsetHeight-e.clientY+drag.y));
-    card.style.left=left+"px";card.style.bottom=bottom+"px";drag.x=e.clientX;drag.y=e.clientY;
+    card.style.left=left+"px";card.style.bottom="0px";drag.x=e.clientX;drag.y=e.clientY;
   }
   function endDrag(){
-    if(!drag)return;const card=drag.card,moved=drag.moved;card.style.cursor="grab";card.onpointermove=null;card.onpointerup=null;card.onlostpointercapture=null;drag=null;persist();if(moved)rushCrowdTo(card.dataset.number);
+    if(!drag)return;const card=drag.card,moved=drag.moved;card.style.cursor="var(--cursor-grab)";card.onpointermove=null;card.onpointerup=null;card.onlostpointercapture=null;drag=null;persist();if(moved)rushCrowdTo(card.dataset.number);
   }
   function moveByKey(e){
     if(e.target.matches("input")||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
     e.preventDefault();const step=e.shiftKey?30:10,card=e.currentTarget,box=skyline.getBoundingClientRect();
     const p=positionFor(buildings.find(item=>String(item.number)===card.dataset.number),Array.from(row.children).indexOf(card));
     if(e.key==="ArrowLeft")p.x-=step/box.width;if(e.key==="ArrowRight")p.x+=step/box.width;
-    if(e.key==="ArrowUp")p.y+=step/box.height;if(e.key==="ArrowDown")p.y-=step/box.height;
-    positions[card.dataset.number]={...p,x:Math.max(0,Math.min(1,p.x)),y:Math.max(0,Math.min(1,p.y))};placeBuildings();persist();rushCrowdTo(card.dataset.number);
+    positions[card.dataset.number]={...p,x:Math.max(0,Math.min(1,p.x)),y:0};placeBuildings();persist();rushCrowdTo(card.dataset.number);
   }
   function saveImage(){
     const canvas=document.createElement("canvas"),w=skyline.clientWidth,h=skyline.clientHeight,dpr=2;
@@ -250,6 +264,14 @@
   }
   document.getElementById("skyshot").onclick=saveImage;
   monoButton.addEventListener("click",()=>setMonochrome(!monochrome));
+  document.getElementById("skyDelete").addEventListener("click",()=>{
+    if(!selected)return;
+    const number=Number(selected);
+    skyline.parentElement.querySelectorAll(".sky-profile-dialog").forEach(dialog=>{if(dialog.dataset.number===selected)dialog.close();});
+    delete positions[selected];localStorage.setItem(layoutKey,JSON.stringify(positions));
+    setSelected(null);
+    studio.contentWindow.postMessage({type:"face-tower:delete-city-tower",number},target);
+  });
   function requestBuildings(){
     const views=Object.fromEntries(Object.entries(positions).map(([number,position])=>[number,position.view||"front"]));
     studio.contentWindow.postMessage({type:"face-tower:request-skyline",views},target);
