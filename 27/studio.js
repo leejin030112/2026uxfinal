@@ -1,8 +1,8 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const defaults={face:"13",grid:56,layers:10,spacing:6.2,contrast:1.35,bright:0,core:.15,low:0,mid:0,high:0,twist:0,taper:0,baseWidth:1,mix:.25,rot:0,mirror:false,invert:false,color:"#34739d",sample:false,photoFill:true,walls:false,facade:"concrete",facadeColor:"#ffffff"};
+const defaults={face:"13",grid:56,layers:10,spacing:6.2,contrast:1.35,bright:0,core:.15,low:0,mid:0,high:0,twist:0,taper:0,baseWidth:1,mix:.25,rot:0,mirror:false,invert:false,color:"#34739d",sample:false,photoFill:true,walls:false,facade:"concrete",facadeColor:"#ffffff",windows:"none",door:"none",vents:false,lights:false};
 let edit={...defaults}, fixed=[],draft=true,editingIndex=null,loadedTowerNumber=null,ready=false;
-const camera={yaw:-.57,pitch:.66,zoom:1,gap:0,cut:100,showBasePhoto:true,showPlates:true,mode:"extrusion"};
+const camera={yaw:0,pitch:Math.PI/2,zoom:1,gap:0,cut:100,showBasePhoto:true,showPlates:true,mode:"extrusion"};
 const faces=new Map(),models=new Map(), inputs=new Map();
 let library=[],frame=0,drag=null,spinning=false,stackingAnimation=false,stackingStarted=0,onscreen=true,lastTime=0;
 let skylineCache=new WeakMap();
@@ -111,9 +111,15 @@ function syncMaterials(){
   for(const b of $("colors").children)updatePressed(b,!edit.sample&&!edit.photoFill&&b.dataset.color===edit.color);
   $("facades").disabled=!edit.walls;document.getElementById("facadeColors").style.opacity=edit.walls?"1":".45";
   $("facadeColor").value=edit.facadeColor||"#ffffff";
+  const fittings = facadeFittings(edit);
+  $("windows").value = fittings.windows;
+  $("door").value = fittings.door;
+  $("vents").checked = fittings.vents;
+  $("lights").checked = fittings.lights;
   for(const b of document.querySelectorAll("[data-facade]")){
-    const tile=facadeTile(b.dataset.facade,edit.facadeColor||"#ffffff");
-    b.querySelector("i").style.backgroundImage="url("+tile.toDataURL()+")";
+    const tile=b.dataset.facade==="portrait"?faces.get(edit.face)?.image:facadeTile(b.dataset.facade,edit.facadeColor||"#ffffff");
+    const tileSrc=tile?(tile.src||tile.toDataURL()):"";
+    b.querySelector("i").style.backgroundImage=tileSrc?"url("+tileSrc+")":"none";
   }
   for(const b of $("facadeColors").children)updatePressed(b,b.dataset.color===(edit.facadeColor||"#ffffff"));
   for(const b of document.querySelectorAll("[data-facade]")){
@@ -365,6 +371,8 @@ $("solid").onclick=()=>{edit={...edit,sample:false,photoFill:false};change("samp
 $("sample").onclick=()=>{edit={...edit,sample:true,photoFill:false};change("sample",true);};
 $("photoFill").onclick=()=>{edit={...edit,sample:false,photoFill:true};change("photoFill",true);};
 $("walls").onchange=e=>change("walls",e.target.checked);
+for (const id of ["windows", "door"]) $(id).onchange = event => change(id, event.target.value);
+for (const id of ["vents", "lights"]) $(id).onchange = event => change(id, event.target.checked);
 for(const b of document.querySelectorAll("[data-facade]"))b.onclick=()=>change("facade",b.dataset.facade);
 $("rot").onclick=()=>change("rot",(edit.rot+1)%4);
 $("mirror").onclick=()=>change("mirror",!edit.mirror);$("invert").onclick=()=>change("invert",!edit.invert);
@@ -389,10 +397,18 @@ $("upload").onchange=async e=>{
   finally{URL.revokeObjectURL(url);}
 };
 let webcamStream=null,pendingWebcamPhoto=null;
+function syncWebcamZoom(){
+  const zoom=Number($("webcamZoom").value||1);
+  $("webcamZoomValue").textContent=zoom.toFixed(1)+"×";
+  $("webcamVideo").style.setProperty("--capture-zoom",String(zoom));
+}
+$("webcamZoom").oninput=syncWebcamZoom;
+syncWebcamZoom();
 function stopWebcam(){
   if(webcamStream){for(const track of webcamStream.getTracks())track.stop();webcamStream=null;}
   $("webcamVideo").srcObject=null;pendingWebcamPhoto=null;
-  $("webcamVideo").hidden=false;$("webcamPreview").hidden=true;$("webcamPreview").removeAttribute("src");
+  $("webcamZoom").value="1";syncWebcamZoom();$("webcamZoomControl").hidden=false;
+  $("webcamVideo").hidden=false;$("webcamVideoFrame").hidden=false;$("webcamPreview").hidden=true;$("webcamPreview").removeAttribute("src");
   $("webcamQuestion").hidden=true;$("captureWebcam").hidden=false;
   $("retakeWebcam").hidden=true;$("useWebcamPhoto").hidden=true;$("removeWebcamBackground").hidden=true;
   $("webcamTitle").textContent="Capture a portrait";
@@ -401,7 +417,7 @@ $("webcam").onclick=async()=>{
   if(!navigator.mediaDevices?.getUserMedia){note("Camera capture needs a secure browser connection.");return;}
   try{
     stopWebcam();webcamStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"user"}},audio:false});
-    const video=$("webcamVideo");video.style.transform="scaleX(-1)";video.style.scale="1";video.srcObject=webcamStream;
+    const video=$("webcamVideo");video.style.transform="scaleX(-1)";syncWebcamZoom();video.srcObject=webcamStream;
     await video.play();$("webcamDialog").showModal();
   }catch(error){stopWebcam();note(error.name==="NotAllowedError"?"Allow camera access to capture a portrait.":"Could not open the camera. Check that it is connected and available.");}
 };
@@ -409,17 +425,18 @@ $("closeWebcam").onclick=()=>$("webcamDialog").close();
 $("webcamDialog").addEventListener("close",stopWebcam);
 $("captureWebcam").onclick=async()=>{
   const video=$("webcamVideo");if(!video.videoWidth||!video.videoHeight){note("Camera is not ready yet.");return;}
-  const crop=Math.min(video.videoWidth,video.videoHeight),scale=Math.min(1,420/crop);
+  const crop=Math.min(video.videoWidth,video.videoHeight)/Number($("webcamZoom").value||1),scale=420/crop;
   const c=surface(Math.max(1,Math.round(crop*scale)),Math.max(1,Math.round(crop*scale)));
   const sx=(video.videoWidth-crop)/2,sy=(video.videoHeight-crop)/2;
   const context=c.getContext("2d");context.setTransform(-1,0,0,1,c.width,0);context.drawImage(video,sx,sy,crop,crop,0,0,c.width,c.height);
   pendingWebcamPhoto=c.toDataURL("image/jpeg",.9);
-  $("webcamPreview").src=pendingWebcamPhoto;$("webcamVideo").hidden=true;$("webcamPreview").hidden=false;
+  $("webcamPreview").src=pendingWebcamPhoto;$("webcamVideo").hidden=true;$("webcamVideoFrame").hidden=true;$("webcamZoomControl").hidden=true;$("webcamPreview").hidden=false;
   $("webcamTitle").textContent="Remove the background?";$("webcamQuestion").textContent="Remove the background from this photo?";$("webcamQuestion").hidden=false;
   $("captureWebcam").hidden=true;$("retakeWebcam").hidden=false;$("useWebcamPhoto").hidden=false;$("removeWebcamBackground").hidden=false;
 };
 $("retakeWebcam").onclick=()=>{
-  pendingWebcamPhoto=null;$("webcamVideo").hidden=false;$("webcamPreview").hidden=true;$("webcamPreview").removeAttribute("src");
+  pendingWebcamPhoto=null;$("webcamVideo").hidden=false;$("webcamVideoFrame").hidden=false;$("webcamPreview").hidden=true;$("webcamPreview").removeAttribute("src");
+  $("webcamZoomControl").hidden=false;
   $("webcamQuestion").hidden=true;$("webcamTitle").textContent="Capture a portrait";
   $("captureWebcam").hidden=false;$("retakeWebcam").hidden=true;$("useWebcamPhoto").hidden=true;$("removeWebcamBackground").hidden=true;
 };
@@ -572,9 +589,13 @@ function listShelf(){
   });
 }
 function syncView(){updatePressed($("plan"),camera.pitch===Math.PI/2);updatePressed($("iso"),camera.pitch!==Math.PI/2);updatePressed($("spin"),spinning);invalidate();}
-function setMode(mode){camera.mode=mode;updatePressed($("extrusionMode"),mode==="extrusion");updatePressed($("reliefMode"),mode==="relief");syncView();}
+function setMode(mode){
+  camera.mode=mode;
+  camera.yaw=0;camera.pitch=mode==="relief"?0:Math.PI/2;camera.zoom=1;spinning=false;
+  updatePressed($("extrusionMode"),mode==="extrusion");updatePressed($("reliefMode"),mode==="relief");syncView();
+}
 $("extrusionMode").onclick=()=>setMode("extrusion");$("reliefMode").onclick=()=>setMode("relief");
-function resetView(){camera.yaw=-.57;camera.pitch=.66;camera.zoom=1;spinning=false;syncView();}
+function resetView(){camera.yaw=0;camera.pitch=camera.mode==="relief"?0:Math.PI/2;camera.zoom=1;spinning=false;syncView();}
 $("baseView").onclick=()=>{camera.showPlates=!camera.showPlates;updatePressed($("baseView"),camera.showPlates);skylineCache=new WeakMap();publishSkyline();invalidate();};
 $("stackPlay").onclick=()=>{
   if(stackingAnimation){stopStacking();}

@@ -12,6 +12,11 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-h
 #facades{border:0;margin:16px 0 0;padding:0}
 #facades legend{padding:0 0 7px;font-size:12px;font-weight:650}
 #facades:disabled{opacity:.45}
+#facades .facade-openings{margin:12px 0 0;padding:8px;border:1px solid var(--line)}
+#facades .facade-openings legend{padding:0 5px;font-size:11px}
+#facades .facade-openings .check{margin:6px 0}
+.fixture-choice{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px;font-size:12px}
+.fixture-choice select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:4px;min-width:55%}
 .material-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .material-choices button{padding:4px 4px 6px;font-size:11px}
 .material-choices i{display:block;background-size:64px auto;height:24px;margin-bottom:5px}
@@ -52,3 +57,4 @@ aside{position:relative;z-index:1;overflow:hidden}
 
 .cutout-actions{display:flex;align-items:center;gap:6px;margin-top:8px}
 #cutoutStatus{display:inline-block;margin:4px 0 0 8px;font:12px/1.4 Suit,Arial,sans-serif}
+.webcam-video-frame{width:min(100%,420px,65vh);aspect-ratio:1/1;overflow:hidden;background:#000;margin-inline:auto}.webcam-video-frame[hidden]{display:none!important}.webcam-video-frame video{width:100%;height:100%;max-height:none;aspect-ratio:auto;scale:var(--capture-zoom,1)!important;overflow:hidden}.webcam-zoom{display:block;width:min(100%,420px);margin:10px auto 0;color:var(--ink);font-size:11px}.webcam-zoom[hidden]{display:none!important}.webcam-zoom span{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px}.webcam-zoom output{color:var(--lime)}.webcam-zoom input{display:block;width:100%;margin:7px 0 0;accent-color:var(--lime)}

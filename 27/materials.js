@@ -2,6 +2,7 @@
 const facadeTiles=new Map();
 const facadePatterns=new WeakMap();
 const photoEdgePatterns=new WeakMap();
+const portraitFacadePatterns=new WeakMap();
 const facadeFiles={concrete:"m27-1",ribs:"m27-2",brick:"m27-3",white:"m27-4",perforated:"m27"};
 const facadeImages=new Map();
 async function loadFacadeMaps(){
@@ -54,4 +55,18 @@ function photoEdgePattern(context,model,direction,line){
   }
   ctx.putImageData(pixels,0,0);
   const pattern=context.createPattern(strip,"repeat");modelCache.set(key,pattern);return pattern;
+}
+function portraitFacadePattern(context,model){
+  let cache=portraitFacadePatterns.get(context);
+  if(!cache){cache=new WeakMap();portraitFacadePatterns.set(context,cache);}
+  if (!cache.has(model)) {
+    // Transparent parts of a cutout show the wall beneath the printed face.
+    const print = surface(model.plane.width, model.plane.height);
+    const ink = print.getContext("2d");
+    ink.fillStyle = "#656766";
+    ink.fillRect(0, 0, print.width, print.height);
+    ink.drawImage(model.plane, 0, 0);
+    cache.set(model, context.createPattern(print, "no-repeat"));
+  }
+  return cache.get(model);
 }

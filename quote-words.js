@@ -14,7 +14,7 @@
     let width = 0, height = 0, frame = 0, lastTime = 0;
     let inflated = null, drag = null;
 
-    const pieces = tokens.map((text, index) => {
+    let pieces = tokens.map((text, index) => {
       const slot = document.createElement('span');
       slot.textContent = text;
       if (index) layout.append(' ');
@@ -185,6 +185,131 @@
       button.addEventListener('pointerup', release);
       button.addEventListener('lostpointercapture', release);
       button.addEventListener('pointercancel', release);
+    }
+
+    if (gravity) {
+      const preview = document.createElement('div');
+      preview.className = 'quote-square-preview';
+      preview.setAttribute('aria-hidden', 'true');
+      stage.append(preview);
+
+      const composer = document.createElement('form');
+      composer.className = 'quote-composer';
+      const input = document.createElement('textarea');
+      input.maxLength = 100;
+      input.setAttribute('aria-label', 'Type a sentence to trace a square from the center outward');
+      input.placeholder = 'Type a sentence…';
+      const save = document.createElement('button');
+      save.type = 'submit';
+      save.textContent = 'SAVE';
+      composer.append(input, save);
+      stage.parentElement.append(composer);
+
+      const squareSpiral = (count) => {
+        if (!count) return [];
+        const points = [[0, 0]];
+        let x = 0, y = 0, distance = 1;
+        const directions = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+        while (points.length < count) {
+          for (let pair = 0; pair < 2 && points.length < count; pair++) {
+            const [dx, dy] = directions[pair];
+            for (let step = 0; step < distance && points.length < count; step++) {
+              x += dx; y += dy; points.push([x, y]);
+            }
+          }
+          distance++;
+          for (let pair = 2; pair < 4 && points.length < count; pair++) {
+            const [dx, dy] = directions[pair];
+            for (let step = 0; step < distance && points.length < count; step++) {
+              x += dx; y += dy; points.push([x, y]);
+            }
+          }
+          distance++;
+        }
+        return points;
+      };
+
+      const getSquarePositions = (text) => {
+        const chars = Array.from(text);
+        const points = squareSpiral(chars.length);
+        if (!points.length) return [];
+        const xs = points.map(([x]) => x), ys = points.map(([, y]) => y);
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+        const box = { left: width * .08, top: height * .2, width: width * .84, height: height * .58 };
+        const cell = Math.max(7, Math.min(24, box.width / (maxX - minX + 1), box.height / (maxY - minY + 1)));
+        const fontSize = Math.max(7, Math.min(18, cell * .76));
+        return points.map(([x, y]) => ({
+          x: box.left + box.width / 2 + (x - (minX + maxX) / 2) * cell,
+          y: box.top + box.height / 2 + (y - (minY + maxY) / 2) * cell,
+          fontSize
+        }));
+      };
+
+      const renderPreview = () => {
+        preview.replaceChildren();
+        const text = input.value;
+        if (!text || !width || !height) return;
+        const chars = Array.from(text);
+        const positions = getSquarePositions(text);
+        chars.forEach((character, index) => {
+          if (/\s/.test(character)) return;
+          const glyph = document.createElement('span');
+          glyph.className = 'quote-square-char';
+          glyph.textContent = character;
+          glyph.style.left = `${positions[index].x}px`;
+          glyph.style.top = `${positions[index].y}px`;
+          glyph.style.fontSize = `${positions[index].fontSize}px`;
+          glyph.style.animationDelay = `${Math.min(index * 10, 220)}ms`;
+          preview.append(glyph);
+        });
+      };
+
+      input.addEventListener('input', renderPreview);
+      composer.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) { input.focus(); return; }
+        const chars = Array.from(text);
+        const positions = getSquarePositions(text);
+        chars.forEach((character, index) => {
+          if (/\s/.test(character)) return;
+          const slot = document.createElement('span');
+          slot.textContent = character;
+          slot.style.position = 'absolute';
+          layout.append(slot);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'quote-piece';
+          button.setAttribute('aria-label', `Falling letter ${character}`);
+          button.style.color = '#fff';
+          button.style.fontSize = `${positions[index].fontSize}px`;
+          button.style.zIndex = '3';
+          const ink = document.createElement('span');
+          ink.textContent = character;
+          button.append(ink);
+          stage.append(button);
+          const rect = slot.getBoundingClientRect();
+          const p = {
+            slot, button, ink,
+            x: positions[index].x - Math.max(rect.width, positions[index].fontSize * .45) / 2,
+            y: positions[index].y - Math.max(rect.height, positions[index].fontSize) / 2,
+            w: Math.max(rect.width, positions[index].fontSize * .45),
+            h: Math.max(rect.height, positions[index].fontSize),
+            vx: (Math.random() - .5) * 70,
+            vy: -40 - Math.random() * 100,
+            loose: true,
+            kickTime: -Infinity
+          };
+          pieces.push(p);
+          contain(p);
+          paint(p);
+        });
+        input.value = '';
+        renderPreview();
+        wake();
+      });
+      window.addEventListener('resize', renderPreview, { passive: true });
     }
 
     if (gravity) stage.addEventListener('pointermove', event => {

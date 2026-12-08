@@ -158,12 +158,18 @@ function renderModel(canvas,entries,view,opts={}){
       }
     }
     let prev=footprint;
+    const fittings = { ...facadeFittings(p), storeyHeight: p.spacing };
+    const detailed = p.facade === "portrait" || fittings.windows !== "none" || fittings.door !== "none" || fittings.vents || fittings.lights;
     for(let k=1;k<=n;k++){
       const t=k/Math.max(1,m.floors), angle=view.yaw+p.twist*rad*t;
       const width=baseWidth+(1+p.taper-baseWidth)*t;
       const next=matrix(angle,base+k*p.spacing,m.unit*width,m.w/2,m.h/2);
       const slice=m.slices[k-1];
-      if(p.walls && cz>.001 && p.spacing>0){
+      const showWalls = p.walls && cz > .001 && p.spacing > 0;
+      if (showWalls && detailed) {
+        c.setTransform(scale,0,0,scale,0,0);
+        drawDetailedWalls(c, m, p, k, angle, prev, next, point, fittings);
+      } else if (showWalls) {
         c.setTransform(scale,0,0,scale,0,0);
         const normals=[-Math.cos(angle),Math.cos(angle),-Math.sin(angle),Math.sin(angle)];
         for(let d=0;d<4;d++){
@@ -205,7 +211,8 @@ function renderModel(canvas,entries,view,opts={}){
           }
         }
       }
-      apply(next);c.drawImage(slice.sprite,0,0);prev=next;
+      apply(next);c.drawImage(slice.sprite,0,0);
+      prev=next;
     }
   }
   c.setTransform(1,0,0,1,0,0);

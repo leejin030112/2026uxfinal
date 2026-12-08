@@ -549,6 +549,22 @@
       pointer-events: none;
     }
 
+    .ten-sticker-instruction {
+      position: absolute;
+      z-index: 5;
+      top: 28%;
+      left: 40%;
+      margin: 0;
+      color: var(--white);
+      font: 400 clamp(10px, 1.45vw, 20px)/1.2 Consolas, "Courier New", monospace;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: opacity 420ms ease;
+    }
+
+    .ten-sticker-instruction.is-hidden { opacity: 0; }
+
     .ten-sticker-stage {
       position: absolute;
       z-index: 3;
@@ -569,10 +585,11 @@
       touch-action: none;
       user-select: none;
       -webkit-user-drag: none;
-      transition: filter 140ms ease;
+      transition: opacity 650ms ease, filter 140ms ease;
     }
 
     .ten-sticker:active { cursor: var(--cursor-grabbing); }
+    .ten-sticker.is-disappearing { opacity: 0; pointer-events: none; }
     .ten-sticker[data-cursor-gesture="rotate"],
     .ten-sticker.is-rotating {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 32 32'%3E%3Cpath d='M25 12a10 10 0 0 0-17-4L5 11m0 0V5m0 6h6M7 20a10 10 0 0 0 17 4l3-3m0 0v6m0-6h-6' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 10 10, crosshair;
@@ -613,6 +630,53 @@
     .quote-piece:active { cursor: var(--cursor-grabbing); }
     .quote-piece:focus-visible { outline: 1px dashed currentColor; }
     .quote-piece span { display: block; }
+    .quote-square-preview { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+    .quote-square-char {
+      position: absolute;
+      display: block;
+      color: #fff;
+      font: 600 clamp(9px, 1vw, 15px)/1 Consolas, "Courier New", monospace;
+      text-shadow: 0 1px 4px #000;
+      white-space: pre;
+      transform: translate(-50%, -50%);
+      animation: quote-square-in 180ms ease-out both;
+    }
+    @keyframes quote-square-in {
+      from { opacity: 0; scale: .65; }
+      to { opacity: 1; scale: 1; }
+    }
+    .quote-composer {
+      position: absolute;
+      z-index: 5;
+      right: 8%;
+      bottom: 3%;
+      left: 8%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .quote-composer textarea {
+      min-width: 0;
+      height: clamp(36px, 6vh, 58px);
+      resize: none;
+      padding: 5px 7px;
+      border: 1px solid rgb(255 255 255 / 85%);
+      border-radius: 0;
+      background: rgb(0 0 0 / 78%);
+      color: #fff;
+      font: 400 clamp(8px, .7vw, 11px)/1.2 Consolas, "Courier New", monospace;
+    }
+    .quote-composer textarea::placeholder { color: rgb(255 255 255 / 70%); }
+    .quote-composer button {
+      padding: 0 clamp(8px, 1vw, 14px);
+      border: 1px solid #fff;
+      border-radius: 0;
+      background: rgb(0 0 0 / 88%);
+      color: #fff;
+      font: 600 clamp(8px, .7vw, 11px)/1 Consolas, "Courier New", monospace;
+      cursor: var(--cursor-pointer);
+    }
     .quote-piece.puffed {
       z-index: 1; font-weight: 900; color: #ffe968;
       -webkit-text-stroke: .055em currentColor;
@@ -661,6 +725,20 @@
       object-fit: contain;
       pointer-events: none;
       user-select: none;
+    }
+
+    .nine-tagline {
+      position: absolute;
+      z-index: 3;
+      top: 72%;
+      left: 50%;
+      margin: 0;
+      color: #fff;
+      font: 500 clamp(8px, 1.1vw, 16px)/1 Consolas, "Courier New", monospace;
+      letter-spacing: .04em;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
     }
     /* Screen 2: regions 11–16 */
     .s2 .r11 {
@@ -1018,6 +1096,50 @@
       --label: var(--white);
     }
 
+    .pair-gallery {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .pair-tile {
+      position: absolute;
+      left: var(--x); top: var(--y);
+      width: var(--w); height: var(--h);
+      padding: 0; border: 0; background: transparent;
+      cursor: var(--cursor-pointer);
+    }
+    .pair-tile img {
+      position: absolute; inset: 0; pointer-events: none;
+      display: block; width: 100%; height: 100%; object-fit: contain;
+      backface-visibility: hidden;
+      object-view-box: inset(var(--asset-inset, 0%));
+      transform: perspective(420px) rotate(var(--tilt)) rotateY(0deg);
+      transition: transform 420ms ease-in-out;
+    }
+    .pair-tile .pair-back {
+      transform: perspective(420px) rotate(var(--tilt)) rotateY(-180deg);
+      filter: url(#pair-yellow) drop-shadow(2px 4px 3px #39180399);
+    }
+    .pair-tile.is-flipped img:first-child {
+      transform: perspective(420px) rotate(var(--tilt)) rotateY(180deg);
+    }
+    .pair-tile.is-flipped .pair-back {
+      transform: perspective(420px) rotate(var(--tilt)) rotateY(0deg);
+    }
+    .pair-tile:focus-visible { outline: 2px dashed var(--yellow); }
+    .pair-tile.is-selected img:first-child { filter: drop-shadow(0 0 2px #fff); }
+    .pair-tile.is-partner img:first-child {
+      filter: drop-shadow(0 0 3px #ffed72);
+      animation: pair-glimmer 650ms ease-in-out 2;
+    }
+    @keyframes pair-glimmer {
+      50% { filter: brightness(1.45) drop-shadow(0 0 3px white) drop-shadow(0 0 8px #ffed72); scale: 1.06; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pair-tile img { transition: none; }
+      .pair-tile.is-partner img:first-child { animation: none; filter: drop-shadow(0 0 4px #fff497); }
+    }
+
     .s2 .r15-cutout {
       left: 17.36%;
       top: 63.6%;
@@ -1065,6 +1187,32 @@
     }
     .card-17.is-dragging { filter: brightness(1.08); }
 
+    .body-building-note {
+      position: absolute;
+      z-index: 15;
+      top: 4%;
+      right: 3%;
+      width: 21%;
+      max-height: 58%;
+      overflow: hidden;
+      padding: clamp(6px, .8vw, 12px);
+      border: 1px solid rgb(255 255 255 / 88%);
+      color: var(--white);
+      font: 400 clamp(7px, .58vw, 10px)/1.3 Consolas, "Courier New", monospace;
+      background: rgb(0 0 0 / 56%);
+      pointer-events: none;
+    }
+
+    .body-building-note h2 {
+      margin: 0 0 .55em;
+      font: 600 1.05em/1.2 Consolas, "Courier New", monospace;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .body-building-note p { margin: 0; }
+    .body-building-pair { padding: .5em 0; border-top: 1px solid rgb(255 255 255 / 72%); }
+
     .card-overlap-meters {
       position: absolute;
       z-index: 20;
@@ -1079,6 +1227,7 @@
     }
 
     .overlap-meter-avatar {
+      position: relative;
       display: flex;
       min-width: 0;
       flex-direction: column;
@@ -1089,6 +1238,32 @@
       font: 600 clamp(9px, .6vw, 12px)/1 Arial, sans-serif;
       font-variant-numeric: tabular-nums;
       text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
+    }
+
+    .overlap-cheer {
+      position: absolute;
+      z-index: 22;
+      top: -4px;
+      padding: 3px 7px;
+      border: 1px solid #fff;
+      border-radius: 8px;
+      color: #111;
+      background: #fff;
+      font: 700 10px/1 Consolas, "Courier New", monospace;
+      opacity: 0;
+      visibility: hidden;
+      white-space: nowrap;
+      text-shadow: none;
+      pointer-events: none;
+    }
+
+    .overlap-meter-avatar.person .overlap-cheer { left: calc(100% - 8px); }
+    .overlap-meter-avatar.building .overlap-cheer { right: calc(100% - 8px); }
+    .overlap-cheer.is-visible { animation: overlap-cheer-pop 1.6s ease both; }
+    @keyframes overlap-cheer-pop {
+      0% { opacity: 0; visibility: visible; transform: translateY(5px) scale(.82); }
+      12%, 78% { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+      100% { opacity: 0; visibility: hidden; transform: translateY(-5px) scale(.92); }
     }
 
     .overlap-meter-avatar img {
@@ -1178,9 +1353,18 @@
       line-height: 1;
     }
 
-    .s2 .r11 .marquee-glyph.is-blocked {
-      color: transparent;
-      background: #000;
+    .s2 .r11 .marquee-glyph.is-building {
+      width: 1.5em;
+      height: 1.5em;
+      vertical-align: middle;
+      overflow: hidden;
+    }
+
+    .s2 .r11 .marquee-glyph.is-building img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .s2 .r11 .marquee-track { font: 500 clamp(11px, 1.5vw, 22px)/1 Consolas, 'Courier New', monospace; }
@@ -1265,15 +1449,19 @@
     }
 
     .change-swatches {
-      display: flex;
-      flex: 0 0 auto;
+      flex: 1 1 0;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(18, minmax(0, 1fr));
       align-items: center;
-      gap: clamp(5px, .65vw, 9px);
+      gap: clamp(2px, .45vw, 6px);
     }
 
     .change-swatch {
-      width: clamp(17px, 1.55vw, 23px);
-      height: clamp(17px, 1.55vw, 23px);
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      min-width: 0;
       padding: 0;
       border: 1px solid rgb(0 0 0 / 20%);
       border-radius: 50%;
@@ -1315,8 +1503,7 @@
     @media (max-width: 720px) {
       .change-demo { gap: 7px; padding-inline: 8px; }
       .change-word { font-size: clamp(16px, 3vw, 22px); }
-      .change-swatches { gap: 4px; }
-      .change-swatch { width: clamp(13px, 2.2vw, 17px); height: clamp(13px, 2.2vw, 17px); }
+      .change-swatches { gap: 2px; }
       .s3 .r18 .marquee-track { font-size: clamp(12px, 2.1vw, 16px); }
     }
 
@@ -2998,7 +3185,7 @@
         <div class="eye-stack" id="eye-stack" aria-hidden="true"><img src="4/4-1.png"><img src="4/4-2.png"
             class="eye-pupil"><img src="4/4-3.png"></div>
       </div>
-      <div class="region r5" data-number="5" role="button" tabindex="0" aria-pressed="false"><img
+      <div class="region r5" data-number="5" role="button" tabindex="0" aria-pressed="true"><img
           class="five-image five-image-off" src="5/5-1.png" alt=""><img class="five-image five-image-on" src="5/5.png"
           alt=""></div>
       <div class="region r6" data-number="6" aria-label="6번 이미지 인터랙션">
@@ -3011,16 +3198,18 @@
       <div class="region r9" data-number="9" aria-label="척추와 beam 포인트 클라우드">
         <canvas class="nine-two-cloud" aria-label="왼쪽 척추 또는 오른쪽 beam을 드래그해 회전"></canvas>
         <img class="nine-frame" src="9/frame.png" alt="" aria-hidden="true">
+        <p class="nine-tagline">We are alike</p>
       </div>
 
       <div class="region r10" data-number="10">
         <img class="ten-heading" src="10/10.png" alt="Architecture as a Second Body" draggable="false">
         <div class="ten-description">Architecture is both a vessel for humanity and an extension of the human form. Much like the human body possesses a skeleton, skin, and organs, a building is composed of structure, facade, spaces, and systems.</div>
         <div class="ten-sticker-stage" id="ten-sticker-stage" aria-label="신체와 건축 부품 이미지 스티커. 드래그해 이동하고 가장자리에서 회전할 수 있습니다."></div>
+        <p class="ten-sticker-instruction">Peel us off and stick us on!</p>
       </div>
     </section>
     <section class="screen s2" aria-label="두 번째 화면">
-      <div class="region r11" data-number="11" aria-label="Building me text flows left; hover over letters to turn them into black blocks"><div class="marquee-track" id="building-flow-11"></div></div>
+      <div class="region r11" data-number="11" aria-label="Building me text flows left; hover over letters to reveal random building images"><div class="marquee-track" id="building-flow-11"></div></div>
       <div class="region r12" data-number="12" aria-label="Building me text flows right; click me to reveal a moving image"><div class="marquee-track" id="building-flow-12"></div></div>
       <div class="region r13" data-number="13" aria-label="Expanded Body: move the pointer toward the center to reveal nested yellow and purple squares">
         <div class="expanded-boxes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -3080,7 +3269,17 @@
           </div>
         </div>
       </div>
-      <div class="region r15" data-number="15"><img class="area-image" src="15/15.jpg" alt=""></div>
+      <div class="region r15" data-number="15">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <defs>
+            <filter id="pair-yellow" color-interpolation-filters="sRGB">
+              <feFlood flood-color="#e6d61e"/>
+              <feComposite in2="SourceAlpha" operator="in"/>
+            </filter>
+          </defs>
+        </svg>
+        <div class="pair-gallery" role="group" aria-label="건축과 신체 이미지 짝 찾기"></div>
+      </div>
       <div class="region r15-cutout" data-number="16"><img class="area-image" src="16/16.jpg" alt=""><div class="image-quote">Architecture is a space that houses human beings, as well as another body that extends the human form.</div></div>
       <div class="region r16" data-number="17">
         <div class="card-stage-17" aria-label="겹쳐 놓인 이미지 카드">
@@ -3093,8 +3292,16 @@
           <img class="card-17" data-meter-group="building" src="17/17-7.png" alt="" draggable="false" style="left: 54%; top: 9%; z-index: 7; transform: rotate(4deg);">
           <img class="card-17" data-meter-group="building" src="17/17-8.png" alt="" draggable="false" style="left: 71%; top: 56%; z-index: 8; transform: rotate(-7deg);">
         </div>
+        <aside class="body-building-note" aria-label="Body and building correspondences">
+          <h2>Body / Building</h2>
+          <div class="body-building-pair"><strong>Structure / Skeleton</strong><p>Frames carry loads and shape a building, as bones support and shape the body.</p></div>
+          <div class="body-building-pair"><strong>Envelope / Skin</strong><p>A facade protects the interior and mediates exchange with the environment, as skin protects and senses.</p></div>
+          <div class="body-building-pair"><strong>Pipes / Vessels</strong><p>Pipes and ducts move water, heat, and air through buildings, like vessels and airways sustain circulation and breath.</p></div>
+          <div class="body-building-pair"><strong>Rooms / Organs</strong><p>Rooms support specialized activities, while organs perform distinct functions within a living body.</p></div>
+        </aside>
         <div class="card-overlap-meters" aria-label="겹침 진행도">
-          <div class="overlap-meter-avatar">
+          <div class="overlap-meter-avatar person">
+            <span class="overlap-cheer" id="person-overlap-cheer" aria-hidden="true">Yay!</span>
             <img src="17/17-9.png" alt="">
             <span id="person-overlap-value">0%</span>
           </div>
@@ -3102,7 +3309,8 @@
             <span class="overlap-meter-fill person" id="person-overlap-fill"></span>
             <span class="overlap-meter-fill building" id="building-overlap-fill"></span>
           </div>
-          <div class="overlap-meter-avatar">
+          <div class="overlap-meter-avatar building">
+            <span class="overlap-cheer" id="building-overlap-cheer" aria-hidden="true">Yay!</span>
             <img src="17/17-10.png" alt="">
             <span id="building-overlap-value">0%</span>
           </div>
@@ -3120,6 +3328,18 @@
             <button class="change-swatch" type="button" aria-label="주황" aria-pressed="false" style="--swatch-color: var(--orange); --text-color: var(--orange);"></button>
             <button class="change-swatch" type="button" aria-label="세이지" aria-pressed="false" style="--swatch-color: var(--sage); --text-color: var(--sage);"></button>
             <button class="change-swatch" type="button" aria-label="파랑" aria-pressed="false" style="--swatch-color: var(--blue); --text-color: var(--blue);"></button>
+            <button class="change-swatch" type="button" aria-label="진한 빨강" aria-pressed="false" style="--swatch-color: #b32437; --text-color: #b32437;"></button>
+            <button class="change-swatch" type="button" aria-label="코랄" aria-pressed="false" style="--swatch-color: #e65f46; --text-color: #e65f46;"></button>
+            <button class="change-swatch" type="button" aria-label="금색" aria-pressed="false" style="--swatch-color: #d89632; --text-color: #d89632;"></button>
+            <button class="change-swatch" type="button" aria-label="크림" aria-pressed="false" style="--swatch-color: #f1dd9a; --text-color: #f1dd9a;"></button>
+            <button class="change-swatch" type="button" aria-label="민트" aria-pressed="false" style="--swatch-color: #6fbf8c; --text-color: #6fbf8c;"></button>
+            <button class="change-swatch" type="button" aria-label="청록" aria-pressed="false" style="--swatch-color: #287f82; --text-color: #287f82;"></button>
+            <button class="change-swatch" type="button" aria-label="남색" aria-pressed="false" style="--swatch-color: #3159a4; --text-color: #3159a4;"></button>
+            <button class="change-swatch" type="button" aria-label="연보라" aria-pressed="false" style="--swatch-color: #7064bc; --text-color: #7064bc;"></button>
+            <button class="change-swatch" type="button" aria-label="보라" aria-pressed="false" style="--swatch-color: #ab61bd; --text-color: #ab61bd;"></button>
+            <button class="change-swatch" type="button" aria-label="분홍" aria-pressed="false" style="--swatch-color: #dd5aa8; --text-color: #dd5aa8;"></button>
+            <button class="change-swatch" type="button" aria-label="회색" aria-pressed="false" style="--swatch-color: #4a4542; --text-color: #4a4542;"></button>
+            <button class="change-swatch" type="button" aria-label="흰색" aria-pressed="false" style="--swatch-color: #f3f2e8; --text-color: #f3f2e8;"></button>
           </div>
         </div>
       </div>
@@ -3541,10 +3761,16 @@
       const changeWord = document.getElementById('change-word');
       const changeSwatches = Array.from(document.querySelectorAll('.change-swatch'));
       if (changeWord && changeSwatches.length) {
+        const colorChangeSound = new Audio('23/ElevenLabs_Positive_chime_for_accepted_user_input.mp3');
+        colorChangeSound.preload = 'auto';
+        colorChangeSound.volume = 0.45;
         changeSwatches.forEach((swatch) => {
           swatch.addEventListener('click', () => {
+            if (swatch.getAttribute('aria-pressed') === 'true') return;
             changeWord.style.color = getComputedStyle(swatch).getPropertyValue('--text-color').trim();
             changeSwatches.forEach((item) => item.setAttribute('aria-pressed', String(item === swatch)));
+            colorChangeSound.currentTime = 0;
+            colorChangeSound.play().catch(() => {});
           });
         });
       }
@@ -3639,6 +3865,10 @@
         const useSymbols = ['❶', '❷', '❸', '❹', '❺', '❻', '❼', '❽', '❾'];
         const useLetters = ['㉮', '㉯', '㉰', '㉱', '㉲', '㉳', '㉴'];
         const visibleUseDetails = new Set();
+        const facilityChangeSound = new Audio('23/ElevenLabs_Positive_chime_for_accepted_user_input.mp3');
+        facilityChangeSound.preload = 'auto';
+        facilityChangeSound.volume = 0.45;
+        let lastFacilityPair = '';
         let fromUseGroup = null;
         let toUseGroup = null;
         const groupButtons = useGroups.map((group, index) => {
@@ -3704,6 +3934,12 @@
           useChangeTo.textContent = toUseGroup === null ? '—' : String(toUseGroup);
           const resultClass = fromUseGroup === null || toUseGroup === null ? '' : fromUseGroup < toUseGroup ? 'is-report' : fromUseGroup > toUseGroup ? 'is-permit' : '';
           const resultText = resultClass === 'is-report' ? '신고' : resultClass === 'is-permit' ? '허가' : '';
+          const facilityPair = resultText ? `${fromUseGroup}-${toUseGroup}` : '';
+          if (facilityPair && facilityPair !== lastFacilityPair) {
+            facilityChangeSound.currentTime = 0;
+            facilityChangeSound.play().catch(() => {});
+          }
+          lastFacilityPair = facilityPair;
           useChangeCaption.textContent = resultText;
           [useChangeFrom, useChangeTo].forEach((step, index) => {
             const hasValue = index === 0 ? fromUseGroup !== null : toUseGroup !== null;
@@ -3721,6 +3957,9 @@
         const useChangeBallImage = document.getElementById('use-change-ball-image');
       if (ballStage && useChangeBall) {
         const ballEchoes = Array.from(ballStage.querySelectorAll('.use-change-ball-echo'));
+        const bounceSound23 = new Audio('23/dragon-studio-tennis-ball-hit-386155.mp3');
+        bounceSound23.preload = 'auto';
+        bounceSound23.volume = 0.48;
         let ballX = 0;
         let ballY = 0;
         let ballVelocityX = 0;
@@ -3735,6 +3974,15 @@
         let lastBallEchoSample = 0;
         let lastBallDirectionX = 0;
         let lastBallDirectionY = 1;
+        let lastBounceSoundTime23 = 0;
+        const playBounceSound23 = () => {
+          const now = performance.now();
+          if (now - lastBounceSoundTime23 < 120) return;
+          lastBounceSoundTime23 = now;
+          bounceSound23.currentTime = 0;
+          const playback = bounceSound23.play();
+          if (playback?.catch) playback.catch(() => {});
+        };
         const placeBall = () => {
           const maxX = Math.max(0, ballStage.clientWidth - useChangeBall.offsetWidth);
           const maxY = Math.max(0, ballStage.clientHeight - useChangeBall.offsetHeight);
@@ -3819,13 +4067,18 @@
             ballVelocityX *= 0.992;
             if (ballX < 0 || ballX > maxX) {
               ballX = Math.max(0, Math.min(maxX, ballX));
+              if (Math.abs(ballVelocityX) > 1.2) playBounceSound23();
               ballVelocityX *= -0.72;
             }
             if (ballY >= maxY) {
               ballY = maxY;
-              ballVelocityY = Math.abs(ballVelocityY) > 1.1 ? -Math.abs(ballVelocityY) * 0.72 : 0;
+              if (Math.abs(ballVelocityY) > 1.1) {
+                playBounceSound23();
+                ballVelocityY = -Math.abs(ballVelocityY) * 0.72;
+              } else ballVelocityY = 0;
             } else if (ballY < 0) {
               ballY = 0;
+              if (Math.abs(ballVelocityY) > 1.2) playBounceSound23();
               ballVelocityY = Math.abs(ballVelocityY) * 0.65;
             }
             placeBall();
@@ -3940,13 +4193,20 @@
         let dragOffsetY10 = 0;
         let rotationStartAngle10 = 0;
         let rotationStartValue10 = 0;
+        let stickerPointerStartX10 = 0;
+        let stickerPointerStartY10 = 0;
+        let stickerMoved10 = false;
         let nextStickerDepth10 = stickers10.length + 1;
         tenStickerStage.addEventListener('pointerdown', (event) => {
           const sticker = event.target.closest('.ten-sticker');
-          if (!sticker || (event.button !== 0 && event.pointerType !== 'touch')) return;
+          if (!sticker || sticker.classList.contains('is-disappearing') || (event.button !== 0 && event.pointerType !== 'touch')) return;
           const stageRect = tenStickerStage.getBoundingClientRect();
           const stickerRect = sticker.getBoundingClientRect();
           activeSticker10 = sticker;
+          document.querySelector('.ten-sticker-instruction')?.classList.add('is-hidden');
+          stickerPointerStartX10 = event.clientX;
+          stickerPointerStartY10 = event.clientY;
+          stickerMoved10 = false;
           dragOffsetX10 = event.clientX - stickerRect.left;
           dragOffsetY10 = event.clientY - stickerRect.top;
           const edgeDistance = Math.min(
@@ -3986,6 +4246,7 @@
         });
         tenStickerStage.addEventListener('pointermove', (event) => {
           if (!activeSticker10) return;
+          if (Math.hypot(event.clientX - stickerPointerStartX10, event.clientY - stickerPointerStartY10) > 5) stickerMoved10 = true;
           const stageRect = tenStickerStage.getBoundingClientRect();
           const stickerRect = activeSticker10.getBoundingClientRect();
           if (gesture10 === 'rotate') {
@@ -4002,10 +4263,20 @@
           activeSticker10.style.left = `${left / stageRect.width * 100}%`;
           activeSticker10.style.top = `${top / stageRect.height * 100}%`;
         });
-        const releaseSticker10 = () => {
+        const releaseSticker10 = (event) => {
           if (!activeSticker10) return;
-          activeSticker10.classList.remove('is-dragging', 'is-rotating');
+          const sticker = activeSticker10;
+          sticker.classList.remove('is-dragging', 'is-rotating');
+          if (event.type === 'pointerup' && !stickerMoved10) {
+            sticker.classList.add('is-disappearing');
+            window.setTimeout(() => {
+              sticker.remove();
+              const stickerIndex = stickers10.indexOf(sticker);
+              if (stickerIndex >= 0) stickers10.splice(stickerIndex, 1);
+            }, 700);
+          }
           activeSticker10 = null;
+          stickerMoved10 = false;
         };
         tenStickerStage.addEventListener('pointerup', releaseSticker10);
         tenStickerStage.addEventListener('pointercancel', releaseSticker10);
@@ -4015,7 +4286,25 @@
       if (cardStage17) {
         const personCards17 = Array.from(cardStage17.querySelectorAll('.card-17[data-meter-group="person"]'));
         const buildingCards17 = Array.from(cardStage17.querySelectorAll('.card-17[data-meter-group="building"]'));
-        const setOverlapMeter17 = (cards, fillId, valueId) => {
+        const overlapSuccessSound17 = new Audio('17/freesound_community-goodresult-82807.mp3');
+        overlapSuccessSound17.preload = 'auto';
+        overlapSuccessSound17.volume = 0.58;
+        let personWasFull17 = false;
+        let buildingWasFull17 = false;
+        const playOverlapSuccess17 = () => {
+          const sound = overlapSuccessSound17.cloneNode();
+          sound.volume = overlapSuccessSound17.volume;
+          const playback = sound.play();
+          if (playback?.catch) playback.catch(() => {});
+        };
+        const showOverlapCheer17 = (group) => {
+          const bubble = document.getElementById(`${group}-overlap-cheer`);
+          if (!bubble) return;
+          bubble.classList.remove('is-visible');
+          void bubble.offsetWidth;
+          bubble.classList.add('is-visible');
+        };
+        const setOverlapMeter17 = (cards, fillId, valueId, group) => {
           const fill = document.getElementById(fillId);
           const value = document.getElementById(valueId);
           if (!fill || !value || !cards.length) return;
@@ -4035,10 +4324,17 @@
           const percentage = Math.round(score * 100);
           fill.style.setProperty('--meter-value', `${percentage}%`);
           value.textContent = `${percentage}%`;
+          const wasFull = group === 'person' ? personWasFull17 : buildingWasFull17;
+          if (percentage === 100 && !wasFull) {
+            playOverlapSuccess17();
+            showOverlapCheer17(group);
+          }
+          if (group === 'person') personWasFull17 = percentage === 100;
+          else buildingWasFull17 = percentage === 100;
         };
         const updateOverlapMeters17 = () => {
-          setOverlapMeter17(personCards17, 'person-overlap-fill', 'person-overlap-value');
-          setOverlapMeter17(buildingCards17, 'building-overlap-fill', 'building-overlap-value');
+          setOverlapMeter17(personCards17, 'person-overlap-fill', 'person-overlap-value', 'person');
+          setOverlapMeter17(buildingCards17, 'building-overlap-fill', 'building-overlap-value', 'building');
         };
         let activeCard = null;
         let card17Gesture = 'move';
@@ -4136,6 +4432,7 @@
       const rollerTrack = roller && roller.querySelector('.strip-track');
       if (roller && rollerTrack) {
         const rollerImage = rollerTrack.querySelector('img');
+        const rollerAudio = new Audio('2/spinopel-double-ball-roulette-429834.mp3');
         let scrollOffset = 0;
         let direction = 0;
         let imageHeight = 0;
@@ -4159,6 +4456,15 @@
         else rollerImage.addEventListener('load', centerImageInArea, { once: true });
         window.addEventListener('resize', centerImageInArea, { passive: true });
         window.requestAnimationFrame(moveRoller);
+        roller.addEventListener('pointerenter', () => {
+          rollerAudio.currentTime = 0;
+          const playback = rollerAudio.play();
+          if (playback?.catch) playback.catch(() => {});
+        });
+        roller.addEventListener('pointerleave', () => {
+          rollerAudio.pause();
+          rollerAudio.currentTime = 0;
+        });
         roller.addEventListener('pointermove', (event) => {
           const rect = roller.getBoundingClientRect();
           const centerY = rect.top + rect.height / 2;
@@ -4363,6 +4669,7 @@
       };
       if (flow11) {
         const phraseCount = 7;
+        const buildingImages = Array.from({ length: 13 }, (_, index) => `hbuilding/${index + 1}.jpg`);
         const makeTextPhrase = () => {
           const phrase = document.createElement('span');
           phrase.className = 'marquee-phrase';
@@ -4377,7 +4684,13 @@
         flow11.append(makeMarqueeGroup(phraseCount, makeTextPhrase), makeMarqueeGroup(phraseCount, makeTextPhrase));
         const markGlyph = (event) => {
           const glyph = event.target.closest && event.target.closest('.marquee-glyph');
-          if (glyph && flow11.contains(glyph)) glyph.classList.add('is-blocked');
+          if (!glyph || !flow11.contains(glyph) || glyph.classList.contains('is-building')) return;
+          const image = document.createElement('img');
+          image.src = buildingImages[Math.floor(Math.random() * buildingImages.length)];
+          image.alt = '';
+          image.draggable = false;
+          glyph.replaceChildren(image);
+          glyph.classList.add('is-building');
         };
         flow11.addEventListener('pointerover', markGlyph);
         flow11.addEventListener('pointermove', markGlyph);
@@ -4536,23 +4849,43 @@
       const fifthImage = fifthRegion && fifthRegion.querySelector('.five-image');
       const fifthAudio = new Audio('5/5-2.mp3');
       fifthAudio.loop = true;
-      let fifthOn = false;
-      const toggleFifth = async () => {
-        fifthOn = !fifthOn;
+      fifthAudio.volume = 0.14;
+      let fifthOn = true;
+      let fifthUserDisabled = false;
+      const syncFifth = () => {
         fifthRegion.setAttribute('aria-pressed', String(fifthOn));
-        if (fifthOn) {
-          try { await fifthAudio.play(); } catch { /* No supplied music file: visual toggle remains available. */ }
-        } else {
-          fifthAudio.pause();
-          fifthAudio.currentTime = 0;
+      };
+      const startFifthAudio = async () => {
+        if (!fifthOn || fifthUserDisabled || !fifthAudio.paused) return;
+        try {
+          await fifthAudio.play();
+        } catch {
+          // Autoplay may be blocked until a user gesture permits playback.
         }
       };
+      const retryFifthAudio = () => { startFifthAudio(); };
       if (fifthRegion && fifthImage) {
+        syncFifth();
+        document.addEventListener('pointerdown', retryFifthAudio, true);
+        document.addEventListener('keydown', retryFifthAudio, true);
+        document.addEventListener('click', retryFifthAudio, true);
+        const toggleFifth = () => {
+          fifthOn = !fifthOn;
+          fifthUserDisabled = !fifthOn;
+          syncFifth();
+          if (fifthOn) {
+            startFifthAudio();
+          } else {
+            fifthAudio.pause();
+            fifthAudio.currentTime = 0;
+          }
+        };
         fifthRegion.addEventListener('click', toggleFifth);
         fifthRegion.addEventListener('keydown', (event) => {
           if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleFifth(); }
         });
       }
+      startFifthAudio();
 
       const eye = document.getElementById('eye-stack');
       const pupil = eye && eye.querySelector('.eye-pupil');
@@ -5915,6 +6248,89 @@
     })();
   </script>
   <script src="quote-words.js"></script>
+  <script>
+    (() => {
+      const gallery = document.querySelector('.r15 .pair-gallery');
+      const pairs = [
+        // Panel bounds in percent, followed by the transparent margins to trim (top/right/bottom/left).
+        [['15', '구조', 2, 2, 30, 31, '0% 3% 0% 23%'], ['15-1', '골격', 61, 36, 37, 36, '1% 18% 0% 5%']],
+        [['15-2', '피부', 66, 10, 32, 25, '12% 24% 2% 10%'], ['15-3', '외벽', 32, 2, 36, 22, '0% 9% 10% 13%']],
+        [['15-4', '공간 프로그램', 13, 28, 52, 20, '21% 14% 16% 1%'], ['15-5', '장기', 57, 74, 41, 24, '3% 16% 9% 2%']],
+        [['15-6', '순환계', 2, 48, 47, 26, '5% 4% 4% 11%'], ['15-7', '건축 설비', 2, 74, 54, 24, '7% 2% 9% 7%']]
+      ];
+      const tiles = [];
+      const matched = new Set();
+      let selected = null;
+      const paperFlipSound15 = new Audio('15/lenspulse-foley-paper-handling-amp-page-turning-sfx-584919.mp3');
+      paperFlipSound15.preload = 'auto';
+      paperFlipSound15.volume = 0.46;
+      const playPaperFlip15 = () => {
+        paperFlipSound15.currentTime = 0;
+        const playback = paperFlipSound15.play();
+        if (playback?.catch) playback.catch(() => {});
+      };
+      function clearSelection() {
+        selected = null;
+        for (const tile of tiles) {
+          tile.classList.remove('is-selected', 'is-partner');
+          tile.setAttribute('aria-pressed', String(tile.classList.contains('is-flipped')));
+        }
+      }
+      function flip(tile, playSound = true) {
+        const showingBack = tile.classList.toggle('is-flipped');
+        tile.setAttribute('aria-pressed', String(showingBack));
+        tile.setAttribute('aria-label', tile.firstElementChild.alt + (showingBack ? ' · 원래 그림 보기' : ' · 실루엣 보기'));
+        if (playSound) playPaperFlip15();
+      }
+      for (const pair of pairs) {
+        const partners = pair.map(([file, name, x, y, width, height, inset]) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'pair-tile';
+          button.setAttribute('aria-pressed', 'false');
+          button.style.setProperty('--x', (x + Math.random() * 1.4 - .7) + '%');
+          button.style.setProperty('--y', (y + Math.random() - .5) + '%');
+          button.style.setProperty('--w', width + '%');
+          button.style.setProperty('--h', height + '%');
+          button.style.setProperty('--asset-inset', inset);
+          button.style.setProperty('--tilt', (Math.random() * 4 - 2) + 'deg');
+          const image = new Image();
+          image.src = '15/' + file + '.png';
+          image.alt = name;
+          image.draggable = false;
+          const back = image.cloneNode();
+          back.className = 'pair-back';
+          back.alt = '';
+          button.append(image, back);
+          return button;
+        });
+        partners.forEach((button, i) => {
+          const partner = partners[1 - i];
+          button.setAttribute('aria-label', pair[i][1] + ' · 연결 이미지 ' + pair[1 - i][1]);
+          button.addEventListener('click', () => {
+            const previous = selected;
+            clearSelection();
+            if (matched.has(button)) {
+              flip(button);
+            } else if (previous === partner) {
+              for (const tile of partners) {
+                matched.add(tile);
+                flip(tile, false);
+              }
+              playPaperFlip15();
+            } else if (previous !== button) {
+              selected = button;
+              button.classList.add('is-selected');
+              button.setAttribute('aria-pressed', 'true');
+              partner.classList.add('is-partner');
+            }
+          });
+        });
+        tiles.push(...partners);
+      }
+      gallery.append(...tiles);
+    })();
+  </script>
 </body>
 
 </html>

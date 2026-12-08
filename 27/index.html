@@ -9,6 +9,7 @@
 <script defer src="portraits.js"></script>
 <script defer src="mapping-data.js"></script>
 <script defer src="materials.js"></script>
+<script defer src="facade-details.js"></script>
 <script defer src="renderer.js"></script>
 <script defer src="studio.js"></script>
 <style>html,body{font-family:"Suit",Arial,sans-serif} .skyline-row{position:relative;width:100%;min-width:100%;height:100%;display:block;overflow:visible}.skyshot{position:absolute;z-index:4;right:10px;top:10px;padding:4px 8px;color:#fff;background:#722e74;border:1px solid rgba(255,255,255,.6);font-size:14px;cursor:var(--cursor-pointer)}</style>
@@ -38,13 +39,25 @@
 <section id="form"><div class="groupname">Extrusion <span>Plane → extrusion</span></div><div id="principal"></div><div class="advanced-panel"><div class="groupname">Advanced</div><div id="detail"></div></div></section>
 <section id="material" hidden><div class="groupname">Color palette <span>Face and outline colors</span></div><div class="seg"><button id="solid">Solid color</button><button id="sample">Sampled edges</button><button id="photoFill">Photo color fill</button></div><div id="colors"></div><label class="custom">Edge color <span id="hex"></span><input type="color" id="color"></label><label class="check"><input id="walls" type="checkbox"> Connect outlines with facade walls</label>
 <fieldset id="facades"><legend>Facade texture</legend><div class="material-choices">
-<button data-facade="concrete"><i></i>Concrete</button><button data-facade="ribs"><i></i>Vertical ribs</button><button data-facade="brick"><i></i>Brick</button><button data-facade="white"><i></i>White panel</button><button data-facade="perforated"><i></i>Perforated</button><button data-facade="solid"><i></i>Solid color</button><button data-facade="photo"><i></i>Photo edge pixels</button>
-</div></fieldset><div class="facade-colors"><span>Color</span><div id="facadeColors"></div><input id="facadeColor" type="color" aria-label="Custom facade color"></div></section>
+<button data-facade="concrete"><i></i>Concrete</button><button data-facade="ribs"><i></i>Vertical ribs</button><button data-facade="brick"><i></i>Brick</button><button data-facade="white"><i></i>White panel</button><button data-facade="perforated"><i></i>Perforated</button><button data-facade="solid"><i></i>Solid color</button><button data-facade="photo"><i></i>Photo edge pixels</button><button data-facade="portrait"><i></i>Face print</button>
+</div><div class="facade-colors"><span>Color</span><div id="facadeColors"></div><input id="facadeColor" type="color" aria-label="Custom facade color"></div>
+<fieldset class="facade-openings"><legend>Openings &amp; fittings</legend>
+  <label class="fixture-choice">Windows <select id="windows">
+    <option value="none">None</option><option value="cross">Cross frame</option>
+    <option value="ribbon">Ribbon window</option><option value="round">Porthole</option>
+  </select></label>
+  <label class="fixture-choice">Entrance <select id="door">
+    <option value="none">None</option><option value="timber">Timber door</option>
+    <option value="double">Double glass doors</option><option value="shutter">Roll-up shutter</option>
+  </select></label>
+  <label class="check"><input id="vents" type="checkbox"> Vent grilles</label>
+  <label class="check"><input id="lights" type="checkbox"> Wall lights</label>
+</fieldset></fieldset></section>
 <section id="assembly" hidden><div class="groupname">ASSEMBLY <span>Bottom → top</span></div><div id="blocks"></div><div id="assemblySliders"></div></section>
 </div>
 <div class="action"><button id="fix" class="fix">＋ Fix current form</button><p id="hint">Fix a form, then select another portrait to build upward.</p></div>
 </aside>
 </main>
-<dialog id="webcamDialog" class="webcam-dialog" aria-labelledby="webcamTitle"><div class="webcam-content"><h2 id="webcamTitle">Capture a portrait</h2><video id="webcamVideo" autoplay playsinline muted></video><img id="webcamPreview" alt="Captured portrait preview" hidden><p id="webcamQuestion" hidden>Remove the background from this photo?</p><div class="webcam-actions"><button id="closeWebcam" type="button">Cancel</button><button id="retakeWebcam" type="button" hidden>Retake photo</button><button id="useWebcamPhoto" type="button" hidden>Use photo</button><button id="removeWebcamBackground" type="button" class="capture" hidden>Remove background</button><button id="captureWebcam" type="button" class="capture">Capture photo</button></div></div></dialog>
+<dialog id="webcamDialog" class="webcam-dialog" aria-labelledby="webcamTitle"><div class="webcam-content"><h2 id="webcamTitle">Capture a portrait</h2><div class="webcam-video-frame" id="webcamVideoFrame"><video id="webcamVideo" autoplay playsinline muted></video></div><label class="webcam-zoom" id="webcamZoomControl"><span>Face zoom <output id="webcamZoomValue">1.0×</output></span><input id="webcamZoom" type="range" min="1" max="4" step="0.1" value="1" aria-label="Face zoom"></label><img id="webcamPreview" alt="Captured portrait preview" hidden><p id="webcamQuestion" hidden>Remove the background from this photo?</p><div class="webcam-actions"><button id="closeWebcam" type="button">Cancel</button><button id="retakeWebcam" type="button" hidden>Retake photo</button><button id="useWebcamPhoto" type="button" hidden>Use photo</button><button id="removeWebcamBackground" type="button" class="capture" hidden>Remove background</button><button id="captureWebcam" type="button" class="capture">Capture photo</button></div></div></dialog>
 </body>
 </html>
